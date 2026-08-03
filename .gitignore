@@ -1,0 +1,55 @@
+# Vivado generated projects and run products
+build/
+.Xil/
+*.cache/
+*.gen/
+*.hw/
+*.ip_user_files/
+*.runs/
+*.sim/
+*.jou
+*.log
+*.str
+*.dcp
+*.bit
+*.ltx
+*.wdb
+*.vcd
+*.saif
+dfx_runtime.txt
+
+# Python generated files and local environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Editors and operating systems
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Local datasets, checkpoints, and training products
+algorithm/data/
+algorithm/list/
+algorithm/model/
+algorithm/Qat_Train/
+algorithm/src/Custom_Quantization_Structure/
+algorithm/scripts/qat_train_reference.py
+*.pth
+*.pt
+*.ckpt
+*.npy
+*.npz
+
+# A clean Vivado rebuild is local until it passes the publication gate.
+reports/rebuild/vivado_2025.1/
+reports/rebuild/timing_trials/
+!reports/rebuild/portable_fullpath.log
+
+# Raw historical audit reports retain host/path metadata and are not release
+# artifacts.  Their findings are summarized in AUDIT_REPORT.md.
+reports/source_audit/

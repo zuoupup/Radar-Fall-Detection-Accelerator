@@ -1,0 +1,33 @@
+cff-version: 1.2.0
+message: >-
+  If you use this software, please cite the accompanying article and this
+  software release.
+title: Radar Fall-Detection Accelerator
+type: software
+version: 1.0.0
+date-released: 2026-08-03
+repository-code: https://github.com/zuoupup/Radar-Fall-Detection-Accelerator
+license: MIT
+authors:
+  - family-names: Zhang
+    given-names: Zuo
+  - family-names: Guan
+    given-names: Yunqi
+  - family-names: Yang
+    given-names: Linxin
+  - family-names: Ye
+    given-names: Wenbin
+preferred-citation:
+  type: article
+  title: >-
+    A Robust Radar Accelerator for Continuous Fall Detection via
+    Centroid-Guided Activation and Group-wise Quantized Spatio-Temporal CNN
+  authors:
+    - family-names: Zhang
+      given-names: Zuo
+    - family-names: Guan
+      given-names: Yunqi
+    - family-names: Yang
+      given-names: Linxin
+    - family-names: Ye
+      given-names: Wenbin

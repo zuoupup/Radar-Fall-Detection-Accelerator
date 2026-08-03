@@ -1,0 +1,10 @@
+* text=auto eol=lf
+
+# These three files have byte-level SHA-256 contracts and intentionally retain
+# CRLF bytes produced/consumed by the verified regression.
+fpga/mem/*.coe -text whitespace=-blank-at-eol,-blank-at-eof,cr-at-eol
+examples/sample_input/*.txt -text whitespace=cr-at-eol
+
+# Vivado emits visually harmless blank lines at the end of some reports.
+# Preserve the sanitized report bytes so their provenance hashes stay valid.
+reports/golden_vivado_2025.1/*.rpt whitespace=-blank-at-eof

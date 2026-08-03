@@ -1,0 +1,34 @@
+{
+  "input": {
+    "streams": 1,
+    "frames_per_decision": 16,
+    "rows": 62,
+    "columns": 50,
+    "sample_bits": 8,
+    "sample_signed": false
+  },
+  "cdd": {
+    "amplitude_threshold_inclusive": 85,
+    "minimum_active_bins_inclusive": 100,
+    "centroid_displacement_threshold_strictly_greater_than_bins": 7,
+    "requires_minimum_before_maximum": true
+  },
+  "light_stnet": {
+    "spatial_channels": [1, 4, 8, 16, 32],
+    "temporal_channels": [32, 32, 32],
+    "activation_bits": 8,
+    "weight_bits": 4,
+    "weight_signed": true,
+    "fused_bias_bits": 12,
+    "scale_shift_bits": 3,
+    "fused_hardware_parameter_count": 4033
+  },
+  "memory": {
+    "weight_rom": {"width_bits": 144, "depth_words": 122},
+    "bias_scale_rom": {"width_bits": 15, "depth_words": 157},
+    "pingpong_banks": 8,
+    "pingpong_bank": {"width_bits": 8, "depth_words": 775},
+    "temporal_ram_banks": 2,
+    "temporal_ram": {"width_bits": 32, "depth_words": 128}
+  }
+}
