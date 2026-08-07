@@ -1,9 +1,9 @@
-# Power and Energy Gold Decision
+# Power and Energy Reporting Basis
 
 ## Decision
 
-The manuscript gold basis is the complete voting-inclusive Vivado 2025.1
-ZC702 implementation: **0.265 W total**, **0.159 W dynamic**, **0.105 W device
+The manuscript basis is the complete Vivado 2025.1 ZC702 implementation:
+**0.265 W total**, **0.159 W dynamic**, **0.105 W device
 static**, **2.770680 ms/window**, and **45.89 uJ/RDM**.  The sequence-specific
 analytical workload average is **23.14 uJ/RDM** at `p=3439/8055`.
 

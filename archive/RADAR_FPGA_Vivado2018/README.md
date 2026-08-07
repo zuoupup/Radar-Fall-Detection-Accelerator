@@ -22,8 +22,8 @@ The retained 2018.3 routed reports identify `CNN_top` on
 
 The 0.302 W value is a Low-confidence, vectorless Vivado estimate with no
 VCD/SAIF activity file.  It is historical evidence, not a board measurement,
-and must not replace or be averaged with the repository's voting-complete
-Vivado 2025.1/ZC702 gold result of **0.265 W**.
+and must not replace or be averaged with the repository's complete
+Vivado 2025.1/ZC702 revised result of **0.265 W**.
 
 Primary evidence:
 

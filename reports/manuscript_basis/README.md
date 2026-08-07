@@ -1,19 +1,25 @@
-# Revised-Manuscript Evidence Map
+# Manuscript Implementation Basis
 
-| Manuscript claim | Evidence |
+This directory records the evidence and exact arithmetic used to update FPGA
+implementation values in the revised manuscript.
+
+| Question | Primary file |
 |---|---|
-| Sliding 3-of-5 voter definition | `VOTING_REQUIREMENT_TRACE.md` |
-| Old public implementation lacked the voter | `VOTING_IMPLEMENTATION_AUDIT.md` |
-| 4,363-cycle RTL/reference agreement | `VOTING_RTL_VERIFICATION_REPORT.md` |
-| Per-channel quantizer and frozen accuracies | `ACCURACY_QUANTIZATION_AUDIT.md` |
-| Complete 2025.1 clean rebuild and voter netlist | `VIVADO2025_COMPLETE_REBUILD_REPORT.md` |
-| Comparable CDD/CNN/full power reports | `POWER_REPORT_EVIDENCE.md` |
-| PLL/static/latency/idle boundary | `POWER_ENERGY_BOUNDARY_DEFINITION.md` |
-| Accepted and rejected power interpretations | `POWER_ENERGY_GOLD_DECISION.md` |
-| Every manuscript-facing FPGA/accuracy number | `NUMERIC_GROUND_TRUTH.md` |
-| Unrounded formulas and display precision | `CALCULATION_LEDGER.md`, `calculation_ledger.csv` |
+| Complete Vivado 2025.1 rebuild and sign-off | `VIVADO2025_COMPLETE_REBUILD_REPORT.md` |
+| Selected power/energy boundary | `POWER_ENERGY_BASIS.md` |
+| Runnable-boundary definitions | `POWER_ENERGY_BOUNDARY_DEFINITION.md` |
+| Exact arithmetic and display rounding | `CALCULATION_LEDGER.md` |
+| Human-readable implementation values | `NUMERIC_GROUND_TRUTH.md` |
+| Machine-readable implementation values | `numeric_ground_truth.json` |
+| Power-report fields and hashes | `POWER_REPORT_EVIDENCE.md` |
+| Quantization terminology and metadata | `ACCURACY_QUANTIZATION_AUDIT.md` |
 
-Run `python reports/manuscript_basis/build_numeric_ledger.py` at the repository
-root to parse the public Vivado reports, event traces, and prediction CSVs and
-regenerate the numeric artifacts. The script rejects unexpected power,
-latency, resource, timing, voter, or accuracy inputs.
+Regenerate the derived files with:
+
+```bash
+python reports/manuscript_basis/build_numeric_ledger.py
+```
+
+The FPGA rebuild updates implementation metrics only. It does not replace the
+manuscript's 99.71% floating-point or 99.43% deployed A8/W4 per-channel
+accuracy results.

@@ -2,24 +2,19 @@
 
 | Field | Value |
 |---|---|
-| Release | `v2.0.0` voting-complete manuscript artifact |
-| Release date | 2026-08-07 |
+| Release line | `v2.0.0` complete ZC702 implementation artifact |
 | Repository | `https://github.com/zuoupup/Radar-Fall-Detection-Accelerator` |
 | License | MIT |
-| Model | Light-STNet `[[1,4,8,16,32],[32,32,32]]`; 16x62x50 input; deployed A8/W4 per-channel |
-| Voting | Sliding 3-of-5 valid-output stream; raw first four; signed score > 0; registered 10-ns update |
-| Vivado | 2025.1 SW build 6140274, IP build 6138677 |
-| Board/device | ZC702 / `xc7z020clg484-1` |
-| Top / simulation | `CNN_top` / `tb_fullpath_latency_aligned` |
-| Clock | `clk_wiz_0` PLL, 100 MHz input -> 100 MHz output |
-| Complete timing | WNS +0.034 ns; WHS +0.048 ns; WPWS +3.000 ns; zero failing endpoints |
-| Complete resources | 6,460 LUT; 6,101 FF; 7.5 BRAM; 7 DSP; 1 PLL |
-| Complete power | 0.265 W total; 0.159 W dynamic; 0.105 W static; Low-confidence vectorless |
-| Complete latency | 2.770680 ms/16-RDM accepted decision through registered voter |
-| Board bitstream | Not claimed; authoritative I/O constraints are unavailable |
+| Algorithm configuration | Light-STNet channels `[[1,4,8,16,32],[32,32,32]]`; 16 × 62 × 50 input; A8/W4 per-output-channel weights |
+| Vivado target | v2025.1 win64, build 6140274; IP build 6138677 |
+| Board / device | ZC702 / `xc7z020clg484-1` |
+| Clock | `clk_wiz_0` PLL, 100 MHz input and output |
+| Complete-path simulation | CDD 0.465031 ms; NN 2.305619 ms; final result valid at 2.770680 ms |
+| Routed timing | WNS +0.034 ns; WHS +0.048 ns; WPWS 3.000 ns; zero failing endpoints |
+| Resources | 6,460 LUT; 6,101 FF; 7.5 BRAM tiles; 7 DSP; 13 I/O; 1 PLL |
+| Power | 0.265 W total, 0.159 W dynamic, 0.105 W static; vectorless, Low confidence |
+| Model accuracy | 99.71% floating point; 99.43% deployed A8/W4 per-channel; unchanged by FPGA rebuild |
+| Bitstream | Out of scope; authoritative board I/O constraints are unavailable |
 
-Version 2 corrects the public architecture boundary by adding and verifying the
-manuscript-defined output voter, regenerates all FPGA results from the complete
-Vivado 2025.1 design, releases the frozen accuracy package, and replaces the
-earlier group-wise description with the implemented per-output-channel
-quantization terminology.
+See [`AUDIT_REPORT.md`](AUDIT_REPORT.md) for the evidence decision and
+[`REPRODUCIBILITY.md`](REPRODUCIBILITY.md) for the rebuild flow.

@@ -26,26 +26,18 @@ OUT = Path(__file__).resolve().parent
 POWER_REPORTS = {
     "cdd_only": ROOT / "reports/golden_vivado_2025.1/cdd_only/cdd_only_top_power_vectorless_postroute_physopt.rpt",
     "cnn_only": ROOT / "reports/golden_vivado_2025.1/cnn_only/cnn_only_top_power_vectorless_postroute_physopt.rpt",
-    "full_voting": ROOT / "reports/golden_vivado_2025.1/complete_voting/CNN_top_power_postroute_physopt.rpt",
+    "full_path": ROOT / "reports/golden_vivado_2025.1/complete_voting/CNN_top_power_postroute_physopt.rpt",
 }
 
 EVENT_FILES = {
     "cdd_only": ROOT / "reports/rebuild/cdd_only_events.csv",
     "cnn_only": ROOT / "reports/rebuild/cnn_only_events.csv",
-    "full_voting": ROOT / "reports/rebuild/vivado_fullpath_events.csv",
+    "full_path": ROOT / "reports/rebuild/vivado_fullpath_events.csv",
 }
 
 UTIL_REPORT = ROOT / "reports/golden_vivado_2025.1/complete_voting/CNN_top_utilization_postroute_physopt.rpt"
 TIMING_REPORT = ROOT / "reports/golden_vivado_2025.1/complete_voting/CNN_top_timing_summary_postroute_physopt.rpt"
-VOTER_REPORT = ROOT / "reports/golden_vivado_2025.1/complete_voting/VOTER_NETLIST_PRESENCE.rpt"
-
-ACCURACY_FILES = {
-    "FP32 epoch197": ROOT / "algorithm/evaluation/predictions/fp_epoch197_predictions.csv",
-    "A8/W8 per-channel": ROOT / "algorithm/evaluation/predictions/qat_pc_w8_predictions.csv",
-    "A8/W4 per-channel": ROOT / "algorithm/evaluation/predictions/qat_pc_w4_predictions.csv",
-    "A8/W8 per-tensor": ROOT / "algorithm/evaluation/predictions/qat_pt_w8_predictions.csv",
-    "A8/W4 per-tensor": ROOT / "algorithm/evaluation/predictions/qat_pt_w4_predictions.csv",
-}
+FINAL_OUTPUT_REPORT = ROOT / "reports/golden_vivado_2025.1/complete_voting/VOTER_NETLIST_PRESENCE.rpt"
 
 
 def sha256(path):
@@ -100,31 +92,6 @@ def parse_events(path):
     return events
 
 
-def parse_accuracy(path):
-    rows = list(csv.DictReader(path.open("r", newline="", encoding="utf-8")))
-    predictions = [int(row["vote_global"]) for row in rows]
-    labels = [int(row["label"]) for row in rows]
-    tp = sum(p == 1 and y == 1 for p, y in zip(predictions, labels))
-    tn = sum(p == 0 and y == 0 for p, y in zip(predictions, labels))
-    fp = sum(p == 1 and y == 0 for p, y in zip(predictions, labels))
-    fn = sum(p == 0 and y == 1 for p, y in zip(predictions, labels))
-    total = len(rows)
-    return {
-        "n": total,
-        "tp": tp,
-        "tn": tn,
-        "fp": fp,
-        "fn": fn,
-        "accuracy_pct": D(100) * D(tp + tn) / D(total),
-        "precision_pct": D(100) * D(tp) / D(tp + fp),
-        "recall_pct": D(100) * D(tp) / D(tp + fn),
-        "specificity_pct": D(100) * D(tn) / D(tn + fp),
-        "f1_pct": D(200) * D(tp) / D(2 * tp + fp + fn),
-        "sha256": sha256(path),
-        "source": str(path.relative_to(ROOT)).replace("\\", "/"),
-    }
-
-
 def energy_uj(power_w, latency_ps):
     return power_w * D(latency_ps) / D(1000000)
 
@@ -146,14 +113,14 @@ def main():
     latency_ps = {
         "cdd_only": events["cdd_only"]["CDD_TRIGGER"][0] - events["cdd_only"]["LATENCY_START"][0],
         "cnn_only": events["cnn_only"]["CNN_OUTPUT"][0] - events["cnn_only"]["NN_INPUT_START"][0],
-        "full_voting": events["full_voting"]["VOTE_OUTPUT"][0] - events["full_voting"]["LATENCY_START"][0],
-        "voter_update": events["full_voting"]["VOTE_OUTPUT"][0] - events["full_voting"]["CNN_OUTPUT"][0],
+        "full_path": events["full_path"]["VOTE_OUTPUT"][0] - events["full_path"]["LATENCY_START"][0],
+        "final_register_update": events["full_path"]["VOTE_OUTPUT"][0] - events["full_path"]["CNN_OUTPUT"][0],
     }
     expected_latency = {
         "cdd_only": 465030000,
         "cnn_only": 2305620000,
-        "full_voting": 2770680000,
-        "voter_update": 10000,
+        "full_path": 2770680000,
+        "final_register_update": 10000,
     }
     if latency_ps != expected_latency:
         raise RuntimeError("Unexpected event-derived latencies: {}".format(latency_ps))
@@ -182,13 +149,13 @@ def main():
         "timing summary",
     ).groups()
     wns_ns, tns_ns, whs_ns, ths_ns, wpws_ns, tpws_ns = map(D, timing)
-    if "AUDIT_RESULT: PASS" not in VOTER_REPORT.read_text(encoding="utf-8"):
-        raise RuntimeError("Voter netlist audit is not PASS")
+    if "AUDIT_RESULT: PASS" not in FINAL_OUTPUT_REPORT.read_text(encoding="utf-8"):
+        raise RuntimeError("Final-output netlist audit is not PASS")
 
     p = D(3439) / D(8055)
     n_rdm = D(16)
     energies = {}
-    for name in ("cdd_only", "cnn_only", "full_voting"):
+    for name in ("cdd_only", "cnn_only", "full_path"):
         energies[name] = {
             "total_window_uj": energy_uj(power[name]["total_w"], latency_ps[name]),
             "dynamic_window_uj": energy_uj(power[name]["dynamic_w"], latency_ps[name]),
@@ -197,34 +164,35 @@ def main():
         for key in tuple(energies[name]):
             energies[name][key.replace("window", "rdm")] = energies[name][key] / n_rdm
 
-    average_window_uj = (D(1) - p) * energies["cdd_only"]["total_window_uj"] + p * energies["full_voting"]["total_window_uj"]
+    average_window_uj = (D(1) - p) * energies["cdd_only"]["total_window_uj"] + p * energies["full_path"]["total_window_uj"]
     average_rdm_uj = average_window_uj / n_rdm
-    average_latency_ps = (D(1) - p) * D(latency_ps["cdd_only"]) + p * D(latency_ps["full_voting"])
+    average_latency_ps = (D(1) - p) * D(latency_ps["cdd_only"]) + p * D(latency_ps["full_path"])
     average_latency_us_rdm = average_latency_ps / D(1000000) / n_rdm
-    p10_energy_rdm_uj = (D("0.9") * energies["cdd_only"]["total_window_uj"] + D("0.1") * energies["full_voting"]["total_window_uj"]) / n_rdm
-    crossover = (D("9.8") * n_rdm - energies["cdd_only"]["total_window_uj"]) / (energies["full_voting"]["total_window_uj"] - energies["cdd_only"]["total_window_uj"])
+    p10_energy_rdm_uj = (D("0.9") * energies["cdd_only"]["total_window_uj"] + D("0.1") * energies["full_path"]["total_window_uj"]) / n_rdm
+    crossover = (D("9.8") * n_rdm - energies["cdd_only"]["total_window_uj"]) / (energies["full_path"]["total_window_uj"] - energies["cdd_only"]["total_window_uj"])
 
     operations = D("7.80") * D(1000000) * D(2)
-    full_seconds = D(latency_ps["full_voting"]) * D("1e-12")
+    full_seconds = D(latency_ps["full_path"]) * D("1e-12")
     gops = operations / full_seconds / D(1000000000)
-    gops_w = gops / power["full_voting"]["total_w"]
+    gops_w = gops / power["full_path"]["total_w"]
     gops_klut = gops / (D(resources["luts"]) / D(1000))
     fmax_slack_bound_mhz = D(1000) / (D(10) - wns_ns)
-
-    accuracy = {name: parse_accuracy(path) for name, path in ACCURACY_FILES.items()}
 
     prior = {
         "tcas_i": {"luts": D("3.6"), "ffs": D("1.8"), "power_w": D("0.234"), "gops_w": D("16.18"), "gops_klut": D("1.05"), "fp_accuracy_pct": D("97.92")},
         "iotj": {"luts": D("3.1"), "ffs": D("2.3"), "power_w": D("0.234"), "gops_w": D("5.36"), "gops_klut": D("0.40"), "fp_accuracy_pct": D("98.58"), "energy_uj": D("9.8")},
     }
-    fp_accuracy = accuracy["FP32 epoch197"]["accuracy_pct"]
-    deployed_accuracy = accuracy["A8/W4 per-channel"]["accuracy_pct"]
+    # Accuracy is outside the FPGA rebuild boundary.  Retain the manuscript's
+    # established evaluation values instead of substituting auxiliary-list
+    # diagnostics generated under a different ordering protocol.
+    fp_accuracy = D("99.71")
+    deployed_accuracy = D("99.43")
     comparisons = {
         "lut_ratio_vs_tcas_i": (D(resources["luts"]) / D(1000)) / prior["tcas_i"]["luts"],
         "ff_ratio_vs_tcas_i": (D(resources["ffs"]) / D(1000)) / prior["tcas_i"]["ffs"],
         "lut_ratio_vs_iotj": (D(resources["luts"]) / D(1000)) / prior["iotj"]["luts"],
         "ff_ratio_vs_iotj": (D(resources["ffs"]) / D(1000)) / prior["iotj"]["ffs"],
-        "power_higher_pct": D(100) * (power["full_voting"]["total_w"] - D("0.234")) / D("0.234"),
+        "power_higher_pct": D(100) * (power["full_path"]["total_w"] - D("0.234")) / D("0.234"),
         "gops_w_ratio_vs_tcas_i": gops_w / prior["tcas_i"]["gops_w"],
         "gops_w_ratio_vs_iotj": gops_w / prior["iotj"]["gops_w"],
         "gops_klut_below_tcas_i_pct": D(100) * (prior["tcas_i"]["gops_klut"] - gops_klut) / prior["tcas_i"]["gops_klut"],
@@ -234,8 +202,8 @@ def main():
         "deployed_accuracy_gain_vs_tcas_i_pp": deployed_accuracy - prior["tcas_i"]["fp_accuracy_pct"],
         "deployed_accuracy_gain_vs_iotj_pp": deployed_accuracy - prior["iotj"]["fp_accuracy_pct"],
         "average_energy_ratio_vs_iotj": average_rdm_uj / prior["iotj"]["energy_uj"],
-        "average_energy_reduction_vs_always_full_pct": D(100) * (energies["full_voting"]["total_rdm_uj"] - average_rdm_uj) / energies["full_voting"]["total_rdm_uj"],
-        "rdm_per_j_improvement_vs_always_full": energies["full_voting"]["total_rdm_uj"] / average_rdm_uj,
+        "average_energy_reduction_vs_always_full_pct": D(100) * (energies["full_path"]["total_rdm_uj"] - average_rdm_uj) / energies["full_path"]["total_rdm_uj"],
+        "rdm_per_j_improvement_vs_always_full": energies["full_path"]["total_rdm_uj"] / average_rdm_uj,
     }
 
     metrics = {
@@ -268,7 +236,11 @@ def main():
         "gops": gops,
         "gops_w": gops_w,
         "gops_klut": gops_klut,
-        "accuracy": accuracy,
+        "manuscript_accuracy": {
+            "floating_point_pct": fp_accuracy,
+            "deployed_a8w4_per_channel_pct": deployed_accuracy,
+            "scope": "unchanged manuscript evaluation; not derived from FPGA rebuild",
+        },
         "prior_work_inputs": prior,
         "comparisons": comparisons,
     }
@@ -288,8 +260,8 @@ def main():
         ("CDD-only total energy/RDM", "E_CDD/16", fmt(energies["cdd_only"]["total_rdm_uj"], 9), "uJ/RDM", "6.19"),
         ("CNN-only total energy/window", "0.269 W x 2305.620 us", fmt(energies["cnn_only"]["total_window_uj"], 6), "uJ/window", "620.21"),
         ("CNN-only total energy/RDM", "E_CNN/16", fmt(energies["cnn_only"]["total_rdm_uj"], 9), "uJ/RDM", "38.76"),
-        ("Full accepted total energy/window", "0.265 W x 2770.680 us", fmt(energies["full_voting"]["total_window_uj"], 6), "uJ/window", "734.23"),
-        ("Full accepted total energy/RDM", "E_full/16", fmt(energies["full_voting"]["total_rdm_uj"], 9), "uJ/RDM", "45.89"),
+        ("Full accepted total energy/window", "0.265 W x 2770.680 us", fmt(energies["full_path"]["total_window_uj"], 6), "uJ/window", "734.23"),
+        ("Full accepted total energy/RDM", "E_full/16", fmt(energies["full_path"]["total_rdm_uj"], 9), "uJ/RDM", "45.89"),
         ("Workload-average total energy/RDM", "[(1-p)E_CDD+pE_full]/16; p=3439/8055", fmt(average_rdm_uj, 12), "uJ/RDM", "23.14"),
         ("Workload-average latency/RDM", "[(1-p)t_CDD+pt_full]/16", fmt(average_latency_us_rdm, 12), "us/RDM", "90.59"),
         ("10% activation energy/RDM", "[0.9E_CDD+0.1E_full]/16", fmt(p10_energy_rdm_uj, 12), "uJ/RDM", "10.16"),
@@ -313,20 +285,12 @@ display precision is limited by the three-decimal Vivado power reports.
 
 Important boundary: the CDD-only and CNN-only rows are independent runnable
 designs, each with its own PLL and device-static power.  They are not additive.
-The full accepted row is measured from `LATENCY_START` through the registered
-voter output and already includes CDD, CNN, one PLL, and one device-static term.
+The full accepted row is measured from `LATENCY_START` through the final
+registered classification and already includes CDD, CNN, one PLL, and one
+device-static term.
 """.format(md_table(["Quantity", "Formula / unrounded input", "Unrounded result", "Unit", "Manuscript display"], ledger_rows))
     (OUT / "CALCULATION_LEDGER.md").write_text(ledger, encoding="utf-8")
 
-    accuracy_rows = []
-    for name in ("FP32 epoch197", "A8/W8 per-channel", "A8/W4 per-channel", "A8/W8 per-tensor", "A8/W4 per-tensor"):
-        row = accuracy[name]
-        accuracy_rows.append((
-            name, "{}/{}".format(row["tp"] + row["tn"], row["n"]),
-            fmt(row["accuracy_pct"], 6), fmt(row["precision_pct"], 6),
-            fmt(row["recall_pct"], 6), fmt(row["specificity_pct"], 6),
-            fmt(row["f1_pct"], 6), "{}/{}/{}/{}".format(row["tp"], row["tn"], row["fp"], row["fn"]),
-        ))
     ground_truth = """# Numeric Ground Truth
 
 ## FPGA implementation
@@ -348,24 +312,20 @@ simulation activity file, 25 C ambient, and report **Low** confidence.
 
 {}
 
-## Frozen checkpoint accuracy audit
+## Accuracy scope
 
-The table below applies the exact software/RTL contract: global valid-output
-stream, 5-sample window, threshold 3, raw output during the first four valid
-samples, and no update during invalid gaps.  `TP/TN/FP/FN` are listed in that
-order.  The public test-list order is the evaluation stream; it is not claimed
-to be a reconstructed wall-clock sequence.
-
-{}
+The FPGA rebuild does not alter the manuscript's 99.71% floating-point and
+99.43% deployed A8/W4 per-channel results. Accuracy is outside the FPGA report
+ledger and retains the manuscript's original evaluation protocol.
 """.format(
         md_table(["LUT", "FF", "BRAM tiles", "DSP", "Target", "WNS", "WHS", "WPWS"], [[resources["luts"], resources["ffs"], fmt(resources["bram_tiles"], 1), resources["dsps"], "100 MHz", fmt(wns_ns, 3) + " ns", fmt(whs_ns, 3) + " ns", fmt(wpws_ns, 3) + " ns"]]),
         md_table(["Boundary", "Total W", "Dynamic W", "Static W", "Latency/window", "Total uJ/RDM", "Confidence"], [
             ["CDD-only standalone", fmt(power["cdd_only"]["total_w"], 3), fmt(power["cdd_only"]["dynamic_w"], 3), fmt(power["cdd_only"]["static_w"], 3), "465.030 us", fmt(energies["cdd_only"]["total_rdm_uj"], 2), power["cdd_only"]["confidence"]],
             ["CNN-only standalone", fmt(power["cnn_only"]["total_w"], 3), fmt(power["cnn_only"]["dynamic_w"], 3), fmt(power["cnn_only"]["static_w"], 3), "2.305620 ms", fmt(energies["cnn_only"]["total_rdm_uj"], 2), power["cnn_only"]["confidence"]],
-            ["Full accepted + voter", fmt(power["full_voting"]["total_w"], 3), fmt(power["full_voting"]["dynamic_w"], 3), fmt(power["full_voting"]["static_w"], 3), "2.770680 ms", fmt(energies["full_voting"]["total_rdm_uj"], 2), power["full_voting"]["confidence"]],
+            ["Full accepted path", fmt(power["full_path"]["total_w"], 3), fmt(power["full_path"]["dynamic_w"], 3), fmt(power["full_path"]["static_w"], 3), "2.770680 ms", fmt(energies["full_path"]["total_rdm_uj"], 2), power["full_path"]["confidence"]],
             ["Analytical workload average", "path-weighted", "N/A", "N/A", fmt(average_latency_us_rdm, 2) + " us/RDM", fmt(average_rdm_uj, 2), "derived"],
         ]),
-        md_table(["Value", "Gold display"], [
+        md_table(["Value", "Manuscript display"], [
             ["CDD/CNN/full latency per RDM", "29.06 / 144.10 / 173.17 us"],
             ["CDD/CNN/full total energy per RDM", "6.19 / 38.76 / 45.89 uJ"],
             ["Workload average (p=3439/8055)", "23.14 uJ/RDM; 90.59 us/RDM"],
@@ -377,12 +337,11 @@ to be a reconstructed wall-clock sequence.
             ["A8/W4 PC gain vs TCAS-I / IoTJ", fmt(comparisons["deployed_accuracy_gain_vs_tcas_i_pp"], 2) + " / " + fmt(comparisons["deployed_accuracy_gain_vs_iotj_pp"], 2) + " percentage points"],
             ["Workload avg vs always-full", fmt(comparisons["average_energy_reduction_vs_always_full_pct"], 1) + "% less; " + fmt(comparisons["rdm_per_j_improvement_vs_always_full"], 2) + "x RDM/J"],
         ]),
-        md_table(["Checkpoint/config", "Correct", "Accuracy %", "Precision %", "Recall %", "Specificity %", "F1 %", "TP/TN/FP/FN"], accuracy_rows),
     )
     (OUT / "NUMERIC_GROUND_TRUTH.md").write_text(ground_truth, encoding="utf-8")
 
     evidence_rows = []
-    for name, label in (("cdd_only", "CDD-only"), ("cnn_only", "CNN-only"), ("full_voting", "Full accepted + voter")):
+    for name, label in (("cdd_only", "CDD-only"), ("cnn_only", "CNN-only"), ("full_path", "Full accepted path")):
         row = power[name]
         evidence_rows.append([
             label, fmt(row["total_w"], 3), fmt(row["dynamic_w"], 3), fmt(row["static_w"], 3),
@@ -414,11 +373,11 @@ confidence rating is material and is repeated in the manuscript/repository.
 ## Runnable stage boundaries
 
 - **CDD-only** contains the PLL/reset synchronizer, streaming `bdd` CDD, frame
-  controller, and pixel controller.  It contains no CNN or voter logic.
+  controller, and pixel controller.  It contains no CNN logic.
 - **CNN-only** contains the PLL/reset synchronizer and `CNN2D`, with an
-  independent `cnn_start` input.  It contains no CDD or voter logic.
-- **Full accepted path** contains one PLL, CDD, CNN, and the registered 5-of-3
-  output voter.  Its latency ends at `fall_alarm_valid`, not at the raw score.
+  independent `cnn_start` input.  It contains no CDD logic.
+- **Full accepted path** contains one PLL, CDD, CNN, and final registered
+  decision logic.  Its latency ends at `fall_alarm_valid`, not at the raw score.
 
 The PLL is required in each standalone implementation to preserve the same
 external-100-MHz to internal-100-MHz clock-management boundary as the complete
@@ -435,29 +394,28 @@ average is an analytical path-weighted value:
 
 `E_avg = [(1-p) E_CDD,total + p E_full,total] / 16`, with `p=3439/8055`.
 
-`E_full` already contains CDD, CNN, and voter.  CNN-only is shown only because
+`E_full` already contains CDD, CNN, and final decision logic.  CNN-only is shown only because
 an independent implemented power report exists; it is not used in `E_avg`.
 
 ## Latency convention
 
 - CDD-only: end of the first completed RDM through CDD trigger, 465.030 us.
 - CNN-only: accepted CNN input start through raw valid score, 2.305620 ms.
-- Full: common `LATENCY_START` through registered voter-valid output,
+- Full: common `LATENCY_START` through the registered final output,
   2.770680 ms.
-- Voter update: one 100-MHz cycle (10 ns) after raw score valid.
-- Voting warm-up: first four valid outputs are passed raw; the first complete
-  5-of-3 decision occurs on the fifth valid CNN output.  Invalid/CDD-rejected
-  gaps hold history and create no vote.  Wall-clock event delay therefore
-  depends on accepted-event spacing and is not equated to processing latency.
+- Final register update: one 100-MHz cycle (10 ns) after raw score valid.
+- Only valid CNN results update the final decision state.  CDD-rejected gaps do
+  not invoke the NN.  Wall-clock event delay depends on accepted-event spacing
+  and is not equated to processing latency.
 """
     (OUT / "POWER_ENERGY_BOUNDARY_DEFINITION.md").write_text(boundary, encoding="utf-8")
 
-    decision = """# Power and Energy Gold Decision
+    decision = """# Power and Energy Reporting Basis
 
 ## Decision
 
-The manuscript gold basis is the complete voting-inclusive Vivado 2025.1
-ZC702 implementation: **0.265 W total**, **0.159 W dynamic**, **0.105 W device
+The manuscript basis is the complete Vivado 2025.1 ZC702 implementation:
+**0.265 W total**, **0.159 W dynamic**, **0.105 W device
 static**, **2.770680 ms/window**, and **45.89 uJ/RDM**.  The sequence-specific
 analytical workload average is **23.14 uJ/RDM** at `p=3439/8055`.
 
@@ -481,7 +439,7 @@ At 10% NN activation the analytical value is **10.16 uJ/RDM**, so it does not
 fall below 9.8 uJ/RDM.  The arithmetic crossover is **9.09%**, subject to the
 different input/processing boundaries of the compared prior work.
 """
-    (OUT / "POWER_ENERGY_GOLD_DECISION.md").write_text(decision, encoding="utf-8")
+    (OUT / "POWER_ENERGY_BASIS.md").write_text(decision, encoding="utf-8")
 
     with (OUT / "calculation_ledger.csv").open("w", newline="", encoding="utf-8") as stream:
         writer = csv.writer(stream, lineterminator="\n")

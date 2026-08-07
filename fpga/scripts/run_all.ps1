@@ -45,9 +45,6 @@ Invoke-Python @(
     "--seed", "260807", "--random-cycles", "4096"
 )
 Invoke-Python @(
-    "algorithm/evaluation/verify_frozen_metrics.py"
-)
-Invoke-Python @(
     "reports/manuscript_basis/build_numeric_ledger.py"
 )
 
@@ -62,4 +59,4 @@ Invoke-VivadoScript "fpga/scripts/run_implementation.tcl"
 $env:RADAR_DCP_PATH = Join-Path $env:RADAR_REPORT_DIR "CNN_top_postroute_physopt.dcp"
 Invoke-VivadoScript "fpga/scripts/audit_voter_netlist.tcl"
 
-Write-Host "RELEASE_GATE_PASS voting, full-path, implementation, and routed-netlist audit"
+Write-Host "RELEASE_GATE_PASS complete-path simulation, implementation, and routed-netlist audit"

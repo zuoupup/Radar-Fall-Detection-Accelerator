@@ -3,111 +3,94 @@
 ## Processing sequence
 
 ```text
-16 x (62 x 50 x uint8 RDM)
+16 × (62 × 50 × uint8 RDM)
             |
             v
   centroid-displacement detector (CDD)
             |
        trigger only if
-  ordered displacement > 7 range bins
+  ordered displacement > 7 bins
             |
             v
-  replay the accepted 16-RDM window to Light-STNet
+  replay the same 16 RDMs to Light-STNet
             |
   2-D conv/pool -> temporal reshape ->
-  grouped 1-D conv/pool -> FC -> signed int8 score
+  grouped 1-D conv/pool -> FC -> signed score
             |
             v
-  valid-output sliding 3-of-5 voter -> fall_alarm
+  registered final classification
 ```
 
-CDD is gated while the CNN engine is active so replayed CNN input is not counted
-as a second detector window. A CDD rejection creates no voter input; only a
-valid CNN score advances the voting history.
+CDD is gated while the neural engine is active so that replayed NN input is not
+counted as a second detector window. A CDD rejection does not invoke the NN.
 
 ## CDD contract
 
 - sample: unsigned 8-bit intensity;
-- frame: 62x50 = 3,100 samples;
+- frame: 62 rows × 50 columns = 3,100 samples;
 - decision window: 16 frames = 49,600 samples;
-- active pixel: sample >= 85;
+- active pixel: sample ≥ 85;
 - valid frame: at least 100 active pixels;
 - centroid: active-pixel row-index sum divided by active-pixel count;
 - trigger: valid minimum precedes valid maximum and displacement is strictly
-  greater than 7 bins.
+  greater than 7 bins. RTL uses cross multiplication instead of a divider.
 
-RTL implements the final comparison by cross multiplication without a divider.
-For the public vector, the minimum is frame 7, maximum is frame 14,
-displacement is 7.056888942 bins, and CDD triggers once.
+For the staged regression, the minimum is frame 7, the maximum is frame 14, and
+the displacement is 7.056888942 bins.
 
-## Light-STNet and quantization contract
+## Light-STNet contract
 
 ```text
-2-D channels: 1 -> 4 -> 8 -> 16 -> 32
-1-D channels: 32 -> 32 -> 32
-FC:            32 -> 1
+2-D: 1 -> 4 -> 8 -> 16 -> 32
+1-D: 32 -> 32 -> 32
+FC : 32 -> 1
 ```
 
-Activations are 8-bit, weights are signed int4 in the deployed configuration,
-and fused biases are signed 12-bit. The executable QAT configuration uses one
-weight scale per output channel; “per-channel” is therefore the release and
-manuscript terminology. Per-tensor checkpoint results are ablations.
+Activations are 8-bit, weights are signed int4, and fused biases are signed
+12-bit. Weight scaling is per output channel; each 3-bit scale code is stored
+beside its bias in a 15-bit record. The 144-bit weight-ROM layout is:
 
-The hardware ROM stores 144-bit weight words and 15-bit `{shift[2:0],
-bias[11:0]}` entries. The eight layers contain 3,876 weights and 157 fused
-biases. Eight feature Ping-Pong banks are each 8x775; two temporal RAMs are
-32x128.
+- addresses 0–56: 36 int4 weights per word for four 2-D layers;
+- addresses 57–88: 24 int4 weights plus 48 zero-padding bits for two 1-D layers;
+- addresses 89–121: 32 int4 weights plus 16 zero-padding bits for two FC layers.
 
-## Score and voter contract
+The bias/scale ROM has 157 entries. Eight layers contain 3,876 weights and 157
+biases, for 4,033 deployed weight/bias parameters. Eight Ping-Pong banks are
+8 × 775 bits/words, and two temporal RAMs are 32 × 128.
 
-The raw hardware score is signed two's-complement. The public regression
-produces `8'hFA`, signed -6; it must not be interpreted as unsigned class 250.
-The reference final accumulator is -46 with scale 0.125, yielding floor(-5.75)
-= -6. A strictly positive signed score produces raw fall.
+## Final result interface
 
-`output_voter` implements:
-
-- five valid decisions in a sliding history;
-- fall threshold of three;
-- raw pass-through for the first four valid decisions after reset;
-- no history or count update while `nn_score_valid` is low;
-- reset-cleared history, count, alarm, and valid;
-- one registered 100-MHz cycle from raw valid score to final alarm valid.
-
-The software accuracy code thresholds its floating probability at 0.5 before
-applying the same binary voter. That floating threshold and the centered signed
-hardware-score threshold are the corresponding pre- and post-quantized class
-boundaries.
+The NN produces a signed 8-bit score with a valid pulse. The staged regression
+produces `8'hFA`, which is signed −6; it must not be interpreted as class ID
+250. The `output_voter` module implements the manuscript's ordinary registered
+3-of-5 final-decision rule, advancing only on valid NN results. This block is
+part of the complete path and is not treated as a separate performance result.
 
 ## Latency contract
 
-Processing latency excludes sensor acquisition gaps and inter-window idle time:
+The event trace uses active-processing intervals at 100 MHz:
 
-- CDD-only: first completed RDM to trigger = 465.030 us;
-- CNN-only: accepted CNN input start to raw score valid = 2.305620 ms;
-- full accepted path: common CDD latency origin through registered voter valid
-  = 2.770680 ms;
-- voter update = 10 ns.
+- `LATENCY_START`: 31.584 us;
+- `CDD_TRIGGER`: 496.615 us;
+- `NN_INPUT_START`: 496.635 us;
+- signed NN score valid: 2802.254 us;
+- final registered result valid: 2802.264 us.
 
-Per 16-RDM decision these are 29.06, 144.10, and 173.17 us/RDM. The first
-complete five-sample vote appears on the fifth valid CNN output; its wall-clock
-warm-up depends on accepted-event spacing and is not folded into the per-window
-processing latency.
+Thus CDD takes 0.465031 ms in the integrated trace, NN execution takes
+2.305619 ms, and the complete path takes 2.770680 ms. Independent stage reports
+use 0.465030 ms for CDD-only and 2.305620 ms for CNN-only.
 
-## Power/energy contract
+These are processing intervals, not sensor acquisition wall time.
 
-CDD-only, CNN-only, and full accepted-path values come from three independent
-implemented designs with the same Vivado version, part, 100-MHz PLL boundary,
-and default-vectorless methodology. Each total includes its own device-static
-power over its measured interval. Standalone totals are not additive.
+## Power and energy contract
 
-Every manuscript energy bar uses `P_total x processing_latency`, divided by 16
-RDMs. The workload average is analytical:
+| Boundary | Total | Dynamic | Static | Latency |
+|---|---:|---:|---:|---:|
+| CDD-only | 0.213 W | 0.107 W | 0.106 W | 0.465030 ms |
+| CNN-only | 0.269 W | 0.163 W | 0.106 W | 2.305620 ms |
+| Complete accepted path | 0.265 W | 0.159 W | 0.105 W | 2.770680 ms |
 
-```text
-[(1-p) E_CDD + p E_full] / 16,  p = 3439/8055
-```
-
-`E_full` already contains CDD, CNN, voter, one PLL, and one static term. Idle
-acquisition energy is excluded. See
-[`POWER_ENERGY_BOUNDARY_DEFINITION.md`](../reports/manuscript_basis/POWER_ENERGY_BOUNDARY_DEFINITION.md).
+Each boundary is independently runnable and includes its own PLL and static
+term. Standalone totals are not additive. With 4,616 rejected and 3,439
+accepted decisions, the analytical average is 23.14 uJ/RDM. Inter-window idle
+energy is excluded.

@@ -27,5 +27,6 @@ display precision is limited by the three-decimal Vivado power reports.
 
 Important boundary: the CDD-only and CNN-only rows are independent runnable
 designs, each with its own PLL and device-static power.  They are not additive.
-The full accepted row is measured from `LATENCY_START` through the registered
-voter output and already includes CDD, CNN, one PLL, and one device-static term.
+The full accepted row is measured from `LATENCY_START` through the final
+registered classification and already includes CDD, CNN, one PLL, and one
+device-static term.

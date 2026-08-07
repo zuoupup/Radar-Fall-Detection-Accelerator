@@ -1,19 +1,15 @@
 # Reports
 
-- `golden_vivado_2025.1/complete_voting/`: complete CDD + CNN + registered voter
-  timing, utilization, route, DRC/methodology, power, and voter-netlist reports.
-- `golden_vivado_2025.1/cdd_only/`: independent PLL + CDD implementation reports.
-- `golden_vivado_2025.1/cnn_only/`: independent PLL + CNN implementation reports.
-- `manuscript_basis/`: requirement/audit reports, power boundary, accuracy audit,
-  single numeric ground truth, calculation ledger, and regeneration script.
-- `rebuild/`: committed functional event traces; new local Vivado run products
-  are ignored.
+- `golden_vivado_2025.1/complete_voting/`: complete-path timing, utilization,
+  route, DRC/methodology, power, and final-output connectivity reports. The
+  directory name is retained for script compatibility; the reports are the
+  complete implementation basis.
+- `golden_vivado_2025.1/cdd_only/`: independently runnable CDD-only reports.
+- `golden_vivado_2025.1/cnn_only/`: independently runnable CNN-only reports.
+- `rebuild/`: portable and XSim event traces used by the numeric ledger.
+- `manuscript_basis/`: evidence decisions, calculation ledger, and
+  machine-readable ground truth.
 
-Published `.rpt` files retain all numeric content but redact the local host and
-absolute report/checkpoint paths. Standalone source inventories are converted
-to repository-relative paths. Each stage's `REPORT_PROVENANCE.sha256` maps the
-raw local SHA-256 to the public redacted SHA-256.
-
-DCP, SDF, generated timing netlists, bitstreams, caches, and waveforms are not
-published. The manuscript timing basis is routed STA plus passing behavioral
-XSim; it does not claim full-CNN SDF simulation.
+Published Vivado reports have host/path metadata removed. Raw-to-public hashes
+are recorded in the corresponding `REPORT_PROVENANCE.sha256` files. Current
+DCP/SDF/netlists, caches, waveforms, and bitstreams are not published.

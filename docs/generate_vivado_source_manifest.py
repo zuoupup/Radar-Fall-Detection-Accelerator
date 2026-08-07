@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Hash the repository inputs that recreate the voting-complete Vivado run."""
+"""Hash the repository inputs that recreate the complete Vivado run."""
 
 import hashlib
 from pathlib import Path

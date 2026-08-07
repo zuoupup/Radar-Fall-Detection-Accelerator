@@ -1,57 +1,49 @@
 # Algorithm Artifacts
 
-This directory contains both the deployed hardware parameter export and the
-frozen manuscript-accuracy evaluation package.
+This directory contains the Light-STNet definition, exported hardware
+parameters, and deterministic reference checks for the RTL implementation.
 
-## Dependency-free hardware checks
+## Hardware-parameter checks
 
-```bash
-python algorithm/scripts/pack_hardware_parameters.py
-python algorithm/scripts/verify_fullpath_reference.py \
-  --events reports/rebuild/vivado_fullpath_events.csv
-```
-
-The packer validates every W4 weight, 12-bit fused bias, and power-of-two scale,
-reconstructs the 122-word weight ROM and 157-word bias/scale ROM, and checks the
-published hashes. The full-path verifier independently recomputes the CDD
-trigger and signed final score, then checks the raw and registered voter events.
-
-## Frozen accuracy package
-
-[`evaluation/`](evaluation/) includes:
-
-- five selected FP32/fake-quantized checkpoints;
-- the exact 1,388-entry test-list manifest;
-- frozen prediction CSVs;
-- FP32 and QAT prediction-reconstruction scripts;
-- the custom fake-quantization source needed to load the checkpoints;
-- a standard-library-only metric and artifact-hash verifier.
-
-Run:
+From the repository root:
 
 ```bash
-python algorithm/evaluation/verify_frozen_metrics.py
+python3 algorithm/scripts/pack_hardware_parameters.py
+python3 algorithm/scripts/verify_fullpath_reference.py \
+  --events reports/rebuild/portable_fullpath_events.csv
 ```
 
-The deployed checkpoint is A8/W4 with per-output-channel weight scaling and
-achieves 99.783862% under the global 3-of-5 test-list-stream vote. Per-tensor
-A8/W8 and A8/W4 are published as ablations, not as the deployed quantizer.
+The packer validates every W4 weight, 12-bit bias, and power-of-two shift,
+reconstructs the exact 122-word weight ROM and 157-word bias/scale ROM, and
+checks their SHA-256 values. The verifier independently recomputes the CDD
+decision and signed quantized score before comparing the RTL event log.
 
-Checkpoint-to-prediction replay requires the radar dataset, which is not
-redistributed. Prediction-to-metric reproduction is self-contained. Exact
-commands and the recorded Python/PyTorch/NumPy environment are in
-[`evaluation/README.md`](evaluation/README.md).
+## Quantization boundary
+
+The deployed implementation uses per-output-channel weight scaling. There are
+eight quantized layers and 157 output-channel/bias entries. Each physical bias
+record is a fixed 15-bit value containing a 3-bit scale code and a 12-bit signed
+bias. A native per-tensor representation would need 1,908 bias-plus-scale bits;
+the per-channel representation needs 2,355 bits. Both map to the same fixed
+157 × 15-bit memory and scaling datapath in the common engine, so no additional
+LUT, FF, BRAM, DSP, or arithmetic unit is introduced between those modes.
 
 ## Source inventory
 
-- `src/network/Network9.py`: compact Light-STNet definition used by parameter export.
-- `evaluation/source/`: frozen evaluation model and fake-quantization reconstruction.
-- `exported_params/`: parameters that reproduce the deployed ROM images.
-- `configs/hardware_config.json`: machine-readable hardware numeric contract.
-- `scripts/voting_reference.py`: bit-accurate voter reference/vector generator.
+- `src/network/Network9.py`: Light-STNet/RDTNet network definition.
 - `scripts/export_reference.py`: parameter-export reference.
+- `scripts/pack_hardware_parameters.py`: ROM packing and hash checks.
+- `scripts/verify_fullpath_reference.py`: independent complete-path checker.
+- `exported_params/`: deployed parameter files.
+- `configs/hardware_config.json`: machine-readable hardware contract.
 
-The frozen test list is lexicographically ordered and is not a reconstructed
-wall-clock stream; published accuracy is therefore named test-list-stream
-voted accuracy. Continuous event-level claims use separate real-sequence
-evidence described in the paper.
+## Training and evaluation scope
+
+The manuscript reports 99.71% floating-point accuracy and 99.43% deployed
+A8/W4 per-channel accuracy. Those values and their original evaluation protocol
+are unchanged by the FPGA rebuild.
+
+The radar dataset, local training products, and checkpoints are not
+redistributed. The public scripts and exported parameters support the
+algorithm-to-RTL checks; the repository does not claim a complete retraining
+environment.
