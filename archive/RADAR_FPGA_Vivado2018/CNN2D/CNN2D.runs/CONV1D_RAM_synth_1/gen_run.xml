@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GenRun Id="CONV1D_RAM_synth_1" LaunchPart="xc7vx485tffg1157-1" LaunchTime="1774785493">
+  <File Type="PA-TCL" Name="CONV1D_RAM.tcl"/>
+  <File Type="REPORTS-TCL" Name="CONV1D_RAM_reports.tcl"/>
+  <File Type="RDS-RDS" Name="CONV1D_RAM.vds"/>
+  <File Type="RDS-UTIL" Name="CONV1D_RAM_utilization_synth.rpt"/>
+  <File Type="RDS-UTIL-PB" Name="CONV1D_RAM_utilization_synth.pb"/>
+  <File Type="RDS-DCP" Name="CONV1D_RAM.dcp"/>
+  <FileSet Name="sources" Type="BlockSrcs" RelSrcDir="$PSRCDIR/CONV1D_RAM">
+    <File Path="$PSRCDIR/sources_1/ip/CONV1D_RAM/CONV1D_RAM.xci">
+      <FileInfo>
+        <Attr Name="UsedIn" Val="synthesis"/>
+        <Attr Name="UsedIn" Val="implementation"/>
+        <Attr Name="UsedIn" Val="simulation"/>
+      </FileInfo>
+    </File>
+    <Config>
+      <Option Name="TopModule" Val="CONV1D_RAM"/>
+      <Option Name="UseBlackboxStub" Val="1"/>
+    </Config>
+  </FileSet>
+  <FileSet Name="constrs_in" Type="BlockSrcs" RelSrcDir="$PSRCDIR/CONV1D_RAM">
+    <File Path="$PSRCDIR/sources_1/ip/CONV1D_RAM/CONV1D_RAM.xci">
+      <FileInfo>
+        <Attr Name="UsedIn" Val="synthesis"/>
+        <Attr Name="UsedIn" Val="implementation"/>
+        <Attr Name="UsedIn" Val="simulation"/>
+      </FileInfo>
+    </File>
+    <Config>
+      <Option Name="TopModule" Val="CONV1D_RAM"/>
+      <Option Name="UseBlackboxStub" Val="1"/>
+    </Config>
+  </FileSet>
+  <FileSet Name="utils" Type="Utils" RelSrcDir="$PSRCDIR/utils_1">
+    <Filter Type="Utils"/>
+    <Config>
+      <Option Name="TopAutoSet" Val="TRUE"/>
+    </Config>
+  </FileSet>
+  <Strategy Version="1" Minor="2">
+    <StratHandle Name="Vivado Synthesis Defaults" Flow="Vivado Synthesis 2018"/>
+    <Step Id="synth_design"/>
+  </Strategy>
+</GenRun>

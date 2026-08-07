@@ -41,6 +41,12 @@ post-route physical optimization 后时序通过（`WNS = 0.004 ns`），但功�
 `[[1, 4, 8, 16, 32], [32, 32, 32]]`，硬件参数采用 A8/W4、12-bit 有符号融合
 bias 和 3-bit 移位量化尺度。
 
+历史原始工程另存于
+[`archive/RADAR_FPGA_Vivado2018/`](archive/RADAR_FPGA_Vivado2018/)：
+它是此前运行的 Vivado 2018.3 / `xc7vx485tffg1157-1` 工程归档。其
+0.302 W 历史报告与本仓库选定的 Vivado 2025.1 级联金标准 0.265 W 分开保存，
+不得混写或互相替换。
+
 ## 已验证的功能复现
 
 测试环境为 Python 3.6.8 和 Icarus Verilog 12.0；Python 部分仅使用标准库：

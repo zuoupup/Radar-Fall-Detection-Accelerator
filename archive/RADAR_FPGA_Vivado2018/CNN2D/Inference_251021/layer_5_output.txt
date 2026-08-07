@@ -1,0 +1,98 @@
+Sample 0:
+Channel 0:
+0.000000
+
+Channel 1:
+0.000000
+
+Channel 2:
+0.000000
+
+Channel 3:
+2.250000
+
+Channel 4:
+3.250000
+
+Channel 5:
+0.000000
+
+Channel 6:
+0.000000
+
+Channel 7:
+0.250000
+
+Channel 8:
+0.000000
+
+Channel 9:
+0.000000
+
+Channel 10:
+8.250000
+
+Channel 11:
+0.000000
+
+Channel 12:
+0.000000
+
+Channel 13:
+0.000000
+
+Channel 14:
+0.000000
+
+Channel 15:
+3.000000
+
+Channel 16:
+28.750000
+
+Channel 17:
+39.500000
+
+Channel 18:
+20.250000
+
+Channel 19:
+17.000000
+
+Channel 20:
+0.000000
+
+Channel 21:
+0.000000
+
+Channel 22:
+0.000000
+
+Channel 23:
+2.000000
+
+Channel 24:
+0.000000
+
+Channel 25:
+0.000000
+
+Channel 26:
+30.750000
+
+Channel 27:
+51.000000
+
+Channel 28:
+0.000000
+
+Channel 29:
+0.250000
+
+Channel 30:
+0.000000
+
+Channel 31:
+7.250000
+
+

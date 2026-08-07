@@ -1,0 +1,1580 @@
+#-----------------------------------------------------------
+# Vivado v2018.3 (64-bit)
+# SW Build 2405991 on Thu Dec  6 23:38:27 MST 2018
+# IP Build 2404404 on Fri Dec  7 01:43:56 MST 2018
+# Start of session at: Mon Mar 30 22:33:03 2026
+# Process ID: 20972
+# Current directory: C:/Users/ethan/Desktop/CNN2D/CNN2D.runs/synth_1
+# Command line: vivado.exe -log CNN_top.vds -product Vivado -mode batch -messageDb vivado.pb -notrace -source CNN_top.tcl
+# Log file: C:/Users/ethan/Desktop/CNN2D/CNN2D.runs/synth_1/CNN_top.vds
+# Journal file: C:/Users/ethan/Desktop/CNN2D/CNN2D.runs/synth_1\vivado.jou
+#-----------------------------------------------------------
+source CNN_top.tcl -notrace
+Command: synth_design -top CNN_top -part xc7vx485tffg1157-1
+Starting synth_design
+Attempting to get a license for feature 'Synthesis' and/or device 'xc7vx485t'
+INFO: [Common 17-349] Got license for feature 'Synthesis' and/or device 'xc7vx485t'
+INFO: Launching helper process for spawning children vivado processes
+INFO: Helper process launched with PID 17512 
+---------------------------------------------------------------------------------
+Starting RTL Elaboration : Time (s): cpu = 00:00:01 ; elapsed = 00:00:02 . Memory (MB): peak = 470.855 ; gain = 102.176
+---------------------------------------------------------------------------------
+INFO: [Synth 8-6157] synthesizing module 'CNN_top' [C:/Users/ethan/Desktop/CNN2D/CNN2D.srcs/sources_1/new/CNN_top.v:2]
+	Parameter DIN_WIDTH bound to: 8 - type: integer 
+	Parameter DOUT_WIDTH bound to: 8 - type: integer 
+INFO: [Synth 8-6157] synthesizing module 'bdd' [C:/Users/ethan/Desktop/CNN2D/CNN2D.srcs/sources_1/new/bdd.v:10]
+	Parameter DATA_WIDTH bound to: 8 - type: integer 
+	Parameter DELTA_THRESHOLD bound to: 7 - type: integer 
+	Parameter FRAME_NUM bound to: 16 - type: integer 
+INFO: [Synth 8-6157] synthesizing module 'frame_ctrl' [C:/Users/ethan/Desktop/CNN2D/CNN2D.srcs/sources_1/new/frame_ctrl.v:10]
+	Parameter DATA_WIDTH bound to: 8 - type: integer 
+	Parameter FRAME_VALID_COUNTS bound to: 100 - type: integer 
+	Parameter ROW_NUMS bound to: 62 - type: integer 
+INFO: [Synth 8-6157] synthesizing module 'pixel_ctrl' [C:/Users/ethan/Desktop/CNN2D/CNN2D.srcs/sources_1/new/pixel_ctrl.v:10]
+	Parameter DATA_WIDTH bound to: 8 - type: integer 
+	Parameter AMP_THRESHOLD bound to: 85 - type: integer 
+	Parameter COL_NUMS bound to: 50 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'pixel_ctrl' (1#1) [C:/Users/ethan/Desktop/CNN2D/CNN2D.srcs/sources_1/new/pixel_ctrl.v:10]
+INFO: [Synth 8-6155] done synthesizing module 'frame_ctrl' (2#1) [C:/Users/ethan/Desktop/CNN2D/CNN2D.srcs/sources_1/new/frame_ctrl.v:10]
+INFO: [Synth 8-6155] done synthesizing module 'bdd' (3#1) [C:/Users/ethan/Desktop/CNN2D/CNN2D.srcs/sources_1/new/bdd.v:10]
+INFO: [Synth 8-6157] synthesizing module 'CNN2D' [C:/Users/ethan/Desktop/CNN2D/CNN2D.srcs/sources_1/new/CNN2D.v:6]
+	Parameter DIN_WIDTH bound to: 8 - type: integer 
+	Parameter DOUT_WIDTH bound to: 8 - type: integer 
+	Parameter SRAM_WIDTH bound to: 10 - type: integer 
+	Parameter SRAM_NUM bound to: 8 - type: integer 
+	Parameter NUM bound to: 9 - type: integer 
+	Parameter WEIGHT_WIDTH bound to: 4 - type: integer 
+	Parameter MUL_WIDTH bound to: 12 - type: integer 
+	Parameter DOUT_WIDTH_1D bound to: 14 - type: integer 
+	Parameter DOUT_WIDTH_2D bound to: 16 - type: integer 
+	Parameter BIAS_WIDTH bound to: 12 - type: integer 
+	Parameter SCALE_WIDTH bound to: 3 - type: integer 
+	Parameter SCALE_IN_WIDTH bound to: 20 - type: integer 
+	Parameter MAX_WIDTH bound to: 6 - type: integer 
+	Parameter IDLE bound to: 9'b000000001 
+	Parameter LAYER0 bound to: 9'b000000010 
+	Parameter LAYER1 bound to: 9'b000000100 
+	Parameter LAYER2 bound to: 9'b000001000 
+	Parameter LAYER3 bound to: 9'b000010000 
+	Parameter LAYER4 bound to: 9'b000100000 
+	Parameter LAYER5 bound to: 9'b001000000 
+	Parameter LAYER6 bound to: 9'b010000000 
+	Parameter LAYER7 bound to: 9'b100000000 
+INFO: [Synth 8-6157] synthesizing module 'Weight_Rom' [C:/Users/ethan/Desktop/CNN2D/CNN2D.runs/synth_1/.Xil/Vivado-20972-HP/realtime/Weight_Rom_stub.v:6]
+INFO: [Synth 8-6155] done synthesizing module 'Weight_Rom' (4#1) [C:/Users/ethan/Desktop/CNN2D/CNN2D.runs/synth_1/.Xil/Vivado-20972-HP/realtime/Weight_Rom_stub.v:6]
+INFO: [Synth 8-6157] synthesizing module 'BN_Rom' [C:/Users/ethan/Desktop/CNN2D/CNN2D.runs/synth_1/.Xil/Vivado-20972-HP/realtime/BN_Rom_stub.v:6]
+INFO: [Synth 8-6155] done synthesizing module 'BN_Rom' (5#1) [C:/Users/ethan/Desktop/CNN2D/CNN2D.runs/synth_1/.Xil/Vivado-20972-HP/realtime/BN_Rom_stub.v:6]
+INFO: [Synth 8-6157] synthesizing module 'DATA_SELECT' [C:/Users/ethan/Desktop/CNN2D/CNN2D.srcs/sources_1/new/DATA_SELECT.v:9]
+	Parameter DIN_WIDTH bound to: 8 - type: integer 
+	Parameter DOUT_WIDTH bound to: 8 - type: integer 
+	Parameter MAX_WIDTH bound to: 6 - type: integer 
+	Parameter NUM bound to: 9 - type: integer 
+	Parameter IDLE bound to: 4'b0001 
+	Parameter PRE bound to: 4'b0010 
+	Parameter CONV bound to: 4'b0100 
+	Parameter LAST_CONV bound to: 4'b1000 
+INFO: [Synth 8-6157] synthesizing module 'WINDOW_50' [C:/Users/ethan/Desktop/CNN2D/CNN2D.srcs/sources_1/new/WINDOW_50.v:10]
+	Parameter DIN_WIDTH bound to: 8 - type: integer 
+	Parameter NUM bound to: 9 - type: integer 
+	Parameter MAX_WIDTH bound to: 6 - type: integer 
+	Parameter DOUT_WIDTH bound to: 8 - type: integer 
+	Parameter IDLE bound to: 4'b0001 
+	Parameter PRE bound to: 4'b0010 
+	Parameter CONV bound to: 4'b0100 
+	Parameter LAST_CONV bound to: 4'b1000 
+INFO: [Synth 8-6155] done synthesizing module 'WINDOW_50' (6#1) [C:/Users/ethan/Desktop/CNN2D/CNN2D.srcs/sources_1/new/WINDOW_50.v:10]
+INFO: [Synth 8-6157] synthesizing module 'WINDOW_25' [C:/Users/ethan/Desktop/CNN2D/CNN2D.srcs/sources_1/new/WINDOW_25.v:10]
+	Parameter DIN_WIDTH bound to: 8 - type: integer 
+	Parameter NUM bound to: 9 - type: integer 
+	Parameter MAX_WIDTH bound to: 6 - type: integer 
+	Parameter DOUT_WIDTH bound to: 8 - type: integer 
+	Parameter IDLE bound to: 4'b0001 
+	Parameter PRE bound to: 4'b0010 
+	Parameter CONV bound to: 4'b0100 
+	Parameter LAST_CONV bound to: 4'b1000 
+INFO: [Synth 8-6155] done synthesizing module 'WINDOW_25' (7#1) [C:/Users/ethan/Desktop/CNN2D/CNN2D.srcs/sources_1/new/WINDOW_25.v:10]
+INFO: [Synth 8-6155] done synthesizing module 'DATA_SELECT' (8#1) [C:/Users/ethan/Desktop/CNN2D/CNN2D.srcs/sources_1/new/DATA_SELECT.v:9]
+INFO: [Synth 8-6157] synthesizing module 'conv_layer' [C:/Users/ethan/Desktop/CNN2D/CNN2D.srcs/sources_1/new/conv_layer.v:10]
+	Parameter DIN_WIDTH bound to: 8 - type: integer 
+	Parameter NUM bound to: 9 - type: integer 
+	Parameter WEIGHT_WIDTH bound to: 4 - type: integer 
+	Parameter MUL_WIDTH bound to: 12 - type: integer 
+	Parameter DOUT_WIDTH_1D bound to: 14 - type: integer 
+	Parameter DOUT_WIDTH_2D bound to: 16 - type: integer 
+INFO: [Synth 8-6157] synthesizing module 'PE' [C:/Users/ethan/Desktop/CNN2D/CNN2D.srcs/sources_1/new/PE.v:15]
+	Parameter DIN_WIDTH bound to: 8 - type: integer 
+	Parameter NUM bound to: 9 - type: integer 
+	Parameter WEIGHT_WIDTH bound to: 4 - type: integer 
+	Parameter MUL_WIDTH bound to: 12 - type: integer 
+	Parameter DOUT_WIDTH_1D bound to: 14 - type: integer 
+	Parameter DOUT_WIDTH_2D bound to: 16 - type: integer 
+INFO: [Synth 8-6157] synthesizing module 'MUL' [C:/Users/ethan/Desktop/CNN2D/CNN2D.srcs/sources_1/new/MUL.v:10]
+	Parameter DIN_WIDTH bound to: 8 - type: integer 
+	Parameter WEIGHT_WIDTH bound to: 4 - type: integer 
+	Parameter DOUT_WIDTH bound to: 12 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'MUL' (9#1) [C:/Users/ethan/Desktop/CNN2D/CNN2D.srcs/sources_1/new/MUL.v:10]
+INFO: [Synth 8-226] default block is never used [C:/Users/ethan/Desktop/CNN2D/CNN2D.srcs/sources_1/new/PE.v:133]
+INFO: [Synth 8-6155] done synthesizing module 'PE' (10#1) [C:/Users/ethan/Desktop/CNN2D/CNN2D.srcs/sources_1/new/PE.v:15]
+INFO: [Synth 8-6155] done synthesizing module 'conv_layer' (11#1) [C:/Users/ethan/Desktop/CNN2D/CNN2D.srcs/sources_1/new/conv_layer.v:10]
+INFO: [Synth 8-6157] synthesizing module 'scale_relu_layer' [C:/Users/ethan/Desktop/CNN2D/CNN2D.srcs/sources_1/new/scale_relu_layer.v:2]
+	Parameter SCALE_IN_WIDTH bound to: 20 - type: integer 
+	Parameter DOUT_WIDTH bound to: 8 - type: integer 
+	Parameter BIAS_WIDTH bound to: 12 - type: integer 
+	Parameter SCALE_WIDTH bound to: 3 - type: integer 
+	Parameter IDLE bound to: 9'b000000001 
+	Parameter LAYER0 bound to: 9'b000000010 
+	Parameter LAYER1 bound to: 9'b000000100 
+	Parameter LAYER2 bound to: 9'b000001000 
+	Parameter LAYER3 bound to: 9'b000010000 
+	Parameter LAYER4 bound to: 9'b000100000 
+	Parameter LAYER5 bound to: 9'b001000000 
+	Parameter LAYER6 bound to: 9'b010000000 
+	Parameter LAYER7 bound to: 9'b100000000 
+INFO: [Synth 8-6157] synthesizing module 'scale_relu' [C:/Users/ethan/Desktop/CNN2D/CNN2D.srcs/sources_1/new/scale_relu.v:11]
+	Parameter SCALE_IN_WIDTH bound to: 20 - type: integer 
+	Parameter DOUT_WIDTH bound to: 8 - type: integer 
+	Parameter BIAS_WIDTH bound to: 12 - type: integer 
+	Parameter SCALE_WIDTH bound to: 3 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'scale_relu' (12#1) [C:/Users/ethan/Desktop/CNN2D/CNN2D.srcs/sources_1/new/scale_relu.v:11]
+INFO: [Synth 8-6155] done synthesizing module 'scale_relu_layer' (13#1) [C:/Users/ethan/Desktop/CNN2D/CNN2D.srcs/sources_1/new/scale_relu_layer.v:2]
+INFO: [Synth 8-6157] synthesizing module 'maxpool_layer' [C:/Users/ethan/Desktop/CNN2D/CNN2D.srcs/sources_1/new/maxpool_layer.v:9]
+	Parameter DIN_WIDTH bound to: 8 - type: integer 
+	Parameter MAX_WIDTH bound to: 6 - type: integer 
+	Parameter DOUT_WIDTH bound to: 8 - type: integer 
+INFO: [Synth 8-6157] synthesizing module 'maxpool' [C:/Users/ethan/Desktop/CNN2D/CNN2D.srcs/sources_1/new/maxpool.v:8]
+	Parameter DIN_WIDTH bound to: 8 - type: integer 
+	Parameter MAX_WIDTH bound to: 6 - type: integer 
+	Parameter DOUT_WIDTH bound to: 8 - type: integer 
+	Parameter BUF_DEPTH bound to: 25 - type: integer 
+WARNING: [Synth 8-324] index 25 out of range [C:/Users/ethan/Desktop/CNN2D/CNN2D.srcs/sources_1/new/maxpool.v:120]
+WARNING: [Synth 8-324] index 26 out of range [C:/Users/ethan/Desktop/CNN2D/CNN2D.srcs/sources_1/new/maxpool.v:120]
+WARNING: [Synth 8-324] index 27 out of range [C:/Users/ethan/Desktop/CNN2D/CNN2D.srcs/sources_1/new/maxpool.v:120]
+WARNING: [Synth 8-324] index 28 out of range [C:/Users/ethan/Desktop/CNN2D/CNN2D.srcs/sources_1/new/maxpool.v:120]
+WARNING: [Synth 8-324] index 29 out of range [C:/Users/ethan/Desktop/CNN2D/CNN2D.srcs/sources_1/new/maxpool.v:120]
+WARNING: [Synth 8-324] index 30 out of range [C:/Users/ethan/Desktop/CNN2D/CNN2D.srcs/sources_1/new/maxpool.v:120]
+INFO: [Synth 8-6155] done synthesizing module 'maxpool' (14#1) [C:/Users/ethan/Desktop/CNN2D/CNN2D.srcs/sources_1/new/maxpool.v:8]
+INFO: [Synth 8-6155] done synthesizing module 'maxpool_layer' (15#1) [C:/Users/ethan/Desktop/CNN2D/CNN2D.srcs/sources_1/new/maxpool_layer.v:9]
+INFO: [Synth 8-6157] synthesizing module 'DATA_FLOW' [C:/Users/ethan/Desktop/CNN2D/CNN2D.srcs/sources_1/new/DATA_FLOW.v:2]
+	Parameter DIN_WIDTH bound to: 8 - type: integer 
+	Parameter DOUT_WIDTH bound to: 8 - type: integer 
+	Parameter SCALE_IN_WIDTH bound to: 20 - type: integer 
+	Parameter DOUT_WIDTH_1D bound to: 14 - type: integer 
+	Parameter DOUT_WIDTH_2D bound to: 16 - type: integer 
+	Parameter NUM bound to: 9 - type: integer 
+	Parameter IDLE bound to: 9'b000000001 
+	Parameter LAYER0 bound to: 9'b000000010 
+	Parameter LAYER1 bound to: 9'b000000100 
+	Parameter LAYER2 bound to: 9'b000001000 
+	Parameter LAYER3 bound to: 9'b000010000 
+	Parameter LAYER4 bound to: 9'b000100000 
+	Parameter LAYER5 bound to: 9'b001000000 
+	Parameter LAYER6 bound to: 9'b010000000 
+	Parameter LAYER7 bound to: 9'b100000000 
+INFO: [Synth 8-226] default block is never used [C:/Users/ethan/Desktop/CNN2D/CNN2D.srcs/sources_1/new/DATA_FLOW.v:294]
+INFO: [Synth 8-226] default block is never used [C:/Users/ethan/Desktop/CNN2D/CNN2D.srcs/sources_1/new/DATA_FLOW.v:308]
+INFO: [Synth 8-6155] done synthesizing module 'DATA_FLOW' (16#1) [C:/Users/ethan/Desktop/CNN2D/CNN2D.srcs/sources_1/new/DATA_FLOW.v:2]
+INFO: [Synth 8-6157] synthesizing module 'CTRL' [C:/Users/ethan/Desktop/CNN2D/CNN2D.srcs/sources_1/new/CTRL.v:15]
+	Parameter MAX_WIDTH bound to: 6 - type: integer 
+	Parameter SRAM_WIDTH bound to: 10 - type: integer 
+	Parameter SRAM_NUM bound to: 8 - type: integer 
+	Parameter DIN_WIDTH bound to: 8 - type: integer 
+	Parameter IDLE bound to: 9'b000000001 
+	Parameter LAYER0 bound to: 9'b000000010 
+	Parameter LAYER1 bound to: 9'b000000100 
+	Parameter LAYER2 bound to: 9'b000001000 
+	Parameter LAYER3 bound to: 9'b000010000 
+	Parameter LAYER4 bound to: 9'b000100000 
+	Parameter LAYER5 bound to: 9'b001000000 
+	Parameter LAYER6 bound to: 9'b010000000 
+	Parameter LAYER7 bound to: 9'b100000000 
+INFO: [Synth 8-226] default block is never used [C:/Users/ethan/Desktop/CNN2D/CNN2D.srcs/sources_1/new/CTRL.v:667]
+INFO: [Synth 8-226] default block is never used [C:/Users/ethan/Desktop/CNN2D/CNN2D.srcs/sources_1/new/CTRL.v:676]
+INFO: [Synth 8-226] default block is never used [C:/Users/ethan/Desktop/CNN2D/CNN2D.srcs/sources_1/new/CTRL.v:685]
+WARNING: [Synth 8-6014] Unused sequential element current_state_ff0_reg was removed.  [C:/Users/ethan/Desktop/CNN2D/CNN2D.srcs/sources_1/new/CTRL.v:108]
+INFO: [Synth 8-6155] done synthesizing module 'CTRL' (17#1) [C:/Users/ethan/Desktop/CNN2D/CNN2D.srcs/sources_1/new/CTRL.v:15]
+INFO: [Synth 8-6157] synthesizing module 'avg_pool' [C:/Users/ethan/Desktop/CNN2D/CNN2D.srcs/sources_1/new/avg_pool.v:11]
+	Parameter DIN_WIDTH bound to: 8 - type: integer 
+	Parameter DOUT_WIDTH bound to: 8 - type: integer 
+	Parameter IDLE bound to: 9'b000000001 
+	Parameter LAYER0 bound to: 9'b000000010 
+	Parameter LAYER1 bound to: 9'b000000100 
+	Parameter LAYER2 bound to: 9'b000001000 
+	Parameter LAYER3 bound to: 9'b000010000 
+	Parameter LAYER4 bound to: 9'b000100000 
+	Parameter LAYER5 bound to: 9'b001000000 
+	Parameter LAYER6 bound to: 9'b010000000 
+	Parameter LAYER7 bound to: 9'b100000000 
+INFO: [Synth 8-6157] synthesizing module 'avg_9' [C:/Users/ethan/Desktop/CNN2D/CNN2D.srcs/sources_1/new/avg_9.v:14]
+	Parameter DIN_WIDTH bound to: 8 - type: integer 
+	Parameter DOUT_WIDTH bound to: 8 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'avg_9' (18#1) [C:/Users/ethan/Desktop/CNN2D/CNN2D.srcs/sources_1/new/avg_9.v:14]
+INFO: [Synth 8-6157] synthesizing module 'avg_5' [C:/Users/ethan/Desktop/CNN2D/CNN2D.srcs/sources_1/new/avg_5.v:13]
+	Parameter DIN_WIDTH bound to: 8 - type: integer 
+	Parameter DOUT_WIDTH bound to: 8 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'avg_5' (19#1) [C:/Users/ethan/Desktop/CNN2D/CNN2D.srcs/sources_1/new/avg_5.v:13]
+INFO: [Synth 8-6155] done synthesizing module 'avg_pool' (20#1) [C:/Users/ethan/Desktop/CNN2D/CNN2D.srcs/sources_1/new/avg_pool.v:11]
+INFO: [Synth 8-6157] synthesizing module 'CONV1D_RAM_CTRL' [C:/Users/ethan/Desktop/CNN2D/CNN2D.srcs/sources_1/new/CONV1D_RAM_CTRL.v:12]
+	Parameter DIN_WIDTH bound to: 8 - type: integer 
+	Parameter DOUT_WIDTH bound to: 8 - type: integer 
+	Parameter IDLE bound to: 9'b000000001 
+	Parameter LAYER0 bound to: 9'b000000010 
+	Parameter LAYER1 bound to: 9'b000000100 
+	Parameter LAYER2 bound to: 9'b000001000 
+	Parameter LAYER3 bound to: 9'b000010000 
+	Parameter LAYER4 bound to: 9'b000100000 
+	Parameter LAYER5 bound to: 9'b001000000 
+	Parameter LAYER6 bound to: 9'b010000000 
+	Parameter LAYER7 bound to: 9'b100000000 
+	Parameter state0 bound to: 4'b0000 
+	Parameter state1 bound to: 4'b0011 
+	Parameter state2 bound to: 4'b0111 
+	Parameter state3 bound to: 4'b1111 
+INFO: [Synth 8-6157] synthesizing module 'CONV1D_RAM' [C:/Users/ethan/Desktop/CNN2D/CNN2D.runs/synth_1/.Xil/Vivado-20972-HP/realtime/CONV1D_RAM_stub.v:6]
+INFO: [Synth 8-6155] done synthesizing module 'CONV1D_RAM' (21#1) [C:/Users/ethan/Desktop/CNN2D/CNN2D.runs/synth_1/.Xil/Vivado-20972-HP/realtime/CONV1D_RAM_stub.v:6]
+INFO: [Synth 8-6155] done synthesizing module 'CONV1D_RAM_CTRL' (22#1) [C:/Users/ethan/Desktop/CNN2D/CNN2D.srcs/sources_1/new/CONV1D_RAM_CTRL.v:12]
+INFO: [Synth 8-6157] synthesizing module 'FC' [C:/Users/ethan/Desktop/CNN2D/CNN2D.srcs/sources_1/new/FC.v:2]
+	Parameter DIN_WIDTH bound to: 8 - type: integer 
+	Parameter NUM bound to: 9 - type: integer 
+	Parameter IDLE bound to: 9'b000000001 
+	Parameter LAYER0 bound to: 9'b000000010 
+	Parameter LAYER1 bound to: 9'b000000100 
+	Parameter LAYER2 bound to: 9'b000001000 
+	Parameter LAYER3 bound to: 9'b000010000 
+	Parameter LAYER4 bound to: 9'b000100000 
+	Parameter LAYER5 bound to: 9'b001000000 
+	Parameter LAYER6 bound to: 9'b010000000 
+	Parameter LAYER7 bound to: 9'b100000000 
+INFO: [Synth 8-6155] done synthesizing module 'FC' (23#1) [C:/Users/ethan/Desktop/CNN2D/CNN2D.srcs/sources_1/new/FC.v:2]
+INFO: [Synth 8-6157] synthesizing module 'conv1D_data_select' [C:/Users/ethan/Desktop/CNN2D/CNN2D.srcs/sources_1/new/conv1D_data_select.v:11]
+	Parameter DIN_WIDTH bound to: 8 - type: integer 
+	Parameter DOUT_WIDTH bound to: 8 - type: integer 
+	Parameter IDLE bound to: 9'b000000001 
+	Parameter LAYER0 bound to: 9'b000000010 
+	Parameter LAYER1 bound to: 9'b000000100 
+	Parameter LAYER2 bound to: 9'b000001000 
+	Parameter LAYER3 bound to: 9'b000010000 
+	Parameter LAYER4 bound to: 9'b000100000 
+	Parameter LAYER5 bound to: 9'b001000000 
+	Parameter LAYER6 bound to: 9'b010000000 
+	Parameter LAYER7 bound to: 9'b100000000 
+INFO: [Synth 8-6155] done synthesizing module 'conv1D_data_select' (24#1) [C:/Users/ethan/Desktop/CNN2D/CNN2D.srcs/sources_1/new/conv1D_data_select.v:11]
+INFO: [Synth 8-6157] synthesizing module 'PINGPONG_RAM' [C:/Users/ethan/Desktop/CNN2D/CNN2D.runs/synth_1/.Xil/Vivado-20972-HP/realtime/PINGPONG_RAM_stub.v:6]
+INFO: [Synth 8-6155] done synthesizing module 'PINGPONG_RAM' (25#1) [C:/Users/ethan/Desktop/CNN2D/CNN2D.runs/synth_1/.Xil/Vivado-20972-HP/realtime/PINGPONG_RAM_stub.v:6]
+INFO: [Synth 8-6155] done synthesizing module 'CNN2D' (26#1) [C:/Users/ethan/Desktop/CNN2D/CNN2D.srcs/sources_1/new/CNN2D.v:6]
+INFO: [Synth 8-6155] done synthesizing module 'CNN_top' (27#1) [C:/Users/ethan/Desktop/CNN2D/CNN2D.srcs/sources_1/new/CNN_top.v:2]
+WARNING: [Synth 8-3331] design DATA_FLOW has unconnected port conv1D_dout[167]
+WARNING: [Synth 8-3331] design DATA_FLOW has unconnected port conv1D_dout[166]
+WARNING: [Synth 8-3331] design DATA_FLOW has unconnected port conv1D_dout[165]
+WARNING: [Synth 8-3331] design DATA_FLOW has unconnected port conv1D_dout[164]
+WARNING: [Synth 8-3331] design DATA_FLOW has unconnected port conv1D_dout[163]
+WARNING: [Synth 8-3331] design DATA_FLOW has unconnected port conv1D_dout[162]
+WARNING: [Synth 8-3331] design DATA_FLOW has unconnected port conv1D_dout[161]
+WARNING: [Synth 8-3331] design DATA_FLOW has unconnected port conv1D_dout[160]
+WARNING: [Synth 8-3331] design DATA_FLOW has unconnected port conv1D_dout[159]
+WARNING: [Synth 8-3331] design DATA_FLOW has unconnected port conv1D_dout[158]
+WARNING: [Synth 8-3331] design DATA_FLOW has unconnected port conv1D_dout[157]
+WARNING: [Synth 8-3331] design DATA_FLOW has unconnected port conv1D_dout[156]
+WARNING: [Synth 8-3331] design DATA_FLOW has unconnected port conv1D_dout[155]
+WARNING: [Synth 8-3331] design DATA_FLOW has unconnected port conv1D_dout[154]
+WARNING: [Synth 8-3331] design DATA_FLOW has unconnected port conv1D_dout[153]
+WARNING: [Synth 8-3331] design DATA_FLOW has unconnected port conv1D_dout[152]
+WARNING: [Synth 8-3331] design DATA_FLOW has unconnected port conv1D_dout[151]
+WARNING: [Synth 8-3331] design DATA_FLOW has unconnected port conv1D_dout[150]
+WARNING: [Synth 8-3331] design DATA_FLOW has unconnected port conv1D_dout[149]
+WARNING: [Synth 8-3331] design DATA_FLOW has unconnected port conv1D_dout[148]
+WARNING: [Synth 8-3331] design DATA_FLOW has unconnected port conv1D_dout[147]
+WARNING: [Synth 8-3331] design DATA_FLOW has unconnected port conv1D_dout[146]
+WARNING: [Synth 8-3331] design DATA_FLOW has unconnected port conv1D_dout[145]
+WARNING: [Synth 8-3331] design DATA_FLOW has unconnected port conv1D_dout[144]
+WARNING: [Synth 8-3331] design DATA_FLOW has unconnected port conv1D_dout[143]
+WARNING: [Synth 8-3331] design DATA_FLOW has unconnected port conv1D_dout[142]
+WARNING: [Synth 8-3331] design DATA_FLOW has unconnected port conv1D_dout[141]
+WARNING: [Synth 8-3331] design DATA_FLOW has unconnected port conv1D_dout[140]
+WARNING: [Synth 8-3331] design DATA_FLOW has unconnected port conv1D_dout[139]
+WARNING: [Synth 8-3331] design DATA_FLOW has unconnected port conv1D_dout[138]
+WARNING: [Synth 8-3331] design DATA_FLOW has unconnected port conv1D_dout[137]
+WARNING: [Synth 8-3331] design DATA_FLOW has unconnected port conv1D_dout[136]
+WARNING: [Synth 8-3331] design DATA_FLOW has unconnected port conv1D_dout[135]
+WARNING: [Synth 8-3331] design DATA_FLOW has unconnected port conv1D_dout[134]
+WARNING: [Synth 8-3331] design DATA_FLOW has unconnected port conv1D_dout[133]
+WARNING: [Synth 8-3331] design DATA_FLOW has unconnected port conv1D_dout[132]
+WARNING: [Synth 8-3331] design DATA_FLOW has unconnected port conv1D_dout[131]
+WARNING: [Synth 8-3331] design DATA_FLOW has unconnected port conv1D_dout[130]
+WARNING: [Synth 8-3331] design DATA_FLOW has unconnected port conv1D_dout[129]
+WARNING: [Synth 8-3331] design DATA_FLOW has unconnected port conv1D_dout[128]
+WARNING: [Synth 8-3331] design DATA_FLOW has unconnected port conv1D_dout[127]
+WARNING: [Synth 8-3331] design DATA_FLOW has unconnected port conv1D_dout[126]
+WARNING: [Synth 8-3331] design DATA_FLOW has unconnected port conv1D_dout[125]
+WARNING: [Synth 8-3331] design DATA_FLOW has unconnected port conv1D_dout[124]
+WARNING: [Synth 8-3331] design DATA_FLOW has unconnected port conv1D_dout[123]
+WARNING: [Synth 8-3331] design DATA_FLOW has unconnected port conv1D_dout[122]
+WARNING: [Synth 8-3331] design DATA_FLOW has unconnected port conv1D_dout[121]
+WARNING: [Synth 8-3331] design DATA_FLOW has unconnected port conv1D_dout[120]
+WARNING: [Synth 8-3331] design DATA_FLOW has unconnected port conv1D_dout[119]
+WARNING: [Synth 8-3331] design DATA_FLOW has unconnected port conv1D_dout[118]
+WARNING: [Synth 8-3331] design DATA_FLOW has unconnected port conv1D_dout[117]
+WARNING: [Synth 8-3331] design DATA_FLOW has unconnected port conv1D_dout[116]
+WARNING: [Synth 8-3331] design DATA_FLOW has unconnected port conv1D_dout[115]
+WARNING: [Synth 8-3331] design DATA_FLOW has unconnected port conv1D_dout[114]
+WARNING: [Synth 8-3331] design DATA_FLOW has unconnected port conv1D_dout[113]
+WARNING: [Synth 8-3331] design DATA_FLOW has unconnected port conv1D_dout[112]
+WARNING: [Synth 8-3331] design WINDOW_25 has unconnected port cnn_start
+WARNING: [Synth 8-3331] design WINDOW_25 has unconnected port img_height[5]
+WARNING: [Synth 8-3331] design WINDOW_25 has unconnected port img_height[4]
+WARNING: [Synth 8-3331] design WINDOW_25 has unconnected port img_height[3]
+WARNING: [Synth 8-3331] design WINDOW_25 has unconnected port img_height[2]
+WARNING: [Synth 8-3331] design WINDOW_25 has unconnected port img_height[1]
+WARNING: [Synth 8-3331] design WINDOW_25 has unconnected port img_height[0]
+WARNING: [Synth 8-3331] design WINDOW_50 has unconnected port cnn_start
+WARNING: [Synth 8-3331] design WINDOW_50 has unconnected port img_height[5]
+WARNING: [Synth 8-3331] design WINDOW_50 has unconnected port img_height[4]
+WARNING: [Synth 8-3331] design WINDOW_50 has unconnected port img_height[3]
+WARNING: [Synth 8-3331] design WINDOW_50 has unconnected port img_height[2]
+WARNING: [Synth 8-3331] design WINDOW_50 has unconnected port img_height[1]
+WARNING: [Synth 8-3331] design WINDOW_50 has unconnected port img_height[0]
+---------------------------------------------------------------------------------
+Finished RTL Elaboration : Time (s): cpu = 00:00:04 ; elapsed = 00:00:05 . Memory (MB): peak = 591.297 ; gain = 222.617
+---------------------------------------------------------------------------------
+
+Report Check Netlist: 
++------+------------------+-------+---------+-------+------------------+
+|      |Item              |Errors |Warnings |Status |Description       |
++------+------------------+-------+---------+-------+------------------+
+|1     |multi_driven_nets |      0|        0|Passed |Multi driven nets |
++------+------------------+-------+---------+-------+------------------+
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:05 ; elapsed = 00:00:05 . Memory (MB): peak = 591.297 ; gain = 222.617
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 1 : Time (s): cpu = 00:00:05 ; elapsed = 00:00:05 . Memory (MB): peak = 591.297 ; gain = 222.617
+---------------------------------------------------------------------------------
+INFO: [Device 21-403] Loading part xc7vx485tffg1157-1
+INFO: [Project 1-570] Preparing netlist for logic optimization
+
+Processing XDC Constraints
+Initializing timing engine
+Parsing XDC File [c:/Users/ethan/Desktop/CNN2D/CNN2D.srcs/sources_1/ip/Weight_Rom/Weight_Rom/Weight_Rom_in_context.xdc] for cell 'u_CNN2D/u_Weight_Rom'
+Finished Parsing XDC File [c:/Users/ethan/Desktop/CNN2D/CNN2D.srcs/sources_1/ip/Weight_Rom/Weight_Rom/Weight_Rom_in_context.xdc] for cell 'u_CNN2D/u_Weight_Rom'
+Parsing XDC File [c:/Users/ethan/Desktop/CNN2D/CNN2D.srcs/sources_1/ip/PINGPONG_RAM/PINGPONG_RAM/PINGPONG_RAM_in_context.xdc] for cell 'u_CNN2D/u_PINGPONG_RAM0'
+Finished Parsing XDC File [c:/Users/ethan/Desktop/CNN2D/CNN2D.srcs/sources_1/ip/PINGPONG_RAM/PINGPONG_RAM/PINGPONG_RAM_in_context.xdc] for cell 'u_CNN2D/u_PINGPONG_RAM0'
+Parsing XDC File [c:/Users/ethan/Desktop/CNN2D/CNN2D.srcs/sources_1/ip/PINGPONG_RAM/PINGPONG_RAM/PINGPONG_RAM_in_context.xdc] for cell 'u_CNN2D/u_PINGPONG_RAM1'
+Finished Parsing XDC File [c:/Users/ethan/Desktop/CNN2D/CNN2D.srcs/sources_1/ip/PINGPONG_RAM/PINGPONG_RAM/PINGPONG_RAM_in_context.xdc] for cell 'u_CNN2D/u_PINGPONG_RAM1'
+Parsing XDC File [c:/Users/ethan/Desktop/CNN2D/CNN2D.srcs/sources_1/ip/PINGPONG_RAM/PINGPONG_RAM/PINGPONG_RAM_in_context.xdc] for cell 'u_CNN2D/u_PINGPONG_RAM2'
+Finished Parsing XDC File [c:/Users/ethan/Desktop/CNN2D/CNN2D.srcs/sources_1/ip/PINGPONG_RAM/PINGPONG_RAM/PINGPONG_RAM_in_context.xdc] for cell 'u_CNN2D/u_PINGPONG_RAM2'
+Parsing XDC File [c:/Users/ethan/Desktop/CNN2D/CNN2D.srcs/sources_1/ip/PINGPONG_RAM/PINGPONG_RAM/PINGPONG_RAM_in_context.xdc] for cell 'u_CNN2D/u_PINGPONG_RAM3'
+Finished Parsing XDC File [c:/Users/ethan/Desktop/CNN2D/CNN2D.srcs/sources_1/ip/PINGPONG_RAM/PINGPONG_RAM/PINGPONG_RAM_in_context.xdc] for cell 'u_CNN2D/u_PINGPONG_RAM3'
+Parsing XDC File [c:/Users/ethan/Desktop/CNN2D/CNN2D.srcs/sources_1/ip/PINGPONG_RAM/PINGPONG_RAM/PINGPONG_RAM_in_context.xdc] for cell 'u_CNN2D/u_PINGPONG_RAM4'
+Finished Parsing XDC File [c:/Users/ethan/Desktop/CNN2D/CNN2D.srcs/sources_1/ip/PINGPONG_RAM/PINGPONG_RAM/PINGPONG_RAM_in_context.xdc] for cell 'u_CNN2D/u_PINGPONG_RAM4'
+Parsing XDC File [c:/Users/ethan/Desktop/CNN2D/CNN2D.srcs/sources_1/ip/PINGPONG_RAM/PINGPONG_RAM/PINGPONG_RAM_in_context.xdc] for cell 'u_CNN2D/u_PINGPONG_RAM5'
+Finished Parsing XDC File [c:/Users/ethan/Desktop/CNN2D/CNN2D.srcs/sources_1/ip/PINGPONG_RAM/PINGPONG_RAM/PINGPONG_RAM_in_context.xdc] for cell 'u_CNN2D/u_PINGPONG_RAM5'
+Parsing XDC File [c:/Users/ethan/Desktop/CNN2D/CNN2D.srcs/sources_1/ip/PINGPONG_RAM/PINGPONG_RAM/PINGPONG_RAM_in_context.xdc] for cell 'u_CNN2D/u_PINGPONG_RAM6'
+Finished Parsing XDC File [c:/Users/ethan/Desktop/CNN2D/CNN2D.srcs/sources_1/ip/PINGPONG_RAM/PINGPONG_RAM/PINGPONG_RAM_in_context.xdc] for cell 'u_CNN2D/u_PINGPONG_RAM6'
+Parsing XDC File [c:/Users/ethan/Desktop/CNN2D/CNN2D.srcs/sources_1/ip/PINGPONG_RAM/PINGPONG_RAM/PINGPONG_RAM_in_context.xdc] for cell 'u_CNN2D/u_PINGPONG_RAM7'
+Finished Parsing XDC File [c:/Users/ethan/Desktop/CNN2D/CNN2D.srcs/sources_1/ip/PINGPONG_RAM/PINGPONG_RAM/PINGPONG_RAM_in_context.xdc] for cell 'u_CNN2D/u_PINGPONG_RAM7'
+Parsing XDC File [c:/Users/ethan/Desktop/CNN2D/CNN2D.srcs/sources_1/ip/CONV1D_RAM/CONV1D_RAM/CONV1D_RAM_in_context.xdc] for cell 'u_CNN2D/u_CONV1D_RAM_CTRL/u_CONV1D_RAM0'
+Finished Parsing XDC File [c:/Users/ethan/Desktop/CNN2D/CNN2D.srcs/sources_1/ip/CONV1D_RAM/CONV1D_RAM/CONV1D_RAM_in_context.xdc] for cell 'u_CNN2D/u_CONV1D_RAM_CTRL/u_CONV1D_RAM0'
+Parsing XDC File [c:/Users/ethan/Desktop/CNN2D/CNN2D.srcs/sources_1/ip/CONV1D_RAM/CONV1D_RAM/CONV1D_RAM_in_context.xdc] for cell 'u_CNN2D/u_CONV1D_RAM_CTRL/u_CONV1D_RAM1'
+Finished Parsing XDC File [c:/Users/ethan/Desktop/CNN2D/CNN2D.srcs/sources_1/ip/CONV1D_RAM/CONV1D_RAM/CONV1D_RAM_in_context.xdc] for cell 'u_CNN2D/u_CONV1D_RAM_CTRL/u_CONV1D_RAM1'
+Parsing XDC File [c:/Users/ethan/Desktop/CNN2D/CNN2D.srcs/sources_1/ip/BN_Rom/BN_Rom/BN_Rom_in_context.xdc] for cell 'u_CNN2D/u_BN_Rom'
+Finished Parsing XDC File [c:/Users/ethan/Desktop/CNN2D/CNN2D.srcs/sources_1/ip/BN_Rom/BN_Rom/BN_Rom_in_context.xdc] for cell 'u_CNN2D/u_BN_Rom'
+Parsing XDC File [C:/Users/ethan/Desktop/CNN2D/CNN2D.srcs/constrs_1/new/CNN2D_constrain.xdc]
+Finished Parsing XDC File [C:/Users/ethan/Desktop/CNN2D/CNN2D.srcs/constrs_1/new/CNN2D_constrain.xdc]
+Completed Processing XDC Constraints
+
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.003 . Memory (MB): peak = 1115.723 ; gain = 0.000
+INFO: [Project 1-111] Unisim Transformation Summary:
+No Unisim elements were transformed.
+
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.002 . Memory (MB): peak = 1117.988 ; gain = 0.039
+Constraint Validation Runtime : Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.105 . Memory (MB): peak = 1118.125 ; gain = 2.402
+WARNING: [Timing 38-316] Clock period '20.000' specified during out-of-context synthesis of instance 'u_CNN2D/u_BN_Rom' at clock pin 'clka' is different from the actual clock period '10.000', this can lead to different synthesis results.
+WARNING: [Timing 38-316] Clock period '20.000' specified during out-of-context synthesis of instance 'u_CNN2D/u_PINGPONG_RAM0' at clock pin 'clka' is different from the actual clock period '10.000', this can lead to different synthesis results.
+WARNING: [Timing 38-316] Clock period '20.000' specified during out-of-context synthesis of instance 'u_CNN2D/u_PINGPONG_RAM1' at clock pin 'clka' is different from the actual clock period '10.000', this can lead to different synthesis results.
+WARNING: [Timing 38-316] Clock period '20.000' specified during out-of-context synthesis of instance 'u_CNN2D/u_PINGPONG_RAM2' at clock pin 'clka' is different from the actual clock period '10.000', this can lead to different synthesis results.
+WARNING: [Timing 38-316] Clock period '20.000' specified during out-of-context synthesis of instance 'u_CNN2D/u_PINGPONG_RAM3' at clock pin 'clka' is different from the actual clock period '10.000', this can lead to different synthesis results.
+WARNING: [Timing 38-316] Clock period '20.000' specified during out-of-context synthesis of instance 'u_CNN2D/u_PINGPONG_RAM4' at clock pin 'clka' is different from the actual clock period '10.000', this can lead to different synthesis results.
+WARNING: [Timing 38-316] Clock period '20.000' specified during out-of-context synthesis of instance 'u_CNN2D/u_PINGPONG_RAM5' at clock pin 'clka' is different from the actual clock period '10.000', this can lead to different synthesis results.
+WARNING: [Timing 38-316] Clock period '20.000' specified during out-of-context synthesis of instance 'u_CNN2D/u_PINGPONG_RAM6' at clock pin 'clka' is different from the actual clock period '10.000', this can lead to different synthesis results.
+WARNING: [Timing 38-316] Clock period '20.000' specified during out-of-context synthesis of instance 'u_CNN2D/u_PINGPONG_RAM7' at clock pin 'clka' is different from the actual clock period '10.000', this can lead to different synthesis results.
+WARNING: [Timing 38-316] Clock period '20.000' specified during out-of-context synthesis of instance 'u_CNN2D/u_Weight_Rom' at clock pin 'clka' is different from the actual clock period '10.000', this can lead to different synthesis results.
+WARNING: [Timing 38-316] Clock period '20.000' specified during out-of-context synthesis of instance 'u_CNN2D/u_CONV1D_RAM_CTRL/u_CONV1D_RAM0' at clock pin 'clka' is different from the actual clock period '10.000', this can lead to different synthesis results.
+WARNING: [Timing 38-316] Clock period '20.000' specified during out-of-context synthesis of instance 'u_CNN2D/u_CONV1D_RAM_CTRL/u_CONV1D_RAM1' at clock pin 'clka' is different from the actual clock period '10.000', this can lead to different synthesis results.
+---------------------------------------------------------------------------------
+Finished Constraint Validation : Time (s): cpu = 00:00:17 ; elapsed = 00:00:19 . Memory (MB): peak = 1119.535 ; gain = 750.855
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Loading Part and Timing Information
+---------------------------------------------------------------------------------
+Loading part: xc7vx485tffg1157-1
+---------------------------------------------------------------------------------
+Finished Loading Part and Timing Information : Time (s): cpu = 00:00:17 ; elapsed = 00:00:19 . Memory (MB): peak = 1119.535 ; gain = 750.855
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Applying 'set_property' XDC Constraints
+---------------------------------------------------------------------------------
+Applied set_property DONT_TOUCH = true for u_CNN2D/u_Weight_Rom. (constraint file  auto generated constraint, line ).
+Applied set_property DONT_TOUCH = true for u_CNN2D/u_PINGPONG_RAM0. (constraint file  auto generated constraint, line ).
+Applied set_property DONT_TOUCH = true for u_CNN2D/u_PINGPONG_RAM1. (constraint file  auto generated constraint, line ).
+Applied set_property DONT_TOUCH = true for u_CNN2D/u_PINGPONG_RAM2. (constraint file  auto generated constraint, line ).
+Applied set_property DONT_TOUCH = true for u_CNN2D/u_PINGPONG_RAM3. (constraint file  auto generated constraint, line ).
+Applied set_property DONT_TOUCH = true for u_CNN2D/u_PINGPONG_RAM4. (constraint file  auto generated constraint, line ).
+Applied set_property DONT_TOUCH = true for u_CNN2D/u_PINGPONG_RAM5. (constraint file  auto generated constraint, line ).
+Applied set_property DONT_TOUCH = true for u_CNN2D/u_PINGPONG_RAM6. (constraint file  auto generated constraint, line ).
+Applied set_property DONT_TOUCH = true for u_CNN2D/u_PINGPONG_RAM7. (constraint file  auto generated constraint, line ).
+Applied set_property DONT_TOUCH = true for u_CNN2D/u_CONV1D_RAM_CTRL/u_CONV1D_RAM0. (constraint file  auto generated constraint, line ).
+Applied set_property DONT_TOUCH = true for u_CNN2D/u_CONV1D_RAM_CTRL/u_CONV1D_RAM1. (constraint file  auto generated constraint, line ).
+Applied set_property DONT_TOUCH = true for u_CNN2D/u_BN_Rom. (constraint file  auto generated constraint, line ).
+---------------------------------------------------------------------------------
+Finished applying 'set_property' XDC Constraints : Time (s): cpu = 00:00:18 ; elapsed = 00:00:19 . Memory (MB): peak = 1119.535 ; gain = 750.855
+---------------------------------------------------------------------------------
+INFO: [Synth 8-5546] ROM "row_done" won't be mapped to RAM because it is too sparse
+INFO: [Synth 8-5546] ROM "frame_non_zero_acc" won't be mapped to RAM because it is too sparse
+INFO: [Synth 8-5546] ROM "conv_buffer0_reg[0]" won't be mapped to RAM because it is too sparse
+INFO: [Synth 8-5546] ROM "conv_buffer0_reg[1]" won't be mapped to RAM because it is too sparse
+INFO: [Synth 8-5546] ROM "conv_buffer0_reg[2]" won't be mapped to RAM because it is too sparse
+INFO: [Synth 8-5546] ROM "conv_buffer0_reg[3]" won't be mapped to RAM because it is too sparse
+INFO: [Synth 8-5546] ROM "conv_buffer0_reg[4]" won't be mapped to RAM because it is too sparse
+INFO: [Synth 8-5546] ROM "conv_buffer0_reg[5]" won't be mapped to RAM because it is too sparse
+INFO: [Synth 8-5546] ROM "conv_buffer0_reg[6]" won't be mapped to RAM because it is too sparse
+INFO: [Synth 8-5546] ROM "conv_buffer0_reg[7]" won't be mapped to RAM because it is too sparse
+INFO: [Synth 8-5546] ROM "conv_buffer0_reg[8]" won't be mapped to RAM because it is too sparse
+INFO: [Synth 8-5546] ROM "conv_buffer0_reg[9]" won't be mapped to RAM because it is too sparse
+INFO: [Synth 8-5546] ROM "conv_buffer0_reg[10]" won't be mapped to RAM because it is too sparse
+INFO: [Synth 8-5546] ROM "conv_buffer0_reg[11]" won't be mapped to RAM because it is too sparse
+INFO: [Synth 8-5546] ROM "conv_buffer0_reg[12]" won't be mapped to RAM because it is too sparse
+INFO: [Synth 8-5546] ROM "conv_buffer0_reg[13]" won't be mapped to RAM because it is too sparse
+INFO: [Synth 8-5546] ROM "conv_buffer0_reg[14]" won't be mapped to RAM because it is too sparse
+INFO: [Synth 8-5546] ROM "conv_buffer0_reg[15]" won't be mapped to RAM because it is too sparse
+INFO: [Synth 8-5546] ROM "conv_buffer0_reg[16]" won't be mapped to RAM because it is too sparse
+INFO: [Synth 8-5546] ROM "conv_buffer0_reg[17]" won't be mapped to RAM because it is too sparse
+INFO: [Synth 8-5546] ROM "conv_buffer0_reg[18]" won't be mapped to RAM because it is too sparse
+INFO: [Synth 8-5546] ROM "conv_buffer0_reg[19]" won't be mapped to RAM because it is too sparse
+INFO: [Synth 8-5546] ROM "conv_buffer0_reg[20]" won't be mapped to RAM because it is too sparse
+INFO: [Synth 8-5546] ROM "conv_buffer0_reg[21]" won't be mapped to RAM because it is too sparse
+INFO: [Synth 8-5546] ROM "conv_buffer0_reg[22]" won't be mapped to RAM because it is too sparse
+INFO: [Synth 8-5546] ROM "conv_buffer0_reg[23]" won't be mapped to RAM because it is too sparse
+INFO: [Synth 8-5546] ROM "conv_buffer0_reg[24]" won't be mapped to RAM because it is too sparse
+INFO: [Synth 8-5546] ROM "conv_buffer0_reg[25]" won't be mapped to RAM because it is too sparse
+INFO: [Synth 8-5546] ROM "conv_buffer0_reg[26]" won't be mapped to RAM because it is too sparse
+INFO: [Synth 8-5546] ROM "conv_buffer0_reg[27]" won't be mapped to RAM because it is too sparse
+INFO: [Synth 8-5546] ROM "conv_buffer0_reg[28]" won't be mapped to RAM because it is too sparse
+INFO: [Synth 8-5546] ROM "conv_buffer0_reg[29]" won't be mapped to RAM because it is too sparse
+INFO: [Synth 8-5546] ROM "conv_buffer0_reg[30]" won't be mapped to RAM because it is too sparse
+INFO: [Synth 8-5546] ROM "conv_buffer0_reg[31]" won't be mapped to RAM because it is too sparse
+INFO: [Synth 8-5546] ROM "conv_buffer0_reg[32]" won't be mapped to RAM because it is too sparse
+INFO: [Synth 8-5546] ROM "conv_buffer0_reg[33]" won't be mapped to RAM because it is too sparse
+INFO: [Synth 8-5546] ROM "conv_buffer0_reg[34]" won't be mapped to RAM because it is too sparse
+INFO: [Synth 8-5546] ROM "conv_buffer0_reg[35]" won't be mapped to RAM because it is too sparse
+INFO: [Synth 8-5546] ROM "conv_buffer0_reg[36]" won't be mapped to RAM because it is too sparse
+INFO: [Synth 8-5546] ROM "conv_buffer0_reg[37]" won't be mapped to RAM because it is too sparse
+INFO: [Synth 8-5546] ROM "conv_buffer0_reg[38]" won't be mapped to RAM because it is too sparse
+INFO: [Synth 8-5546] ROM "conv_buffer0_reg[39]" won't be mapped to RAM because it is too sparse
+INFO: [Synth 8-5546] ROM "conv_buffer0_reg[40]" won't be mapped to RAM because it is too sparse
+INFO: [Synth 8-5546] ROM "conv_buffer0_reg[41]" won't be mapped to RAM because it is too sparse
+INFO: [Synth 8-5546] ROM "conv_buffer0_reg[42]" won't be mapped to RAM because it is too sparse
+INFO: [Synth 8-5546] ROM "conv_buffer0_reg[43]" won't be mapped to RAM because it is too sparse
+INFO: [Synth 8-5546] ROM "conv_buffer0_reg[44]" won't be mapped to RAM because it is too sparse
+INFO: [Synth 8-5546] ROM "conv_buffer0_reg[45]" won't be mapped to RAM because it is too sparse
+INFO: [Synth 8-5546] ROM "conv_buffer0_reg[46]" won't be mapped to RAM because it is too sparse
+INFO: [Synth 8-5546] ROM "conv_buffer0_reg[47]" won't be mapped to RAM because it is too sparse
+INFO: [Synth 8-5546] ROM "conv_buffer0_reg[48]" won't be mapped to RAM because it is too sparse
+INFO: [Synth 8-5546] ROM "conv_buffer0_reg[49]" won't be mapped to RAM because it is too sparse
+INFO: [Synth 8-5546] ROM "conv_buffer0_reg[0]" won't be mapped to RAM because it is too sparse
+INFO: [Synth 8-5546] ROM "conv_buffer0_reg[1]" won't be mapped to RAM because it is too sparse
+INFO: [Synth 8-5546] ROM "conv_buffer0_reg[2]" won't be mapped to RAM because it is too sparse
+INFO: [Synth 8-5546] ROM "conv_buffer0_reg[3]" won't be mapped to RAM because it is too sparse
+INFO: [Synth 8-5546] ROM "conv_buffer0_reg[4]" won't be mapped to RAM because it is too sparse
+INFO: [Synth 8-5546] ROM "conv_buffer0_reg[5]" won't be mapped to RAM because it is too sparse
+INFO: [Synth 8-5546] ROM "conv_buffer0_reg[6]" won't be mapped to RAM because it is too sparse
+INFO: [Synth 8-5546] ROM "conv_buffer0_reg[7]" won't be mapped to RAM because it is too sparse
+INFO: [Synth 8-5546] ROM "conv_buffer0_reg[8]" won't be mapped to RAM because it is too sparse
+INFO: [Synth 8-5546] ROM "conv_buffer0_reg[9]" won't be mapped to RAM because it is too sparse
+INFO: [Synth 8-5546] ROM "conv_buffer0_reg[10]" won't be mapped to RAM because it is too sparse
+INFO: [Synth 8-5546] ROM "conv_buffer0_reg[11]" won't be mapped to RAM because it is too sparse
+INFO: [Synth 8-5546] ROM "conv_buffer0_reg[12]" won't be mapped to RAM because it is too sparse
+INFO: [Synth 8-5546] ROM "conv_buffer0_reg[13]" won't be mapped to RAM because it is too sparse
+INFO: [Synth 8-5546] ROM "conv_buffer0_reg[14]" won't be mapped to RAM because it is too sparse
+INFO: [Synth 8-5546] ROM "conv_buffer0_reg[15]" won't be mapped to RAM because it is too sparse
+INFO: [Synth 8-5546] ROM "conv_buffer0_reg[16]" won't be mapped to RAM because it is too sparse
+INFO: [Synth 8-5546] ROM "conv_buffer0_reg[17]" won't be mapped to RAM because it is too sparse
+INFO: [Synth 8-5546] ROM "conv_buffer0_reg[18]" won't be mapped to RAM because it is too sparse
+INFO: [Synth 8-5546] ROM "conv_buffer0_reg[19]" won't be mapped to RAM because it is too sparse
+INFO: [Synth 8-5546] ROM "conv_buffer0_reg[20]" won't be mapped to RAM because it is too sparse
+INFO: [Synth 8-5546] ROM "conv_buffer0_reg[21]" won't be mapped to RAM because it is too sparse
+INFO: [Synth 8-5546] ROM "conv_buffer0_reg[22]" won't be mapped to RAM because it is too sparse
+INFO: [Synth 8-5546] ROM "conv_buffer0_reg[23]" won't be mapped to RAM because it is too sparse
+INFO: [Synth 8-5546] ROM "conv_buffer0_reg[24]" won't be mapped to RAM because it is too sparse
+INFO: [Synth 8-802] inferred FSM for state register 'cur_state_reg' in module 'DATA_SELECT'
+INFO: [Synth 8-5544] ROM "next_state0" won't be mapped to Block RAM because address size (1) smaller than threshold (5)
+INFO: [Synth 8-5544] ROM "next_state0" won't be mapped to Block RAM because address size (1) smaller than threshold (5)
+INFO: [Synth 8-5544] ROM "next_state0" won't be mapped to Block RAM because address size (1) smaller than threshold (5)
+INFO: [Synth 8-5544] ROM "next_state0" won't be mapped to Block RAM because address size (1) smaller than threshold (5)
+INFO: [Synth 8-5546] ROM "max_reg_reg[0]" won't be mapped to RAM because it is too sparse
+INFO: [Synth 8-5546] ROM "max_reg_reg[1]" won't be mapped to RAM because it is too sparse
+INFO: [Synth 8-5546] ROM "max_reg_reg[2]" won't be mapped to RAM because it is too sparse
+INFO: [Synth 8-5546] ROM "max_reg_reg[3]" won't be mapped to RAM because it is too sparse
+INFO: [Synth 8-5546] ROM "max_reg_reg[4]" won't be mapped to RAM because it is too sparse
+INFO: [Synth 8-5546] ROM "max_reg_reg[5]" won't be mapped to RAM because it is too sparse
+INFO: [Synth 8-5546] ROM "max_reg_reg[6]" won't be mapped to RAM because it is too sparse
+INFO: [Synth 8-5546] ROM "max_reg_reg[7]" won't be mapped to RAM because it is too sparse
+INFO: [Synth 8-5546] ROM "max_reg_reg[8]" won't be mapped to RAM because it is too sparse
+INFO: [Synth 8-5546] ROM "max_reg_reg[9]" won't be mapped to RAM because it is too sparse
+INFO: [Synth 8-5546] ROM "max_reg_reg[10]" won't be mapped to RAM because it is too sparse
+INFO: [Synth 8-5546] ROM "max_reg_reg[11]" won't be mapped to RAM because it is too sparse
+INFO: [Synth 8-5546] ROM "max_reg_reg[12]" won't be mapped to RAM because it is too sparse
+INFO: [Synth 8-5546] ROM "max_reg_reg[13]" won't be mapped to RAM because it is too sparse
+INFO: [Synth 8-5546] ROM "max_reg_reg[14]" won't be mapped to RAM because it is too sparse
+INFO: [Synth 8-5546] ROM "max_reg_reg[15]" won't be mapped to RAM because it is too sparse
+INFO: [Synth 8-5546] ROM "max_reg_reg[16]" won't be mapped to RAM because it is too sparse
+INFO: [Synth 8-5546] ROM "max_reg_reg[17]" won't be mapped to RAM because it is too sparse
+INFO: [Synth 8-5546] ROM "max_reg_reg[18]" won't be mapped to RAM because it is too sparse
+INFO: [Synth 8-5546] ROM "max_reg_reg[19]" won't be mapped to RAM because it is too sparse
+INFO: [Synth 8-5546] ROM "max_reg_reg[20]" won't be mapped to RAM because it is too sparse
+INFO: [Synth 8-5546] ROM "max_reg_reg[21]" won't be mapped to RAM because it is too sparse
+INFO: [Synth 8-5546] ROM "max_reg_reg[22]" won't be mapped to RAM because it is too sparse
+INFO: [Common 17-14] Message 'Synth 8-5546' appears 100 times and further instances of the messages will be disabled. Use the Tcl command set_msg_config to change the current settings.
+INFO: [Synth 8-5818] HDL ADVISOR - The operator resource <adder> is shared. To prevent sharing consider applying a KEEP on the output of the operator [C:/Users/ethan/Desktop/CNN2D/CNN2D.srcs/sources_1/new/DATA_FLOW.v:191]
+INFO: [Synth 8-4471] merging register 'sram_addr1_reg[9:0]' into 'sram_addr0_reg[9:0]' [C:/Users/ethan/Desktop/CNN2D/CNN2D.srcs/sources_1/new/CTRL.v:584]
+INFO: [Synth 8-4471] merging register 'sram_addr2_reg[9:0]' into 'sram_addr0_reg[9:0]' [C:/Users/ethan/Desktop/CNN2D/CNN2D.srcs/sources_1/new/CTRL.v:584]
+INFO: [Synth 8-4471] merging register 'sram_addr3_reg[9:0]' into 'sram_addr0_reg[9:0]' [C:/Users/ethan/Desktop/CNN2D/CNN2D.srcs/sources_1/new/CTRL.v:584]
+INFO: [Synth 8-4471] merging register 'sram_addr5_reg[9:0]' into 'sram_addr4_reg[9:0]' [C:/Users/ethan/Desktop/CNN2D/CNN2D.srcs/sources_1/new/CTRL.v:583]
+INFO: [Synth 8-4471] merging register 'sram_addr6_reg[9:0]' into 'sram_addr4_reg[9:0]' [C:/Users/ethan/Desktop/CNN2D/CNN2D.srcs/sources_1/new/CTRL.v:583]
+INFO: [Synth 8-4471] merging register 'sram_addr7_reg[9:0]' into 'sram_addr4_reg[9:0]' [C:/Users/ethan/Desktop/CNN2D/CNN2D.srcs/sources_1/new/CTRL.v:583]
+INFO: [Synth 8-5818] HDL ADVISOR - The operator resource <adder> is shared. To prevent sharing consider applying a KEEP on the output of the operator [C:/Users/ethan/Desktop/CNN2D/CNN2D.srcs/sources_1/new/CTRL.v:594]
+INFO: [Synth 8-5818] HDL ADVISOR - The operator resource <adder> is shared. To prevent sharing consider applying a KEEP on the output of the operator [C:/Users/ethan/Desktop/CNN2D/CNN2D.srcs/sources_1/new/CTRL.v:594]
+INFO: [Synth 8-5818] HDL ADVISOR - The operator resource <multiplier> is shared. To prevent sharing consider applying a KEEP on the output of the operator [C:/Users/ethan/Desktop/CNN2D/CNN2D.srcs/sources_1/new/CTRL.v:594]
+INFO: [Synth 8-5544] ROM "shift_en" won't be mapped to Block RAM because address size (3) smaller than threshold (5)
+INFO: [Synth 8-5544] ROM "shift_en" won't be mapped to Block RAM because address size (3) smaller than threshold (5)
+INFO: [Synth 8-5544] ROM "sram_write_id" won't be mapped to Block RAM because address size (2) smaller than threshold (5)
+INFO: [Synth 8-5544] ROM "sram_read_id" won't be mapped to Block RAM because address size (4) smaller than threshold (5)
+INFO: [Synth 8-5818] HDL ADVISOR - The operator resource <adder> is shared. To prevent sharing consider applying a KEEP on the output of the operator [C:/Users/ethan/Desktop/CNN2D/CNN2D.srcs/sources_1/new/CONV1D_RAM_CTRL.v:384]
+INFO: [Synth 8-5818] HDL ADVISOR - The operator resource <adder> is shared. To prevent sharing consider applying a KEEP on the output of the operator [C:/Users/ethan/Desktop/CNN2D/CNN2D.srcs/sources_1/new/CONV1D_RAM_CTRL.v:384]
+INFO: [Synth 8-5544] ROM "ram_din_mem_reg[0]" won't be mapped to Block RAM because address size (3) smaller than threshold (5)
+INFO: [Synth 8-5544] ROM "ram_din_mem_reg[1]" won't be mapped to Block RAM because address size (3) smaller than threshold (5)
+INFO: [Synth 8-5544] ROM "ram_din_mem_reg[2]" won't be mapped to Block RAM because address size (3) smaller than threshold (5)
+INFO: [Synth 8-5544] ROM "ram_din_mem_reg[3]" won't be mapped to Block RAM because address size (3) smaller than threshold (5)
+INFO: [Synth 8-5544] ROM "ram_buffer0_reg[4]" won't be mapped to Block RAM because address size (3) smaller than threshold (5)
+INFO: [Synth 8-5544] ROM "ram_buffer0_reg[5]" won't be mapped to Block RAM because address size (3) smaller than threshold (5)
+INFO: [Synth 8-5544] ROM "ram_buffer0_reg[6]" won't be mapped to Block RAM because address size (3) smaller than threshold (5)
+INFO: [Synth 8-5544] ROM "we_ok" won't be mapped to Block RAM because address size (4) smaller than threshold (5)
+INFO: [Synth 8-5544] ROM "conv1D_din_valid0" won't be mapped to Block RAM because address size (4) smaller than threshold (5)
+INFO: [Synth 8-5544] ROM "conv1D_id" won't be mapped to Block RAM because address size (4) smaller than threshold (5)
+INFO: [Synth 8-5544] ROM "conv1D_id" won't be mapped to Block RAM because address size (4) smaller than threshold (5)
+INFO: [Synth 8-5544] ROM "read_all0" won't be mapped to Block RAM because address size (3) smaller than threshold (5)
+INFO: [Synth 8-5545] ROM "fc_rem0_reg[1]" won't be mapped to RAM because address size (32) is larger than maximum supported(25)
+INFO: [Synth 8-5545] ROM "fc_rem0_reg[2]" won't be mapped to RAM because address size (32) is larger than maximum supported(25)
+INFO: [Synth 8-5545] ROM "fc_rem0_reg[3]" won't be mapped to RAM because address size (32) is larger than maximum supported(25)
+INFO: [Synth 8-5545] ROM "fc_rem0_reg[4]" won't be mapped to RAM because address size (32) is larger than maximum supported(25)
+INFO: [Synth 8-5545] ROM "fc_rem0_reg[5]" won't be mapped to RAM because address size (32) is larger than maximum supported(25)
+INFO: [Synth 8-5545] ROM "fc_rem0_reg[6]" won't be mapped to RAM because address size (32) is larger than maximum supported(25)
+INFO: [Synth 8-5545] ROM "fc_rem0_reg[7]" won't be mapped to RAM because address size (32) is larger than maximum supported(25)
+INFO: [Synth 8-5545] ROM "fc_rem0_reg[8]" won't be mapped to RAM because address size (32) is larger than maximum supported(25)
+INFO: [Synth 8-5545] ROM "fc_rem0_reg[9]" won't be mapped to RAM because address size (32) is larger than maximum supported(25)
+INFO: [Synth 8-5545] ROM "fc_rem0_reg[10]" won't be mapped to RAM because address size (32) is larger than maximum supported(25)
+INFO: [Synth 8-5545] ROM "fc_rem0_reg[11]" won't be mapped to RAM because address size (32) is larger than maximum supported(25)
+INFO: [Synth 8-5545] ROM "fc_rem0_reg[12]" won't be mapped to RAM because address size (32) is larger than maximum supported(25)
+INFO: [Synth 8-5545] ROM "fc_rem0_reg[13]" won't be mapped to RAM because address size (32) is larger than maximum supported(25)
+INFO: [Synth 8-5545] ROM "fc_rem0_reg[14]" won't be mapped to RAM because address size (32) is larger than maximum supported(25)
+INFO: [Synth 8-5545] ROM "fc_rem0_reg[15]" won't be mapped to RAM because address size (32) is larger than maximum supported(25)
+INFO: [Synth 8-5545] ROM "fc_rem0_reg[16]" won't be mapped to RAM because address size (32) is larger than maximum supported(25)
+INFO: [Synth 8-5545] ROM "fc_rem0_reg[17]" won't be mapped to RAM because address size (32) is larger than maximum supported(25)
+INFO: [Synth 8-5545] ROM "fc_rem0_reg[18]" won't be mapped to RAM because address size (32) is larger than maximum supported(25)
+INFO: [Synth 8-5545] ROM "fc_rem0_reg[19]" won't be mapped to RAM because address size (32) is larger than maximum supported(25)
+INFO: [Synth 8-5545] ROM "fc_rem0_reg[20]" won't be mapped to RAM because address size (32) is larger than maximum supported(25)
+INFO: [Synth 8-5545] ROM "fc_rem0_reg[21]" won't be mapped to RAM because address size (32) is larger than maximum supported(25)
+INFO: [Synth 8-5545] ROM "fc_rem0_reg[22]" won't be mapped to RAM because address size (32) is larger than maximum supported(25)
+INFO: [Synth 8-5545] ROM "fc_rem0_reg[23]" won't be mapped to RAM because address size (32) is larger than maximum supported(25)
+INFO: [Synth 8-5545] ROM "fc_rem0_reg[24]" won't be mapped to RAM because address size (32) is larger than maximum supported(25)
+INFO: [Synth 8-5545] ROM "fc_rem0_reg[25]" won't be mapped to RAM because address size (32) is larger than maximum supported(25)
+INFO: [Synth 8-5545] ROM "fc_rem0_reg[26]" won't be mapped to RAM because address size (32) is larger than maximum supported(25)
+INFO: [Synth 8-5545] ROM "fc_rem0_reg[27]" won't be mapped to RAM because address size (32) is larger than maximum supported(25)
+INFO: [Synth 8-5545] ROM "fc_rem0_reg[28]" won't be mapped to RAM because address size (32) is larger than maximum supported(25)
+INFO: [Synth 8-5545] ROM "fc_rem0_reg[29]" won't be mapped to RAM because address size (32) is larger than maximum supported(25)
+INFO: [Synth 8-5545] ROM "fc_rem0_reg[30]" won't be mapped to RAM because address size (32) is larger than maximum supported(25)
+INFO: [Synth 8-5545] ROM "fc_rem0_reg[31]" won't be mapped to RAM because address size (32) is larger than maximum supported(25)
+---------------------------------------------------------------------------------------------------
+                   State |                     New Encoding |                Previous Encoding 
+---------------------------------------------------------------------------------------------------
+*
+                    IDLE |                             0001 |                             0001
+                     PRE |                             0010 |                             0010
+                    CONV |                             0100 |                             0100
+               LAST_CONV |                             1000 |                             1000
+---------------------------------------------------------------------------------------------------
+INFO: [Synth 8-3898] No Re-encoding of one hot register 'cur_state_reg' in module 'DATA_SELECT'
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:21 ; elapsed = 00:00:23 . Memory (MB): peak = 1119.535 ; gain = 750.855
+---------------------------------------------------------------------------------
+
+Report RTL Partitions: 
++------+--------------+------------+----------+
+|      |RTL Partition |Replication |Instances |
++------+--------------+------------+----------+
+|1     |CNN2D__GB0    |           1|     42712|
+|2     |CNN2D__GB1    |           1|     10352|
+|3     |CNN_top__GC0  |           1|      1933|
++------+--------------+------------+----------+
+---------------------------------------------------------------------------------
+Start RTL Component Statistics 
+---------------------------------------------------------------------------------
+Detailed RTL Component Info : 
++---Adders : 
+	   2 Input     32 Bit       Adders := 4     
+	   3 Input     31 Bit       Adders := 1     
+	   4 Input     20 Bit       Adders := 2     
+	   2 Input     20 Bit       Adders := 4     
+	   3 Input     16 Bit       Adders := 4     
+	   3 Input     14 Bit       Adders := 12    
+	   2 Input     13 Bit       Adders := 9     
+	   2 Input     12 Bit       Adders := 1     
+	   2 Input     10 Bit       Adders := 3     
+	   2 Input      8 Bit       Adders := 1     
+	   3 Input      8 Bit       Adders := 3     
+	   2 Input      7 Bit       Adders := 3     
+	   2 Input      6 Bit       Adders := 30    
+	   2 Input      5 Bit       Adders := 2     
+	   2 Input      4 Bit       Adders := 8     
+	   2 Input      3 Bit       Adders := 3     
+	   2 Input      2 Bit       Adders := 6     
++---Registers : 
+	               42 Bit    Registers := 1     
+	               32 Bit    Registers := 2     
+	               30 Bit    Registers := 2     
+	               20 Bit    Registers := 4     
+	               18 Bit    Registers := 4     
+	               16 Bit    Registers := 4     
+	               14 Bit    Registers := 12    
+	               12 Bit    Registers := 8     
+	               10 Bit    Registers := 4     
+	                9 Bit    Registers := 2     
+	                8 Bit    Registers := 626   
+	                7 Bit    Registers := 3     
+	                6 Bit    Registers := 19    
+	                5 Bit    Registers := 2     
+	                4 Bit    Registers := 13    
+	                3 Bit    Registers := 7     
+	                2 Bit    Registers := 6     
+	                1 Bit    Registers := 61    
++---Muxes : 
+	   8 Input     72 Bit        Muxes := 4     
+	   3 Input     32 Bit        Muxes := 1     
+	   2 Input     31 Bit        Muxes := 1     
+	   9 Input     20 Bit        Muxes := 6     
+	   2 Input     20 Bit        Muxes := 6     
+	   2 Input     19 Bit        Muxes := 2     
+	   9 Input     18 Bit        Muxes := 2     
+	   2 Input     18 Bit        Muxes := 1     
+	   2 Input     16 Bit        Muxes := 1     
+	   2 Input     14 Bit        Muxes := 12    
+	   5 Input     12 Bit        Muxes := 4     
+	   2 Input     12 Bit        Muxes := 1     
+	   2 Input     10 Bit        Muxes := 7     
+	   5 Input     10 Bit        Muxes := 6     
+	   4 Input     10 Bit        Muxes := 1     
+	   2 Input      9 Bit        Muxes := 2     
+	   2 Input      8 Bit        Muxes := 239   
+	   4 Input      8 Bit        Muxes := 47    
+	   6 Input      8 Bit        Muxes := 3     
+	   5 Input      8 Bit        Muxes := 6     
+	   3 Input      8 Bit        Muxes := 3     
+	   2 Input      7 Bit        Muxes := 1     
+	   5 Input      7 Bit        Muxes := 5     
+	   2 Input      6 Bit        Muxes := 34    
+	   5 Input      6 Bit        Muxes := 2     
+	   9 Input      6 Bit        Muxes := 2     
+	   2 Input      5 Bit        Muxes := 7     
+	   3 Input      5 Bit        Muxes := 1     
+	   5 Input      4 Bit        Muxes := 3     
+	   2 Input      4 Bit        Muxes := 21    
+	   4 Input      4 Bit        Muxes := 1     
+	   9 Input      4 Bit        Muxes := 1     
+	   3 Input      4 Bit        Muxes := 3     
+	   2 Input      3 Bit        Muxes := 9     
+	   3 Input      3 Bit        Muxes := 2     
+	   5 Input      3 Bit        Muxes := 5     
+	   2 Input      2 Bit        Muxes := 33    
+	   5 Input      2 Bit        Muxes := 1     
+	   4 Input      2 Bit        Muxes := 2     
+	   2 Input      1 Bit        Muxes := 727   
+	   4 Input      1 Bit        Muxes := 451   
+	   9 Input      1 Bit        Muxes := 3     
+	   5 Input      1 Bit        Muxes := 24    
+	   3 Input      1 Bit        Muxes := 128   
+---------------------------------------------------------------------------------
+Finished RTL Component Statistics 
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start RTL Hierarchical Component Statistics 
+---------------------------------------------------------------------------------
+Hierarchical RTL Component report 
+Module CNN_top 
+Detailed RTL Component Info : 
++---Registers : 
+	                1 Bit    Registers := 1     
++---Muxes : 
+	   2 Input      1 Bit        Muxes := 1     
+Module WINDOW_50 
+Detailed RTL Component Info : 
++---Adders : 
+	   2 Input      6 Bit       Adders := 1     
+	   2 Input      2 Bit       Adders := 1     
++---Registers : 
+	                8 Bit    Registers := 159   
++---Muxes : 
+	   2 Input      8 Bit        Muxes := 32    
+	   4 Input      8 Bit        Muxes := 3     
+	   2 Input      2 Bit        Muxes := 6     
+	   2 Input      1 Bit        Muxes := 201   
+	   4 Input      1 Bit        Muxes := 150   
+Module WINDOW_25__1 
+Detailed RTL Component Info : 
++---Adders : 
+	   2 Input      6 Bit       Adders := 1     
+	   2 Input      2 Bit       Adders := 1     
++---Registers : 
+	                8 Bit    Registers := 84    
+	                2 Bit    Registers := 1     
++---Muxes : 
+	   2 Input      8 Bit        Muxes := 32    
+	   4 Input      8 Bit        Muxes := 3     
+	   2 Input      2 Bit        Muxes := 6     
+	   2 Input      1 Bit        Muxes := 101   
+	   4 Input      1 Bit        Muxes := 75    
+Module WINDOW_25__2 
+Detailed RTL Component Info : 
++---Adders : 
+	   2 Input      6 Bit       Adders := 1     
+	   2 Input      2 Bit       Adders := 1     
++---Registers : 
+	                8 Bit    Registers := 84    
+	                2 Bit    Registers := 1     
++---Muxes : 
+	   2 Input      8 Bit        Muxes := 32    
+	   4 Input      8 Bit        Muxes := 3     
+	   2 Input      2 Bit        Muxes := 6     
+	   2 Input      1 Bit        Muxes := 101   
+	   4 Input      1 Bit        Muxes := 75    
+Module WINDOW_25 
+Detailed RTL Component Info : 
++---Adders : 
+	   2 Input      6 Bit       Adders := 1     
+	   2 Input      2 Bit       Adders := 1     
++---Registers : 
+	                8 Bit    Registers := 84    
+	                2 Bit    Registers := 1     
++---Muxes : 
+	   2 Input      8 Bit        Muxes := 32    
+	   4 Input      8 Bit        Muxes := 3     
+	   2 Input      2 Bit        Muxes := 6     
+	   2 Input      1 Bit        Muxes := 101   
+	   4 Input      1 Bit        Muxes := 75    
+Module DATA_SELECT 
+Detailed RTL Component Info : 
++---Adders : 
+	   2 Input      6 Bit       Adders := 6     
++---Registers : 
+	                6 Bit    Registers := 4     
+	                1 Bit    Registers := 2     
++---Muxes : 
+	   2 Input      6 Bit        Muxes := 8     
+	   5 Input      4 Bit        Muxes := 1     
+	   2 Input      4 Bit        Muxes := 4     
+	   2 Input      3 Bit        Muxes := 2     
+	   2 Input      2 Bit        Muxes := 1     
+	   2 Input      1 Bit        Muxes := 5     
+Module PE__1 
+Detailed RTL Component Info : 
++---Adders : 
+	   3 Input     16 Bit       Adders := 1     
+	   3 Input     14 Bit       Adders := 3     
++---Registers : 
+	               16 Bit    Registers := 1     
+	               14 Bit    Registers := 3     
+	                1 Bit    Registers := 3     
++---Muxes : 
+	   2 Input     14 Bit        Muxes := 3     
+	   2 Input      1 Bit        Muxes := 3     
+Module PE__2 
+Detailed RTL Component Info : 
++---Adders : 
+	   3 Input     16 Bit       Adders := 1     
+	   3 Input     14 Bit       Adders := 3     
++---Registers : 
+	               16 Bit    Registers := 1     
+	               14 Bit    Registers := 3     
+	                1 Bit    Registers := 3     
++---Muxes : 
+	   2 Input     14 Bit        Muxes := 3     
+	   2 Input      1 Bit        Muxes := 3     
+Module PE__3 
+Detailed RTL Component Info : 
++---Adders : 
+	   3 Input     16 Bit       Adders := 1     
+	   3 Input     14 Bit       Adders := 3     
++---Registers : 
+	               16 Bit    Registers := 1     
+	               14 Bit    Registers := 3     
+	                1 Bit    Registers := 3     
++---Muxes : 
+	   2 Input     14 Bit        Muxes := 3     
+	   2 Input      1 Bit        Muxes := 3     
+Module PE 
+Detailed RTL Component Info : 
++---Adders : 
+	   3 Input     16 Bit       Adders := 1     
+	   3 Input     14 Bit       Adders := 3     
++---Registers : 
+	               16 Bit    Registers := 1     
+	               14 Bit    Registers := 3     
+	                1 Bit    Registers := 3     
++---Muxes : 
+	   2 Input     14 Bit        Muxes := 3     
+	   2 Input      1 Bit        Muxes := 3     
+Module DATA_FLOW 
+Detailed RTL Component Info : 
++---Adders : 
+	   4 Input     20 Bit       Adders := 2     
++---Registers : 
+	               20 Bit    Registers := 4     
+	                8 Bit    Registers := 12    
++---Muxes : 
+	   8 Input     72 Bit        Muxes := 4     
+	   9 Input     20 Bit        Muxes := 6     
+	   2 Input     20 Bit        Muxes := 2     
+	   2 Input     19 Bit        Muxes := 2     
+	   9 Input     18 Bit        Muxes := 2     
+	   2 Input      8 Bit        Muxes := 9     
+	   6 Input      8 Bit        Muxes := 3     
+	   5 Input      8 Bit        Muxes := 5     
+	   4 Input      1 Bit        Muxes := 4     
+	   2 Input      1 Bit        Muxes := 8     
+	   5 Input      1 Bit        Muxes := 8     
+Module CTRL 
+Detailed RTL Component Info : 
++---Adders : 
+	   2 Input     10 Bit       Adders := 3     
+	   2 Input      8 Bit       Adders := 1     
+	   2 Input      7 Bit       Adders := 1     
+	   2 Input      6 Bit       Adders := 1     
+	   2 Input      4 Bit       Adders := 1     
+	   2 Input      3 Bit       Adders := 1     
+	   2 Input      2 Bit       Adders := 2     
++---Registers : 
+	               10 Bit    Registers := 4     
+	                9 Bit    Registers := 2     
+	                8 Bit    Registers := 2     
+	                7 Bit    Registers := 1     
+	                6 Bit    Registers := 3     
+	                4 Bit    Registers := 2     
+	                3 Bit    Registers := 1     
+	                2 Bit    Registers := 2     
+	                1 Bit    Registers := 12    
++---Muxes : 
+	   2 Input     10 Bit        Muxes := 7     
+	   5 Input     10 Bit        Muxes := 6     
+	   4 Input     10 Bit        Muxes := 1     
+	   2 Input      9 Bit        Muxes := 2     
+	   2 Input      8 Bit        Muxes := 2     
+	   5 Input      8 Bit        Muxes := 1     
+	   4 Input      8 Bit        Muxes := 2     
+	   2 Input      7 Bit        Muxes := 1     
+	   5 Input      7 Bit        Muxes := 1     
+	   2 Input      6 Bit        Muxes := 7     
+	   5 Input      6 Bit        Muxes := 2     
+	   9 Input      6 Bit        Muxes := 2     
+	   2 Input      5 Bit        Muxes := 2     
+	   2 Input      4 Bit        Muxes := 4     
+	   4 Input      4 Bit        Muxes := 1     
+	   9 Input      4 Bit        Muxes := 1     
+	   2 Input      3 Bit        Muxes := 3     
+	   3 Input      3 Bit        Muxes := 1     
+	   2 Input      2 Bit        Muxes := 6     
+	   5 Input      2 Bit        Muxes := 1     
+	   4 Input      2 Bit        Muxes := 1     
+	   2 Input      1 Bit        Muxes := 54    
+	   5 Input      1 Bit        Muxes := 12    
+	   3 Input      1 Bit        Muxes := 5     
+	   4 Input      1 Bit        Muxes := 5     
+	   9 Input      1 Bit        Muxes := 1     
+Module CONV1D_RAM_CTRL 
+Detailed RTL Component Info : 
++---Adders : 
+	   2 Input      7 Bit       Adders := 2     
+	   2 Input      4 Bit       Adders := 2     
+	   2 Input      3 Bit       Adders := 2     
++---Registers : 
+	               32 Bit    Registers := 2     
+	                8 Bit    Registers := 18    
+	                7 Bit    Registers := 2     
+	                4 Bit    Registers := 4     
+	                3 Bit    Registers := 2     
+	                2 Bit    Registers := 1     
+	                1 Bit    Registers := 9     
++---Muxes : 
+	   3 Input     32 Bit        Muxes := 1     
+	   2 Input      8 Bit        Muxes := 3     
+	   3 Input      8 Bit        Muxes := 3     
+	   5 Input      7 Bit        Muxes := 4     
+	   3 Input      4 Bit        Muxes := 2     
+	   2 Input      4 Bit        Muxes := 6     
+	   5 Input      4 Bit        Muxes := 2     
+	   2 Input      3 Bit        Muxes := 4     
+	   3 Input      3 Bit        Muxes := 1     
+	   5 Input      3 Bit        Muxes := 1     
+	   2 Input      2 Bit        Muxes := 2     
+	   4 Input      2 Bit        Muxes := 1     
+	   3 Input      1 Bit        Muxes := 17    
+	   2 Input      1 Bit        Muxes := 36    
+	   5 Input      1 Bit        Muxes := 2     
+	   4 Input      1 Bit        Muxes := 3     
+Module FC 
+Detailed RTL Component Info : 
++---Adders : 
+	   2 Input      5 Bit       Adders := 1     
++---Registers : 
+	                8 Bit    Registers := 64    
+	                5 Bit    Registers := 1     
+	                1 Bit    Registers := 2     
++---Muxes : 
+	   4 Input      8 Bit        Muxes := 33    
+	   2 Input      8 Bit        Muxes := 63    
+	   2 Input      5 Bit        Muxes := 3     
+	   3 Input      5 Bit        Muxes := 1     
+	   3 Input      1 Bit        Muxes := 5     
+	   2 Input      1 Bit        Muxes := 84    
+	   4 Input      1 Bit        Muxes := 64    
+Module conv1D_data_select 
+Detailed RTL Component Info : 
++---Adders : 
+	   2 Input      4 Bit       Adders := 1     
++---Registers : 
+	                8 Bit    Registers := 12    
+	                4 Bit    Registers := 1     
+	                1 Bit    Registers := 3     
++---Muxes : 
+	   2 Input      8 Bit        Muxes := 12    
+	   2 Input      4 Bit        Muxes := 3     
+	   3 Input      4 Bit        Muxes := 1     
+	   3 Input      1 Bit        Muxes := 1     
+	   2 Input      1 Bit        Muxes := 1     
+Module avg_9 
+Detailed RTL Component Info : 
++---Adders : 
+	   2 Input     13 Bit       Adders := 3     
+	   3 Input      8 Bit       Adders := 1     
+	   2 Input      4 Bit       Adders := 1     
++---Registers : 
+	                8 Bit    Registers := 1     
+	                4 Bit    Registers := 1     
+	                1 Bit    Registers := 2     
++---Muxes : 
+	   2 Input      8 Bit        Muxes := 1     
+	   2 Input      4 Bit        Muxes := 1     
+	   2 Input      1 Bit        Muxes := 3     
+Module avg_5__1 
+Detailed RTL Component Info : 
++---Adders : 
+	   2 Input     13 Bit       Adders := 3     
+	   3 Input      8 Bit       Adders := 1     
+	   2 Input      4 Bit       Adders := 1     
++---Registers : 
+	                8 Bit    Registers := 1     
+	                4 Bit    Registers := 1     
+	                1 Bit    Registers := 2     
++---Muxes : 
+	   2 Input      8 Bit        Muxes := 1     
+	   2 Input      4 Bit        Muxes := 1     
+	   2 Input      1 Bit        Muxes := 3     
+Module avg_5 
+Detailed RTL Component Info : 
++---Adders : 
+	   2 Input     13 Bit       Adders := 3     
+	   3 Input      8 Bit       Adders := 1     
+	   2 Input      4 Bit       Adders := 1     
++---Registers : 
+	                8 Bit    Registers := 1     
+	                4 Bit    Registers := 1     
+	                1 Bit    Registers := 2     
++---Muxes : 
+	   2 Input      8 Bit        Muxes := 1     
+	   2 Input      4 Bit        Muxes := 1     
+	   2 Input      1 Bit        Muxes := 3     
+Module avg_pool 
+Detailed RTL Component Info : 
++---Muxes : 
+	   2 Input     16 Bit        Muxes := 1     
+Module maxpool__1 
+Detailed RTL Component Info : 
++---Adders : 
+	   2 Input      6 Bit       Adders := 4     
++---Registers : 
+	                8 Bit    Registers := 26    
+	                6 Bit    Registers := 2     
+	                1 Bit    Registers := 1     
++---Muxes : 
+	   2 Input      8 Bit        Muxes := 4     
+	   2 Input      6 Bit        Muxes := 4     
+	   2 Input      1 Bit        Muxes := 2     
+	   3 Input      1 Bit        Muxes := 25    
+Module maxpool__2 
+Detailed RTL Component Info : 
++---Adders : 
+	   2 Input      6 Bit       Adders := 4     
++---Registers : 
+	                8 Bit    Registers := 26    
+	                6 Bit    Registers := 2     
+	                1 Bit    Registers := 1     
++---Muxes : 
+	   2 Input      8 Bit        Muxes := 4     
+	   2 Input      6 Bit        Muxes := 4     
+	   2 Input      1 Bit        Muxes := 2     
+	   3 Input      1 Bit        Muxes := 25    
+Module maxpool__3 
+Detailed RTL Component Info : 
++---Adders : 
+	   2 Input      6 Bit       Adders := 4     
++---Registers : 
+	                8 Bit    Registers := 26    
+	                6 Bit    Registers := 2     
+	                1 Bit    Registers := 1     
++---Muxes : 
+	   2 Input      8 Bit        Muxes := 4     
+	   2 Input      6 Bit        Muxes := 4     
+	   2 Input      1 Bit        Muxes := 2     
+	   3 Input      1 Bit        Muxes := 25    
+Module maxpool 
+Detailed RTL Component Info : 
++---Adders : 
+	   2 Input      6 Bit       Adders := 4     
++---Registers : 
+	                8 Bit    Registers := 26    
+	                6 Bit    Registers := 2     
+	                1 Bit    Registers := 1     
++---Muxes : 
+	   2 Input      8 Bit        Muxes := 4     
+	   2 Input      6 Bit        Muxes := 4     
+	   2 Input      1 Bit        Muxes := 2     
+	   3 Input      1 Bit        Muxes := 25    
+Module scale_relu__1 
+Detailed RTL Component Info : 
++---Adders : 
+	   2 Input     32 Bit       Adders := 1     
+	   2 Input     20 Bit       Adders := 1     
++---Muxes : 
+	   2 Input     20 Bit        Muxes := 1     
+Module scale_relu__2 
+Detailed RTL Component Info : 
++---Adders : 
+	   2 Input     32 Bit       Adders := 1     
+	   2 Input     20 Bit       Adders := 1     
++---Muxes : 
+	   2 Input     20 Bit        Muxes := 1     
+Module scale_relu__3 
+Detailed RTL Component Info : 
++---Adders : 
+	   2 Input     32 Bit       Adders := 1     
+	   2 Input     20 Bit       Adders := 1     
++---Muxes : 
+	   2 Input     20 Bit        Muxes := 1     
+Module scale_relu 
+Detailed RTL Component Info : 
++---Adders : 
+	   2 Input     32 Bit       Adders := 1     
+	   2 Input     20 Bit       Adders := 1     
++---Muxes : 
+	   2 Input     20 Bit        Muxes := 1     
+Module scale_relu_layer 
+Detailed RTL Component Info : 
++---Registers : 
+	               12 Bit    Registers := 4     
+	                3 Bit    Registers := 4     
+	                1 Bit    Registers := 1     
++---Muxes : 
+	   5 Input     12 Bit        Muxes := 4     
+	   5 Input      3 Bit        Muxes := 4     
+	   5 Input      1 Bit        Muxes := 2     
+Module CNN2D 
+Detailed RTL Component Info : 
++---Registers : 
+	                1 Bit    Registers := 1     
++---Muxes : 
+	   2 Input      8 Bit        Muxes := 3     
+	   9 Input      1 Bit        Muxes := 2     
+Module pixel_ctrl 
+Detailed RTL Component Info : 
++---Adders : 
+	   2 Input      6 Bit       Adders := 2     
++---Registers : 
+	                6 Bit    Registers := 3     
+	                1 Bit    Registers := 1     
++---Muxes : 
+	   2 Input      6 Bit        Muxes := 2     
+	   2 Input      1 Bit        Muxes := 1     
+Module frame_ctrl 
+Detailed RTL Component Info : 
++---Adders : 
+	   2 Input     12 Bit       Adders := 1     
+	   2 Input      6 Bit       Adders := 1     
++---Registers : 
+	               18 Bit    Registers := 2     
+	               12 Bit    Registers := 2     
+	                6 Bit    Registers := 1     
+	                1 Bit    Registers := 1     
++---Muxes : 
+	   2 Input     18 Bit        Muxes := 1     
+	   2 Input     12 Bit        Muxes := 1     
+	   2 Input      6 Bit        Muxes := 1     
+	   2 Input      1 Bit        Muxes := 1     
+Module bdd 
+Detailed RTL Component Info : 
++---Adders : 
+	   3 Input     31 Bit       Adders := 1     
+	   2 Input      5 Bit       Adders := 1     
+	   2 Input      4 Bit       Adders := 1     
++---Registers : 
+	               42 Bit    Registers := 1     
+	               30 Bit    Registers := 2     
+	               18 Bit    Registers := 2     
+	               12 Bit    Registers := 2     
+	                5 Bit    Registers := 1     
+	                4 Bit    Registers := 3     
+	                1 Bit    Registers := 6     
++---Muxes : 
+	   2 Input     31 Bit        Muxes := 1     
+	   2 Input      5 Bit        Muxes := 2     
+	   2 Input      4 Bit        Muxes := 1     
+	   2 Input      1 Bit        Muxes := 3     
+---------------------------------------------------------------------------------
+Finished RTL Hierarchical Component Statistics
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Part Resource Summary
+---------------------------------------------------------------------------------
+Part Resources:
+DSPs: 2800 (col length:140)
+BRAMs: 2060 (col length: RAMB18 140 RAMB36 70)
+---------------------------------------------------------------------------------
+Finished Part Resource Summary
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Cross Boundary and Area Optimization
+---------------------------------------------------------------------------------
+Warning: Parallel synthesis criteria is not met 
+INFO: [Synth 8-5544] ROM "sram_read_id" won't be mapped to Block RAM because address size (4) smaller than threshold (5)
+INFO: [Synth 8-5544] ROM "we_ok0" won't be mapped to Block RAM because address size (4) smaller than threshold (5)
+INFO: [Synth 8-5544] ROM "we_ok" won't be mapped to Block RAM because address size (4) smaller than threshold (5)
+INFO: [Synth 8-5544] ROM "read_all0" won't be mapped to Block RAM because address size (3) smaller than threshold (5)
+INFO: [Synth 8-5544] ROM "conv1D_id" won't be mapped to Block RAM because address size (4) smaller than threshold (5)
+INFO: [Synth 8-5544] ROM "conv1D_id" won't be mapped to Block RAM because address size (4) smaller than threshold (5)
+INFO: [Synth 8-5544] ROM "ram_din_mem_reg[0]" won't be mapped to Block RAM because address size (3) smaller than threshold (5)
+INFO: [Synth 8-5544] ROM "ram_din_mem_reg[1]" won't be mapped to Block RAM because address size (3) smaller than threshold (5)
+INFO: [Synth 8-5544] ROM "ram_din_mem_reg[2]" won't be mapped to Block RAM because address size (3) smaller than threshold (5)
+INFO: [Synth 8-5544] ROM "ram_din_mem_reg[3]" won't be mapped to Block RAM because address size (3) smaller than threshold (5)
+INFO: [Synth 8-5544] ROM "ram_buffer0_reg[4]" won't be mapped to Block RAM because address size (3) smaller than threshold (5)
+INFO: [Synth 8-5544] ROM "ram_buffer0_reg[5]" won't be mapped to Block RAM because address size (3) smaller than threshold (5)
+INFO: [Synth 8-5544] ROM "ram_buffer0_reg[6]" won't be mapped to Block RAM because address size (3) smaller than threshold (5)
+INFO: [Synth 8-5545] ROM "fc_rem0_reg[1]" won't be mapped to RAM because address size (32) is larger than maximum supported(25)
+INFO: [Synth 8-5545] ROM "fc_rem0_reg[2]" won't be mapped to RAM because address size (32) is larger than maximum supported(25)
+INFO: [Synth 8-5545] ROM "fc_rem0_reg[3]" won't be mapped to RAM because address size (32) is larger than maximum supported(25)
+INFO: [Synth 8-5545] ROM "fc_rem0_reg[4]" won't be mapped to RAM because address size (32) is larger than maximum supported(25)
+INFO: [Synth 8-5545] ROM "fc_rem0_reg[5]" won't be mapped to RAM because address size (32) is larger than maximum supported(25)
+INFO: [Synth 8-5545] ROM "fc_rem0_reg[6]" won't be mapped to RAM because address size (32) is larger than maximum supported(25)
+INFO: [Synth 8-5545] ROM "fc_rem0_reg[7]" won't be mapped to RAM because address size (32) is larger than maximum supported(25)
+INFO: [Synth 8-5545] ROM "fc_rem0_reg[8]" won't be mapped to RAM because address size (32) is larger than maximum supported(25)
+INFO: [Synth 8-5545] ROM "fc_rem0_reg[9]" won't be mapped to RAM because address size (32) is larger than maximum supported(25)
+INFO: [Synth 8-5545] ROM "fc_rem0_reg[10]" won't be mapped to RAM because address size (32) is larger than maximum supported(25)
+INFO: [Synth 8-5545] ROM "fc_rem0_reg[11]" won't be mapped to RAM because address size (32) is larger than maximum supported(25)
+INFO: [Synth 8-5545] ROM "fc_rem0_reg[12]" won't be mapped to RAM because address size (32) is larger than maximum supported(25)
+INFO: [Synth 8-5545] ROM "fc_rem0_reg[13]" won't be mapped to RAM because address size (32) is larger than maximum supported(25)
+INFO: [Synth 8-5545] ROM "fc_rem0_reg[14]" won't be mapped to RAM because address size (32) is larger than maximum supported(25)
+INFO: [Synth 8-5545] ROM "fc_rem0_reg[15]" won't be mapped to RAM because address size (32) is larger than maximum supported(25)
+INFO: [Synth 8-5545] ROM "fc_rem0_reg[16]" won't be mapped to RAM because address size (32) is larger than maximum supported(25)
+INFO: [Synth 8-5545] ROM "fc_rem0_reg[17]" won't be mapped to RAM because address size (32) is larger than maximum supported(25)
+INFO: [Synth 8-5545] ROM "fc_rem0_reg[18]" won't be mapped to RAM because address size (32) is larger than maximum supported(25)
+INFO: [Synth 8-5545] ROM "fc_rem0_reg[19]" won't be mapped to RAM because address size (32) is larger than maximum supported(25)
+INFO: [Synth 8-5545] ROM "fc_rem0_reg[20]" won't be mapped to RAM because address size (32) is larger than maximum supported(25)
+INFO: [Synth 8-5545] ROM "fc_rem0_reg[21]" won't be mapped to RAM because address size (32) is larger than maximum supported(25)
+INFO: [Synth 8-5545] ROM "fc_rem0_reg[22]" won't be mapped to RAM because address size (32) is larger than maximum supported(25)
+INFO: [Synth 8-5545] ROM "fc_rem0_reg[23]" won't be mapped to RAM because address size (32) is larger than maximum supported(25)
+INFO: [Synth 8-5545] ROM "fc_rem0_reg[24]" won't be mapped to RAM because address size (32) is larger than maximum supported(25)
+INFO: [Synth 8-5545] ROM "fc_rem0_reg[25]" won't be mapped to RAM because address size (32) is larger than maximum supported(25)
+INFO: [Synth 8-5545] ROM "fc_rem0_reg[26]" won't be mapped to RAM because address size (32) is larger than maximum supported(25)
+INFO: [Synth 8-5545] ROM "fc_rem0_reg[27]" won't be mapped to RAM because address size (32) is larger than maximum supported(25)
+INFO: [Synth 8-5545] ROM "fc_rem0_reg[28]" won't be mapped to RAM because address size (32) is larger than maximum supported(25)
+INFO: [Synth 8-5545] ROM "fc_rem0_reg[29]" won't be mapped to RAM because address size (32) is larger than maximum supported(25)
+INFO: [Synth 8-5545] ROM "fc_rem0_reg[30]" won't be mapped to RAM because address size (32) is larger than maximum supported(25)
+INFO: [Synth 8-5545] ROM "fc_rem0_reg[31]" won't be mapped to RAM because address size (32) is larger than maximum supported(25)
+DSP Report: Generating DSP u_bdd/cur_gt_max_rhs, operation Mode is: A*B.
+DSP Report: operator u_bdd/cur_gt_max_rhs is absorbed into DSP u_bdd/cur_gt_max_rhs.
+DSP Report: Generating DSP u_bdd/cur_gt_max_lhs, operation Mode is: A*B.
+DSP Report: operator u_bdd/cur_gt_max_lhs is absorbed into DSP u_bdd/cur_gt_max_lhs.
+DSP Report: Generating DSP u_bdd/cur_lt_min_rhs, operation Mode is: A*B.
+DSP Report: operator u_bdd/cur_lt_min_rhs is absorbed into DSP u_bdd/cur_lt_min_rhs.
+DSP Report: Generating DSP u_bdd/cur_lt_min_lhs, operation Mode is: A*B.
+DSP Report: operator u_bdd/cur_lt_min_lhs is absorbed into DSP u_bdd/cur_lt_min_lhs.
+DSP Report: Generating DSP u_bdd/diff_rhs_r0, operation Mode is: A*B.
+DSP Report: operator u_bdd/diff_rhs_r0 is absorbed into DSP u_bdd/diff_rhs_r0.
+DSP Report: Generating DSP u_bdd/diff_lhs_b_r0, operation Mode is: A*B.
+DSP Report: operator u_bdd/diff_lhs_b_r0 is absorbed into DSP u_bdd/diff_lhs_b_r0.
+DSP Report: Generating DSP u_bdd/diff_lhs_a_r0, operation Mode is: A*B.
+DSP Report: operator u_bdd/diff_lhs_a_r0 is absorbed into DSP u_bdd/diff_lhs_a_r0.
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (u_CNN2Di_1/\u_CONV1D_RAM_CTRL/read_all1_reg )
+INFO: [Synth 8-3886] merging instance 'u_CNN2Di_1/u_CTRL/next_state_ff_reg[1]' (FDC) to 'u_CNN2Di_1/u_CTRL/current_state_reg[1]'
+INFO: [Synth 8-3886] merging instance 'u_CNN2Di_1/u_CTRL/next_state_ff_reg[2]' (FDC) to 'u_CNN2Di_1/u_CTRL/current_state_reg[2]'
+INFO: [Synth 8-3886] merging instance 'u_CNN2Di_1/u_CONV1D_RAM_CTRL/cur_state_reg[1]' (FDC) to 'u_CNN2Di_1/u_CONV1D_RAM_CTRL/cur_state_reg[0]'
+INFO: [Synth 8-3886] merging instance 'u_CNN2Di_1/u_CTRL/next_state_ff_reg[3]' (FDC) to 'u_CNN2Di_1/u_CTRL/current_state_reg[3]'
+INFO: [Synth 8-3886] merging instance 'u_CNN2Di_1/u_CTRL/next_state_ff_reg[4]' (FDC) to 'u_CNN2Di_1/u_CTRL/current_state_reg[4]'
+INFO: [Synth 8-3886] merging instance 'u_CNN2Di_1/u_CTRL/next_state_ff_reg[5]' (FDC) to 'u_CNN2Di_1/u_CTRL/current_state_reg[5]'
+INFO: [Synth 8-3886] merging instance 'u_CNN2Di_1/u_CTRL/next_state_ff_reg[6]' (FDC) to 'u_CNN2Di_1/u_CTRL/current_state_reg[6]'
+INFO: [Synth 8-3886] merging instance 'u_CNN2Di_1/u_CTRL/next_state_ff_reg[7]' (FDC) to 'u_CNN2Di_1/u_CTRL/current_state_reg[7]'
+INFO: [Synth 8-3886] merging instance 'u_CNN2Di_1/u_CTRL/next_state_ff_reg[8]' (FDC) to 'u_CNN2Di_1/u_CTRL/current_state_reg[8]'
+INFO: [Synth 8-3886] merging instance 'u_CNN2Di_1/u_CTRL/pool_en_reg[2]' (FDC) to 'u_CNN2Di_1/u_CTRL/pool_en_reg[3]'
+INFO: [Synth 8-3886] merging instance 'u_CNN2Di_1/u_DATA_FLOW/scale_din_ff_reg[1][15]' (FDC) to 'u_CNN2Di_1/u_DATA_FLOW/scale_din_ff_reg[1][16]'
+INFO: [Synth 8-3886] merging instance 'u_CNN2Di_1/u_DATA_FLOW/scale_din_ff_reg[1][16]' (FDC) to 'u_CNN2Di_1/u_DATA_FLOW/scale_din_ff_reg[1][17]'
+INFO: [Synth 8-3886] merging instance 'u_CNN2Di_1/u_DATA_FLOW/scale_din_ff_reg[1][17]' (FDC) to 'u_CNN2Di_1/u_DATA_FLOW/scale_din_ff_reg[1][18]'
+INFO: [Synth 8-3886] merging instance 'u_CNN2Di_1/u_DATA_FLOW/scale_din_ff_reg[1][18]' (FDC) to 'u_CNN2Di_1/u_DATA_FLOW/scale_din_ff_reg[1][19]'
+INFO: [Synth 8-3886] merging instance 'u_CNN2Di_1/u_DATA_FLOW/scale_din_ff_reg[2][15]' (FDC) to 'u_CNN2Di_1/u_DATA_FLOW/scale_din_ff_reg[2][16]'
+INFO: [Synth 8-3886] merging instance 'u_CNN2Di_1/u_DATA_FLOW/scale_din_ff_reg[2][16]' (FDC) to 'u_CNN2Di_1/u_DATA_FLOW/scale_din_ff_reg[2][19]'
+INFO: [Synth 8-3886] merging instance 'u_CNN2Di_1/u_DATA_FLOW/scale_din_ff_reg[2][17]' (FDC) to 'u_CNN2Di_1/u_DATA_FLOW/scale_din_ff_reg[2][19]'
+INFO: [Synth 8-3886] merging instance 'u_CNN2Di_1/u_DATA_FLOW/scale_din_ff_reg[2][18]' (FDC) to 'u_CNN2Di_1/u_DATA_FLOW/scale_din_ff_reg[2][19]'
+INFO: [Synth 8-3886] merging instance 'u_CNN2Di_1/u_DATA_FLOW/scale_din_ff_reg[3][15]' (FDC) to 'u_CNN2Di_1/u_DATA_FLOW/scale_din_ff_reg[3][16]'
+INFO: [Synth 8-3886] merging instance 'u_CNN2Di_1/u_DATA_FLOW/scale_din_ff_reg[3][16]' (FDC) to 'u_CNN2Di_1/u_DATA_FLOW/scale_din_ff_reg[3][19]'
+INFO: [Synth 8-3886] merging instance 'u_CNN2Di_1/u_DATA_FLOW/scale_din_ff_reg[3][17]' (FDC) to 'u_CNN2Di_1/u_DATA_FLOW/scale_din_ff_reg[3][19]'
+INFO: [Synth 8-3886] merging instance 'u_CNN2Di_1/u_DATA_FLOW/scale_din_ff_reg[3][18]' (FDC) to 'u_CNN2Di_1/u_DATA_FLOW/scale_din_ff_reg[3][19]'
+INFO: [Synth 8-3886] merging instance 'u_CNN2Di_1/u_CTRL/img_height_reg[1]' (FDC) to 'u_CNN2Di_1/u_CTRL/img_height_reg[2]'
+INFO: [Synth 8-3886] merging instance 'u_CNN2Di_1/u_CONV1D_RAM_CTRL/cur_state_ff_reg[1]' (FDC) to 'u_CNN2Di_1/u_CONV1D_RAM_CTRL/cur_state_ff_reg[0]'
+INFO: [Synth 8-3886] merging instance 'i_0/u_bdd/diff_rhs_r_reg[27]' (FDCE) to 'i_0/u_bdd/diff_rhs_r_reg[28]'
+INFO: [Synth 8-3886] merging instance 'i_0/u_bdd/diff_rhs_r_reg[28]' (FDCE) to 'i_0/u_bdd/diff_rhs_r_reg[29]'
+INFO: [Synth 8-3886] merging instance 'i_0/u_bdd/diff_rhs_r_reg[29]' (FDCE) to 'i_0/u_bdd/diff_rhs_r_reg[30]'
+INFO: [Synth 8-3886] merging instance 'i_0/u_bdd/diff_rhs_r_reg[30]' (FDCE) to 'i_0/u_bdd/diff_rhs_r_reg[31]'
+INFO: [Synth 8-3886] merging instance 'i_0/u_bdd/diff_rhs_r_reg[31]' (FDCE) to 'i_0/u_bdd/diff_rhs_r_reg[32]'
+INFO: [Synth 8-3886] merging instance 'i_0/u_bdd/diff_rhs_r_reg[32]' (FDCE) to 'i_0/u_bdd/diff_rhs_r_reg[33]'
+INFO: [Synth 8-3886] merging instance 'i_0/u_bdd/diff_rhs_r_reg[33]' (FDCE) to 'i_0/u_bdd/diff_rhs_r_reg[34]'
+INFO: [Synth 8-3886] merging instance 'i_0/u_bdd/diff_rhs_r_reg[34]' (FDCE) to 'i_0/u_bdd/diff_rhs_r_reg[35]'
+INFO: [Synth 8-3886] merging instance 'i_0/u_bdd/diff_rhs_r_reg[35]' (FDCE) to 'i_0/u_bdd/diff_rhs_r_reg[36]'
+INFO: [Synth 8-3886] merging instance 'i_0/u_bdd/diff_rhs_r_reg[36]' (FDCE) to 'i_0/u_bdd/diff_rhs_r_reg[37]'
+INFO: [Synth 8-3886] merging instance 'i_0/u_bdd/diff_rhs_r_reg[37]' (FDCE) to 'i_0/u_bdd/diff_rhs_r_reg[38]'
+INFO: [Synth 8-3886] merging instance 'i_0/u_bdd/diff_rhs_r_reg[38]' (FDCE) to 'i_0/u_bdd/diff_rhs_r_reg[39]'
+INFO: [Synth 8-3886] merging instance 'i_0/u_bdd/diff_rhs_r_reg[39]' (FDCE) to 'i_0/u_bdd/diff_rhs_r_reg[40]'
+INFO: [Synth 8-3886] merging instance 'i_0/u_bdd/diff_rhs_r_reg[40]' (FDCE) to 'i_0/u_bdd/diff_rhs_r_reg[41]'
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (i_0/\u_bdd/diff_rhs_r_reg[41] )
+INFO: [Synth 8-3886] merging instance 'u_CNN2Di_1/u_conv_layer/gen_conv_ch[0].u_PE/conv_out2D_valid_ff_reg' (FDC) to 'u_CNN2Di_1/u_conv_layer/gen_conv_ch[1].u_PE/conv_out2D_valid_ff_reg'
+INFO: [Synth 8-3886] merging instance 'u_CNN2Di_1/u_conv_layer/gen_conv_ch[1].u_PE/conv_out2D_valid_ff_reg' (FDC) to 'u_CNN2Di_1/u_conv_layer/gen_conv_ch[2].u_PE/conv_out2D_valid_ff_reg'
+INFO: [Synth 8-3886] merging instance 'u_CNN2Di_1/u_conv_layer/gen_conv_ch[2].u_PE/conv_out2D_valid_ff_reg' (FDC) to 'u_CNN2Di_1/u_conv_layer/gen_conv_ch[3].u_PE/conv_out2D_valid_ff_reg'
+INFO: [Synth 8-3886] merging instance 'u_CNN2Di_1/u_CTRL/pool_en_reg[3]' (FDC) to 'u_CNN2Di_1/u_CTRL/img_height_reg[5]'
+INFO: [Synth 8-3886] merging instance 'u_CNN2Di_1/u_conv_layer/gen_conv_ch[0].u_PE/conv_out1D_valid_reg' (FDC) to 'u_CNN2Di_1/u_conv_layer/gen_conv_ch[1].u_PE/conv_out1D_valid_reg'
+INFO: [Synth 8-3886] merging instance 'u_CNN2Di_1/u_conv_layer/gen_conv_ch[1].u_PE/conv_out1D_valid_reg' (FDC) to 'u_CNN2Di_1/u_conv_layer/gen_conv_ch[2].u_PE/conv_out1D_valid_reg'
+INFO: [Synth 8-3886] merging instance 'u_CNN2Di_1/u_conv_layer/gen_conv_ch[2].u_PE/conv_out1D_valid_reg' (FDC) to 'u_CNN2Di_1/u_conv_layer/gen_conv_ch[3].u_PE/conv_out1D_valid_reg'
+INFO: [Synth 8-3886] merging instance 'u_CNN2Di_1/u_CTRL/img_height_reg[4]' (FDC) to 'u_CNN2Di_1/u_CTRL/img_width_reg[4]'
+INFO: [Synth 8-3886] merging instance 'u_CNN2Di_1/u_CTRL/img_height_reg[5]' (FDC) to 'u_CNN2Di_1/u_CTRL/img_width_reg[5]'
+INFO: [Synth 8-3886] merging instance 'u_CNN2Di_1/u_conv_layer/gen_conv_ch[0].u_PE/conv_out2D_valid_reg' (FDC) to 'u_CNN2Di_1/u_conv_layer/gen_conv_ch[1].u_PE/conv_out2D_valid_reg'
+INFO: [Synth 8-3886] merging instance 'u_CNN2Di_1/u_conv_layer/gen_conv_ch[1].u_PE/conv_out2D_valid_reg' (FDC) to 'u_CNN2Di_1/u_conv_layer/gen_conv_ch[2].u_PE/conv_out2D_valid_reg'
+INFO: [Synth 8-3886] merging instance 'u_CNN2Di_1/u_conv_layer/gen_conv_ch[2].u_PE/conv_out2D_valid_reg' (FDC) to 'u_CNN2Di_1/u_conv_layer/gen_conv_ch[3].u_PE/conv_out2D_valid_reg'
+---------------------------------------------------------------------------------
+Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:01:15 ; elapsed = 00:01:18 . Memory (MB): peak = 1185.848 ; gain = 817.168
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start ROM, RAM, DSP and Shift Register Reporting
+---------------------------------------------------------------------------------
+
+DSP: Preliminary Mapping  Report (see note below)
++------------+-------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+|Module Name | DSP Mapping | A Size | B Size | C Size | D Size | P Size | AREG | BREG | CREG | DREG | ADREG | MREG | PREG | 
++------------+-------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+|bdd         | A*B         | 18     | 12     | -      | -      | 30     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|bdd         | A*B         | 18     | 12     | -      | -      | 30     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|bdd         | A*B         | 18     | 12     | -      | -      | 30     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|bdd         | A*B         | 18     | 12     | -      | -      | 30     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|bdd         | A*B         | 15     | 12     | -      | -      | 27     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|bdd         | A*B         | 18     | 12     | -      | -      | 30     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|bdd         | A*B         | 18     | 12     | -      | -      | 30     | 0    | 0    | -    | -    | -     | 0    | 0    | 
++------------+-------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+
+Note: The table above is a preliminary report that shows the DSPs inferred at the current stage of the synthesis flow. Some DSP may be reimplemented as non DSP primitives later in the synthesis flow. Multiple instantiated DSPs are reported only once.
+---------------------------------------------------------------------------------
+Finished ROM, RAM, DSP and Shift Register Reporting
+---------------------------------------------------------------------------------
+INFO: [Synth 8-5844] Detected registers with asynchronous reset at DSP/BRAM block boundary. Consider using synchronous reset for optimal packing [C:/Users/ethan/Desktop/CNN2D/CNN2D.srcs/sources_1/new/bdd.v:51]
+INFO: [Synth 8-5844] Detected registers with asynchronous reset at DSP/BRAM block boundary. Consider using synchronous reset for optimal packing [C:/Users/ethan/Desktop/CNN2D/CNN2D.srcs/sources_1/new/frame_ctrl.v:49]
+INFO: [Synth 8-5844] Detected registers with asynchronous reset at DSP/BRAM block boundary. Consider using synchronous reset for optimal packing [C:/Users/ethan/Desktop/CNN2D/CNN2D.srcs/sources_1/new/frame_ctrl.v:48]
+INFO: [Synth 8-5844] Detected registers with asynchronous reset at DSP/BRAM block boundary. Consider using synchronous reset for optimal packing [C:/Users/ethan/Desktop/CNN2D/CNN2D.srcs/sources_1/new/bdd.v:50]
+INFO: [Synth 8-5844] Detected registers with asynchronous reset at DSP/BRAM block boundary. Consider using synchronous reset for optimal packing [C:/Users/ethan/Desktop/CNN2D/CNN2D.srcs/sources_1/new/bdd.v:54]
+INFO: [Synth 8-5844] Detected registers with asynchronous reset at DSP/BRAM block boundary. Consider using synchronous reset for optimal packing [C:/Users/ethan/Desktop/CNN2D/CNN2D.srcs/sources_1/new/frame_ctrl.v:49]
+INFO: [Synth 8-5844] Detected registers with asynchronous reset at DSP/BRAM block boundary. Consider using synchronous reset for optimal packing [C:/Users/ethan/Desktop/CNN2D/CNN2D.srcs/sources_1/new/frame_ctrl.v:48]
+INFO: [Synth 8-5844] Detected registers with asynchronous reset at DSP/BRAM block boundary. Consider using synchronous reset for optimal packing [C:/Users/ethan/Desktop/CNN2D/CNN2D.srcs/sources_1/new/bdd.v:53]
+INFO: [Synth 8-5844] Detected registers with asynchronous reset at DSP/BRAM block boundary. Consider using synchronous reset for optimal packing [C:/Users/ethan/Desktop/CNN2D/CNN2D.srcs/sources_1/new/bdd.v:53]
+INFO: [Synth 8-5844] Detected registers with asynchronous reset at DSP/BRAM block boundary. Consider using synchronous reset for optimal packing [C:/Users/ethan/Desktop/CNN2D/CNN2D.srcs/sources_1/new/bdd.v:54]
+INFO: [Synth 8-5844] Detected registers with asynchronous reset at DSP/BRAM block boundary. Consider using synchronous reset for optimal packing [C:/Users/ethan/Desktop/CNN2D/CNN2D.srcs/sources_1/new/bdd.v:50]
+INFO: [Synth 8-5844] Detected registers with asynchronous reset at DSP/BRAM block boundary. Consider using synchronous reset for optimal packing [C:/Users/ethan/Desktop/CNN2D/CNN2D.srcs/sources_1/new/bdd.v:51]
+INFO: [Synth 8-5844] Detected registers with asynchronous reset at DSP/BRAM block boundary. Consider using synchronous reset for optimal packing [C:/Users/ethan/Desktop/CNN2D/CNN2D.srcs/sources_1/new/bdd.v:53]
+
+Report RTL Partitions: 
++------+--------------+------------+----------+
+|      |RTL Partition |Replication |Instances |
++------+--------------+------------+----------+
+|1     |CNN2D__GB0    |           1|     23955|
+|2     |CNN2D__GB1    |           1|      4774|
+|3     |CNN_top__GC0  |           1|      1232|
++------+--------------+------------+----------+
+---------------------------------------------------------------------------------
+Start Applying XDC Timing Constraints
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Applying XDC Timing Constraints : Time (s): cpu = 00:01:25 ; elapsed = 00:01:28 . Memory (MB): peak = 1185.848 ; gain = 817.168
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Timing Optimization
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Timing Optimization : Time (s): cpu = 00:01:39 ; elapsed = 00:01:42 . Memory (MB): peak = 1345.527 ; gain = 976.848
+---------------------------------------------------------------------------------
+
+Report RTL Partitions: 
++------+--------------+------------+----------+
+|      |RTL Partition |Replication |Instances |
++------+--------------+------------+----------+
+|1     |CNN2D__GB0    |           1|     23955|
+|2     |CNN2D__GB1    |           1|      4774|
+|3     |CNN_top__GC0  |           1|      1232|
++------+--------------+------------+----------+
+---------------------------------------------------------------------------------
+Start Technology Mapping
+---------------------------------------------------------------------------------
+INFO: [Synth 8-5844] Detected registers with asynchronous reset at DSP/BRAM block boundary. Consider using synchronous reset for optimal packing [C:/Users/ethan/Desktop/CNN2D/CNN2D.srcs/sources_1/new/bdd.v:86]
+INFO: [Synth 8-5844] Detected registers with asynchronous reset at DSP/BRAM block boundary. Consider using synchronous reset for optimal packing [C:/Users/ethan/Desktop/CNN2D/CNN2D.srcs/sources_1/new/bdd.v:85]
+INFO: [Synth 8-5844] Detected registers with asynchronous reset at DSP/BRAM block boundary. Consider using synchronous reset for optimal packing [C:/Users/ethan/Desktop/CNN2D/CNN2D.srcs/sources_1/new/bdd.v:85]
+INFO: [Synth 8-3886] merging instance 'i_8886' (FDCE) to 'i_8887'
+INFO: [Synth 8-3886] merging instance 'i_8887' (FDCE) to 'i_8885'
+INFO: [Synth 8-5844] Detected registers with asynchronous reset at DSP/BRAM block boundary. Consider using synchronous reset for optimal packing [C:/Users/ethan/Desktop/CNN2D/CNN2D.srcs/sources_1/new/bdd.v:51]
+INFO: [Synth 8-5844] Detected registers with asynchronous reset at DSP/BRAM block boundary. Consider using synchronous reset for optimal packing [C:/Users/ethan/Desktop/CNN2D/CNN2D.srcs/sources_1/new/frame_ctrl.v:49]
+INFO: [Synth 8-5844] Detected registers with asynchronous reset at DSP/BRAM block boundary. Consider using synchronous reset for optimal packing [C:/Users/ethan/Desktop/CNN2D/CNN2D.srcs/sources_1/new/frame_ctrl.v:48]
+INFO: [Synth 8-5844] Detected registers with asynchronous reset at DSP/BRAM block boundary. Consider using synchronous reset for optimal packing [C:/Users/ethan/Desktop/CNN2D/CNN2D.srcs/sources_1/new/bdd.v:50]
+INFO: [Synth 8-5844] Detected registers with asynchronous reset at DSP/BRAM block boundary. Consider using synchronous reset for optimal packing [C:/Users/ethan/Desktop/CNN2D/CNN2D.srcs/sources_1/new/bdd.v:54]
+INFO: [Synth 8-5844] Detected registers with asynchronous reset at DSP/BRAM block boundary. Consider using synchronous reset for optimal packing [C:/Users/ethan/Desktop/CNN2D/CNN2D.srcs/sources_1/new/frame_ctrl.v:49]
+INFO: [Synth 8-5844] Detected registers with asynchronous reset at DSP/BRAM block boundary. Consider using synchronous reset for optimal packing [C:/Users/ethan/Desktop/CNN2D/CNN2D.srcs/sources_1/new/frame_ctrl.v:48]
+INFO: [Synth 8-5844] Detected registers with asynchronous reset at DSP/BRAM block boundary. Consider using synchronous reset for optimal packing [C:/Users/ethan/Desktop/CNN2D/CNN2D.srcs/sources_1/new/bdd.v:53]
+INFO: [Synth 8-5844] Detected registers with asynchronous reset at DSP/BRAM block boundary. Consider using synchronous reset for optimal packing [C:/Users/ethan/Desktop/CNN2D/CNN2D.srcs/sources_1/new/bdd.v:53]
+INFO: [Synth 8-5844] Detected registers with asynchronous reset at DSP/BRAM block boundary. Consider using synchronous reset for optimal packing [C:/Users/ethan/Desktop/CNN2D/CNN2D.srcs/sources_1/new/bdd.v:54]
+INFO: [Synth 8-5844] Detected registers with asynchronous reset at DSP/BRAM block boundary. Consider using synchronous reset for optimal packing [C:/Users/ethan/Desktop/CNN2D/CNN2D.srcs/sources_1/new/bdd.v:50]
+INFO: [Synth 8-5844] Detected registers with asynchronous reset at DSP/BRAM block boundary. Consider using synchronous reset for optimal packing [C:/Users/ethan/Desktop/CNN2D/CNN2D.srcs/sources_1/new/bdd.v:51]
+INFO: [Synth 8-5844] Detected registers with asynchronous reset at DSP/BRAM block boundary. Consider using synchronous reset for optimal packing [C:/Users/ethan/Desktop/CNN2D/CNN2D.srcs/sources_1/new/bdd.v:53]
+---------------------------------------------------------------------------------
+Finished Technology Mapping : Time (s): cpu = 00:01:47 ; elapsed = 00:01:50 . Memory (MB): peak = 1353.449 ; gain = 984.770
+---------------------------------------------------------------------------------
+
+Report RTL Partitions: 
++-+--------------+------------+----------+
+| |RTL Partition |Replication |Instances |
++-+--------------+------------+----------+
++-+--------------+------------+----------+
+---------------------------------------------------------------------------------
+Start IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished IO Insertion : Time (s): cpu = 00:01:49 ; elapsed = 00:01:52 . Memory (MB): peak = 1353.449 ; gain = 984.770
+---------------------------------------------------------------------------------
+
+Report Check Netlist: 
++------+------------------+-------+---------+-------+------------------+
+|      |Item              |Errors |Warnings |Status |Description       |
++------+------------------+-------+---------+-------+------------------+
+|1     |multi_driven_nets |      0|        0|Passed |Multi driven nets |
++------+------------------+-------+---------+-------+------------------+
+---------------------------------------------------------------------------------
+Start Renaming Generated Instances
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Instances : Time (s): cpu = 00:01:49 ; elapsed = 00:01:52 . Memory (MB): peak = 1353.449 ; gain = 984.770
+---------------------------------------------------------------------------------
+
+Report RTL Partitions: 
++-+--------------+------------+----------+
+| |RTL Partition |Replication |Instances |
++-+--------------+------------+----------+
++-+--------------+------------+----------+
+---------------------------------------------------------------------------------
+Start Rebuilding User Hierarchy
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Rebuilding User Hierarchy : Time (s): cpu = 00:01:51 ; elapsed = 00:01:54 . Memory (MB): peak = 1353.449 ; gain = 984.770
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Ports
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Ports : Time (s): cpu = 00:01:51 ; elapsed = 00:01:54 . Memory (MB): peak = 1353.449 ; gain = 984.770
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:01:51 ; elapsed = 00:01:54 . Memory (MB): peak = 1353.449 ; gain = 984.770
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Nets
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Nets : Time (s): cpu = 00:01:51 ; elapsed = 00:01:54 . Memory (MB): peak = 1353.449 ; gain = 984.770
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Writing Synthesis Report
+---------------------------------------------------------------------------------
+
+Report BlackBoxes: 
++------+--------------+----------+
+|      |BlackBox name |Instances |
++------+--------------+----------+
+|1     |Weight_Rom    |         1|
+|2     |PINGPONG_RAM  |         8|
+|3     |BN_Rom        |         1|
+|4     |CONV1D_RAM    |         2|
++------+--------------+----------+
+
+Report Cell Usage: 
++------+-----------------+------+
+|      |Cell             |Count |
++------+-----------------+------+
+|1     |BN_Rom           |     1|
+|2     |CONV1D_RAM       |     1|
+|3     |CONV1D_RAM__2    |     1|
+|4     |PINGPONG_RAM     |     1|
+|5     |PINGPONG_RAM__10 |     1|
+|6     |PINGPONG_RAM__11 |     1|
+|7     |PINGPONG_RAM__12 |     1|
+|8     |PINGPONG_RAM__13 |     1|
+|9     |PINGPONG_RAM__14 |     1|
+|10    |PINGPONG_RAM__8  |     1|
+|11    |PINGPONG_RAM__9  |     1|
+|12    |Weight_Rom       |     1|
+|13    |BUFG             |     1|
+|14    |CARRY4           |   406|
+|15    |DSP48E1          |     7|
+|16    |LUT1             |    27|
+|17    |LUT2             |   770|
+|18    |LUT3             |   883|
+|19    |LUT4             |  1097|
+|20    |LUT5             |  1506|
+|21    |LUT6             |  3787|
+|22    |MUXF7            |   448|
+|23    |MUXF8            |   104|
+|24    |FDCE             |  5946|
+|25    |FDPE             |     5|
+|26    |IBUF             |    11|
+|27    |OBUF             |     9|
++------+-----------------+------+
+
+Report Instance Areas: 
++------+---------------------------------------+-------------------+------+
+|      |Instance                               |Module             |Cells |
++------+---------------------------------------+-------------------+------+
+|1     |top                                    |                   | 15294|
+|2     |  u_CNN2D                              |CNN2D              | 14716|
+|3     |    u_CONV1D_RAM_CTRL                  |CONV1D_RAM_CTRL    |   590|
+|4     |    u_CTRL                             |CTRL               |  3640|
+|5     |    u_DATA_FLOW                        |DATA_FLOW          |   432|
+|6     |    u_FC                               |FC                 |   642|
+|7     |    u_avg_pool                         |avg_pool           |   397|
+|8     |      u_avg_5_0                        |avg_5              |    93|
+|9     |      u_avg_5_1                        |avg_5_46           |   222|
+|10    |      u_avg_9                          |avg_9              |    82|
+|11    |    u_conv1D_data_select               |conv1D_data_select |   109|
+|12    |    u_conv_layer                       |conv_layer         |  1356|
+|13    |      \gen_conv_ch[0].u_PE             |PE                 |   375|
+|14    |        \genblk2[0].u_MUL              |MUL_37             |    17|
+|15    |        \genblk2[1].u_MUL              |MUL_38             |    36|
+|16    |        \genblk2[2].u_MUL              |MUL_39             |    14|
+|17    |        \genblk2[3].u_MUL              |MUL_40             |    17|
+|18    |        \genblk2[4].u_MUL              |MUL_41             |    36|
+|19    |        \genblk2[5].u_MUL              |MUL_42             |    14|
+|20    |        \genblk2[6].u_MUL              |MUL_43             |    17|
+|21    |        \genblk2[7].u_MUL              |MUL_44             |    36|
+|22    |        \genblk2[8].u_MUL              |MUL_45             |    14|
+|23    |      \gen_conv_ch[1].u_PE             |PE_8               |   324|
+|24    |        \genblk2[0].u_MUL              |MUL_28             |    17|
+|25    |        \genblk2[1].u_MUL              |MUL_29             |    36|
+|26    |        \genblk2[2].u_MUL              |MUL_30             |    14|
+|27    |        \genblk2[3].u_MUL              |MUL_31             |    17|
+|28    |        \genblk2[4].u_MUL              |MUL_32             |    36|
+|29    |        \genblk2[5].u_MUL              |MUL_33             |    14|
+|30    |        \genblk2[6].u_MUL              |MUL_34             |    17|
+|31    |        \genblk2[7].u_MUL              |MUL_35             |    36|
+|32    |        \genblk2[8].u_MUL              |MUL_36             |    14|
+|33    |      \gen_conv_ch[2].u_PE             |PE_9               |   349|
+|34    |        \genblk2[0].u_MUL              |MUL_19             |    17|
+|35    |        \genblk2[1].u_MUL              |MUL_20             |    36|
+|36    |        \genblk2[2].u_MUL              |MUL_21             |    14|
+|37    |        \genblk2[3].u_MUL              |MUL_22             |    17|
+|38    |        \genblk2[4].u_MUL              |MUL_23             |    36|
+|39    |        \genblk2[5].u_MUL              |MUL_24             |    14|
+|40    |        \genblk2[6].u_MUL              |MUL_25             |    17|
+|41    |        \genblk2[7].u_MUL              |MUL_26             |    36|
+|42    |        \genblk2[8].u_MUL              |MUL_27             |    14|
+|43    |      \gen_conv_ch[3].u_PE             |PE_10              |   308|
+|44    |        \genblk2[0].u_MUL              |MUL                |    17|
+|45    |        \genblk2[1].u_MUL              |MUL_11             |    36|
+|46    |        \genblk2[2].u_MUL              |MUL_12             |    14|
+|47    |        \genblk2[3].u_MUL              |MUL_13             |    17|
+|48    |        \genblk2[4].u_MUL              |MUL_14             |    36|
+|49    |        \genblk2[5].u_MUL              |MUL_15             |    14|
+|50    |        \genblk2[6].u_MUL              |MUL_16             |    17|
+|51    |        \genblk2[7].u_MUL              |MUL_17             |    36|
+|52    |        \genblk2[8].u_MUL              |MUL_18             |    14|
+|53    |    u_data_select                      |DATA_SELECT        |  5645|
+|54    |      u_window25_ch1                   |WINDOW_25          |  1164|
+|55    |      u_window25_ch2                   |WINDOW_25_6        |  1138|
+|56    |      u_window25_ch3                   |WINDOW_25_7        |  1136|
+|57    |      u_window50_ch0                   |WINDOW_50          |  2117|
+|58    |    u_maxpool_layer                    |maxpool_layer      |  1470|
+|59    |      \gen_ch[0].u_maxpool             |maxpool            |   372|
+|60    |      \gen_ch[1].u_maxpool             |maxpool_3          |   371|
+|61    |      \gen_ch[2].u_maxpool             |maxpool_4          |   365|
+|62    |      \gen_ch[3].u_maxpool             |maxpool_5          |   362|
+|63    |    u_scale_relu_layer                 |scale_relu_layer   |   211|
+|64    |      \scale_4channel[0].u_scale_relu  |scale_relu         |    68|
+|65    |      \scale_4channel[1].u_scale_relu  |scale_relu_0       |    15|
+|66    |      \scale_4channel[2].u_scale_relu  |scale_relu_1       |     4|
+|67    |      \scale_4channel[3].u_scale_relu  |scale_relu_2       |     4|
+|68    |  u_bdd                                |bdd                |   555|
+|69    |    inst_frame_ctrl                    |frame_ctrl         |   233|
+|70    |      inst_pixel_ctrl                  |pixel_ctrl         |    93|
++------+---------------------------------------+-------------------+------+
+---------------------------------------------------------------------------------
+Finished Writing Synthesis Report : Time (s): cpu = 00:01:51 ; elapsed = 00:01:54 . Memory (MB): peak = 1353.449 ; gain = 984.770
+---------------------------------------------------------------------------------
+Synthesis finished with 0 errors, 0 critical warnings and 0 warnings.
+Synthesis Optimization Runtime : Time (s): cpu = 00:01:36 ; elapsed = 00:01:44 . Memory (MB): peak = 1353.449 ; gain = 456.531
+Synthesis Optimization Complete : Time (s): cpu = 00:01:51 ; elapsed = 00:01:54 . Memory (MB): peak = 1353.449 ; gain = 984.770
+INFO: [Project 1-571] Translating synthesized netlist
+INFO: [Netlist 29-17] Analyzing 965 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
+INFO: [Project 1-570] Preparing netlist for logic optimization
+INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.003 . Memory (MB): peak = 1353.449 ; gain = 0.000
+INFO: [Project 1-111] Unisim Transformation Summary:
+No Unisim elements were transformed.
+
+INFO: [Common 17-83] Releasing license: Synthesis
+364 Infos, 89 Warnings, 0 Critical Warnings and 0 Errors encountered.
+synth_design completed successfully
+synth_design: Time (s): cpu = 00:01:57 ; elapsed = 00:02:00 . Memory (MB): peak = 1353.449 ; gain = 996.266
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.004 . Memory (MB): peak = 1353.449 ; gain = 0.000
+WARNING: [Constraints 18-5210] No constraints selected for write.
+Resolution: This message can indicate that there are no constraints for the design, or it can indicate that the used_in flags are set such that the constraints are ignored. This later case is used when running synth_design to not write synthesis constraints to the resulting checkpoint. Instead, project constraints are read when the synthesized design is opened.
+INFO: [Common 17-1381] The checkpoint 'C:/Users/ethan/Desktop/CNN2D/CNN2D.runs/synth_1/CNN_top.dcp' has been generated.
+INFO: [runtcl-4] Executing : report_utilization -file CNN_top_utilization_synth.rpt -pb CNN_top_utilization_synth.pb
+INFO: [Common 17-206] Exiting Vivado at Mon Mar 30 22:35:12 2026...

@@ -71,6 +71,9 @@ The staged hardware parameters use 8-bit activations, signed 4-bit weights,
 - `reports/rebuild/`: local regression and clean-rebuild output.
 - `reports/golden_vivado_2025.1/`: publishable timing, power, utilization,
   routing, DRC/methodology, and internal-coverage reports.
+- `archive/RADAR_FPGA_Vivado2018/`: curated copy of the original Vivado
+  2018.3 project targeting `xc7vx485tffg1157-1`; its historical 0.302 W
+  report is explicitly separate from the 0.265 W release baseline.
 - `licenses/`: preserved license text from the earlier CNN2D source repository.
 
 ## Environment record

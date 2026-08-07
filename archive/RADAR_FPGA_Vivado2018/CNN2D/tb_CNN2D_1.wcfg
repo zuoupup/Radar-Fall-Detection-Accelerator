@@ -1,0 +1,1077 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wave_config>
+   <wave_state>
+   </wave_state>
+   <db_ref_list>
+      <db_ref path="tb_CNN2D_behav.wdb" id="1">
+         <top_modules>
+            <top_module name="glbl" />
+            <top_module name="tb_CNN2D" />
+         </top_modules>
+      </db_ref>
+   </db_ref_list>
+   <zoom_setting>
+      <ZoomStartTime time="2415808933334fs"></ZoomStartTime>
+      <ZoomEndTime time="2417075933335fs"></ZoomEndTime>
+      <Cursor1Time time="2416020100000fs"></Cursor1Time>
+   </zoom_setting>
+   <column_width_setting>
+      <NameColumnWidth column_width="221"></NameColumnWidth>
+      <ValueColumnWidth column_width="106"></ValueColumnWidth>
+   </column_width_setting>
+   <WVObjectSize size="21" />
+   <wvobject fp_name="/tb_CNN2D/clk" type="logic">
+      <obj_property name="ElementShortName">clk</obj_property>
+      <obj_property name="ObjectShortName">clk</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_CNN2D/rst_n" type="logic">
+      <obj_property name="ElementShortName">rst_n</obj_property>
+      <obj_property name="ObjectShortName">rst_n</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_CNN2D/din_select" type="array">
+      <obj_property name="ElementShortName">din_select[7:0]</obj_property>
+      <obj_property name="ObjectShortName">din_select[7:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_CNN2D/din_valid" type="logic">
+      <obj_property name="ElementShortName">din_valid</obj_property>
+      <obj_property name="ObjectShortName">din_valid</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_CNN2D/cnn_start" type="logic">
+      <obj_property name="ElementShortName">cnn_start</obj_property>
+      <obj_property name="ObjectShortName">cnn_start</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_CTRL/current_state" type="array">
+      <obj_property name="ElementShortName">current_state[8:0]</obj_property>
+      <obj_property name="ObjectShortName">current_state[8:0]</obj_property>
+      <obj_property name="Radix">BINARYRADIX</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_CTRL/current_state_ff" type="array">
+      <obj_property name="ElementShortName">current_state_ff[8:0]</obj_property>
+      <obj_property name="ObjectShortName">current_state_ff[8:0]</obj_property>
+      <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_CTRL/next_state_ff" type="array">
+      <obj_property name="ElementShortName">next_state_ff[8:0]</obj_property>
+      <obj_property name="ObjectShortName">next_state_ff[8:0]</obj_property>
+      <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_CTRL/current_state_ff0" type="array">
+      <obj_property name="ElementShortName">current_state_ff0[8:0]</obj_property>
+      <obj_property name="ObjectShortName">current_state_ff0[8:0]</obj_property>
+      <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+   </wvobject>
+   <wvobject fp_name="group211" type="group">
+      <obj_property name="label">RAM_CTRL</obj_property>
+      <obj_property name="DisplayName">label</obj_property>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_CONV1D_RAM_CTRL/clk" type="logic">
+         <obj_property name="ElementShortName">clk</obj_property>
+         <obj_property name="ObjectShortName">clk</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_CONV1D_RAM_CTRL/rst_n" type="logic">
+         <obj_property name="ElementShortName">rst_n</obj_property>
+         <obj_property name="ObjectShortName">rst_n</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_CONV1D_RAM_CTRL/cnn_start" type="logic">
+         <obj_property name="ElementShortName">cnn_start</obj_property>
+         <obj_property name="ObjectShortName">cnn_start</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_CONV1D_RAM_CTRL/top_state" type="array">
+         <obj_property name="ElementShortName">top_state[8:0]</obj_property>
+         <obj_property name="ObjectShortName">top_state[8:0]</obj_property>
+         <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_CONV1D_RAM_CTRL/control" type="logic">
+         <obj_property name="ElementShortName">control</obj_property>
+         <obj_property name="ObjectShortName">control</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_CONV1D_RAM_CTRL/avg_dout_valid" type="logic">
+         <obj_property name="ElementShortName">avg_dout_valid</obj_property>
+         <obj_property name="ObjectShortName">avg_dout_valid</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_CONV1D_RAM_CTRL/cur_state" type="array">
+         <obj_property name="ElementShortName">cur_state[3:0]</obj_property>
+         <obj_property name="ObjectShortName">cur_state[3:0]</obj_property>
+         <obj_property name="CustomSignalColor">#FFFFFF</obj_property>
+         <obj_property name="UseCustomSignalColor">true</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_CONV1D_RAM_CTRL/next_state" type="array">
+         <obj_property name="ElementShortName">next_state[3:0]</obj_property>
+         <obj_property name="ObjectShortName">next_state[3:0]</obj_property>
+         <obj_property name="CustomSignalColor">#FFFFFF</obj_property>
+         <obj_property name="UseCustomSignalColor">true</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_CONV1D_RAM_CTRL/we_ok" type="logic">
+         <obj_property name="ElementShortName">we_ok</obj_property>
+         <obj_property name="ObjectShortName">we_ok</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_CONV1D_RAM_CTRL/we_cnt" type="array">
+         <obj_property name="ElementShortName">we_cnt[3:0]</obj_property>
+         <obj_property name="ObjectShortName">we_cnt[3:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_CONV1D_RAM_CTRL/maxpool_flag" type="logic">
+         <obj_property name="ElementShortName">maxpool_flag</obj_property>
+         <obj_property name="ObjectShortName">maxpool_flag</obj_property>
+         <obj_property name="CustomSignalColor">#FAAFBE</obj_property>
+         <obj_property name="UseCustomSignalColor">true</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_CONV1D_RAM_CTRL/conv1D_ram_wr" type="array">
+         <obj_property name="ElementShortName">conv1D_ram_wr[1:0]</obj_property>
+         <obj_property name="ObjectShortName">conv1D_ram_wr[1:0]</obj_property>
+         <obj_property name="Radix">BINARYRADIX</obj_property>
+         <obj_property name="CustomSignalColor">#FFFF00</obj_property>
+         <obj_property name="UseCustomSignalColor">true</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_CONV1D_RAM_CTRL/ram_buffer0" type="array">
+         <obj_property name="ElementShortName">ram_buffer0[0:6][7:0]</obj_property>
+         <obj_property name="ObjectShortName">ram_buffer0[0:6][7:0]</obj_property>
+         <obj_property name="CustomSignalColor">#F0E68C</obj_property>
+         <obj_property name="UseCustomSignalColor">true</obj_property>
+         <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_CONV1D_RAM_CTRL/ram_buffer1" type="array">
+         <obj_property name="ElementShortName">ram_buffer1[0:6][7:0]</obj_property>
+         <obj_property name="ObjectShortName">ram_buffer1[0:6][7:0]</obj_property>
+         <obj_property name="CustomSignalColor">#F0E68C</obj_property>
+         <obj_property name="UseCustomSignalColor">true</obj_property>
+         <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_CONV1D_RAM_CTRL/conv1D_ram1_din" type="array">
+         <obj_property name="ElementShortName">conv1D_ram1_din[31:0]</obj_property>
+         <obj_property name="ObjectShortName">conv1D_ram1_din[31:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_CONV1D_RAM_CTRL/conv1D_ram_addr1" type="array">
+         <obj_property name="ElementShortName">conv1D_ram_addr1[6:0]</obj_property>
+         <obj_property name="ObjectShortName">conv1D_ram_addr1[6:0]</obj_property>
+         <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+         <obj_property name="CustomSignalColor">#FAAFBE</obj_property>
+         <obj_property name="UseCustomSignalColor">true</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_CONV1D_RAM_CTRL/conv1D_din_valid0" type="logic">
+         <obj_property name="ElementShortName">conv1D_din_valid0</obj_property>
+         <obj_property name="ObjectShortName">conv1D_din_valid0</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_CONV1D_RAM_CTRL/conv1D_din_valid1" type="logic">
+         <obj_property name="ElementShortName">conv1D_din_valid1</obj_property>
+         <obj_property name="ObjectShortName">conv1D_din_valid1</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_CONV1D_RAM_CTRL/conv1D_din_valid2" type="logic">
+         <obj_property name="ElementShortName">conv1D_din_valid2</obj_property>
+         <obj_property name="ObjectShortName">conv1D_din_valid2</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_CONV1D_RAM_CTRL/conv1D_din_valid" type="logic">
+         <obj_property name="ElementShortName">conv1D_din_valid</obj_property>
+         <obj_property name="ObjectShortName">conv1D_din_valid</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_CONV1D_RAM_CTRL/ram_out" type="array">
+         <obj_property name="ElementShortName">ram_out[31:0]</obj_property>
+         <obj_property name="ObjectShortName">ram_out[31:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_CONV1D_RAM_CTRL/ram_cnt" type="array">
+         <obj_property name="ElementShortName">ram_cnt[2:0]</obj_property>
+         <obj_property name="ObjectShortName">ram_cnt[2:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_CONV1D_RAM_CTRL/conv1D_ram_addr0" type="array">
+         <obj_property name="ElementShortName">conv1D_ram_addr0[6:0]</obj_property>
+         <obj_property name="ObjectShortName">conv1D_ram_addr0[6:0]</obj_property>
+         <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+         <obj_property name="CustomSignalColor">#FFFF00</obj_property>
+         <obj_property name="UseCustomSignalColor">true</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_CONV1D_RAM_CTRL/avg_pool_dout" type="array">
+         <obj_property name="ElementShortName">avg_pool_dout[7:0]</obj_property>
+         <obj_property name="ObjectShortName">avg_pool_dout[7:0]</obj_property>
+         <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_CONV1D_RAM_CTRL/ram_din_mem" type="array">
+         <obj_property name="ElementShortName">ram_din_mem[0:3][7:0]</obj_property>
+         <obj_property name="ObjectShortName">ram_din_mem[0:3][7:0]</obj_property>
+         <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_CONV1D_RAM_CTRL/maxpool_dout_2channel" type="array">
+         <obj_property name="ElementShortName">maxpool_dout_2channel[15:0]</obj_property>
+         <obj_property name="ObjectShortName">maxpool_dout_2channel[15:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_CONV1D_RAM_CTRL/cur_state_ff" type="array">
+         <obj_property name="ElementShortName">cur_state_ff[3:0]</obj_property>
+         <obj_property name="ObjectShortName">cur_state_ff[3:0]</obj_property>
+         <obj_property name="Radix">BINARYRADIX</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_CONV1D_RAM_CTRL/ram0_out" type="array">
+         <obj_property name="ElementShortName">ram0_out[31:0]</obj_property>
+         <obj_property name="ObjectShortName">ram0_out[31:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_CONV1D_RAM_CTRL/ram1_out" type="array">
+         <obj_property name="ElementShortName">ram1_out[31:0]</obj_property>
+         <obj_property name="ObjectShortName">ram1_out[31:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_CONV1D_RAM_CTRL/conv1D_channel" type="array">
+         <obj_property name="ElementShortName">conv1D_channel[2:0]</obj_property>
+         <obj_property name="ObjectShortName">conv1D_channel[2:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_CONV1D_RAM_CTRL/conv1D_id" type="logic">
+         <obj_property name="ElementShortName">conv1D_id</obj_property>
+         <obj_property name="ObjectShortName">conv1D_id</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_CONV1D_RAM_CTRL/conv1D_num" type="array">
+         <obj_property name="ElementShortName">conv1D_num[3:0]</obj_property>
+         <obj_property name="ObjectShortName">conv1D_num[3:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_CONV1D_RAM_CTRL/read_all0" type="logic">
+         <obj_property name="ElementShortName">read_all0</obj_property>
+         <obj_property name="ObjectShortName">read_all0</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_CONV1D_RAM_CTRL/read_all1" type="logic">
+         <obj_property name="ElementShortName">read_all1</obj_property>
+         <obj_property name="ObjectShortName">read_all1</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_CONV1D_RAM_CTRL/control_ff" type="logic">
+         <obj_property name="ElementShortName">control_ff</obj_property>
+         <obj_property name="ObjectShortName">control_ff</obj_property>
+      </wvobject>
+   </wvobject>
+   <wvobject fp_name="group316" type="group">
+      <obj_property name="label">1D_SELECT</obj_property>
+      <obj_property name="DisplayName">label</obj_property>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_conv1D_data_select/clk" type="logic">
+         <obj_property name="ElementShortName">clk</obj_property>
+         <obj_property name="ObjectShortName">clk</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_conv1D_data_select/rst_n" type="logic">
+         <obj_property name="ElementShortName">rst_n</obj_property>
+         <obj_property name="ObjectShortName">rst_n</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_conv1D_data_select/top_state" type="array">
+         <obj_property name="ElementShortName">top_state[8:0]</obj_property>
+         <obj_property name="ObjectShortName">top_state[8:0]</obj_property>
+         <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_conv1D_data_select/ram_out" type="array">
+         <obj_property name="ElementShortName">ram_out[31:0]</obj_property>
+         <obj_property name="ObjectShortName">ram_out[31:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_conv1D_data_select/control" type="logic">
+         <obj_property name="ElementShortName">control</obj_property>
+         <obj_property name="ObjectShortName">control</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_conv1D_data_select/out_cnt" type="array">
+         <obj_property name="ElementShortName">out_cnt[3:0]</obj_property>
+         <obj_property name="ObjectShortName">out_cnt[3:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_conv1D_data_select/conv1D_din_valid" type="logic">
+         <obj_property name="ElementShortName">conv1D_din_valid</obj_property>
+         <obj_property name="ObjectShortName">conv1D_din_valid</obj_property>
+         <obj_property name="CustomSignalColor">#FAAFBE</obj_property>
+         <obj_property name="UseCustomSignalColor">true</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_conv1D_data_select/conv1D_din0" type="array">
+         <obj_property name="ElementShortName">conv1D_din0[7:0]</obj_property>
+         <obj_property name="ObjectShortName">conv1D_din0[7:0]</obj_property>
+         <obj_property name="CustomSignalColor">#FFFFFF</obj_property>
+         <obj_property name="UseCustomSignalColor">true</obj_property>
+         <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_conv1D_data_select/conv1D_din1" type="array">
+         <obj_property name="ElementShortName">conv1D_din1[7:0]</obj_property>
+         <obj_property name="ObjectShortName">conv1D_din1[7:0]</obj_property>
+         <obj_property name="CustomSignalColor">#FFFFFF</obj_property>
+         <obj_property name="UseCustomSignalColor">true</obj_property>
+         <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_conv1D_data_select/conv1D_din2" type="array">
+         <obj_property name="ElementShortName">conv1D_din2[7:0]</obj_property>
+         <obj_property name="ObjectShortName">conv1D_din2[7:0]</obj_property>
+         <obj_property name="CustomSignalColor">#FFFFFF</obj_property>
+         <obj_property name="UseCustomSignalColor">true</obj_property>
+         <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_conv1D_data_select/conv1D_din3" type="array">
+         <obj_property name="ElementShortName">conv1D_din3[7:0]</obj_property>
+         <obj_property name="ObjectShortName">conv1D_din3[7:0]</obj_property>
+         <obj_property name="CustomSignalColor">#FFFFFF</obj_property>
+         <obj_property name="UseCustomSignalColor">true</obj_property>
+         <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_conv1D_data_select/buffer_conv0" type="array">
+         <obj_property name="ElementShortName">buffer_conv0[0:3][7:0]</obj_property>
+         <obj_property name="ObjectShortName">buffer_conv0[0:3][7:0]</obj_property>
+         <obj_property name="CustomSignalColor">#FFFF00</obj_property>
+         <obj_property name="UseCustomSignalColor">true</obj_property>
+         <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_conv1D_data_select/buffer_conv1" type="array">
+         <obj_property name="ElementShortName">buffer_conv1[0:3][7:0]</obj_property>
+         <obj_property name="ObjectShortName">buffer_conv1[0:3][7:0]</obj_property>
+         <obj_property name="CustomSignalColor">#FFFF00</obj_property>
+         <obj_property name="UseCustomSignalColor">true</obj_property>
+         <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_conv1D_data_select/buffer_conv2" type="array">
+         <obj_property name="ElementShortName">buffer_conv2[0:3][7:0]</obj_property>
+         <obj_property name="ObjectShortName">buffer_conv2[0:3][7:0]</obj_property>
+         <obj_property name="CustomSignalColor">#FFFF00</obj_property>
+         <obj_property name="UseCustomSignalColor">true</obj_property>
+         <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_conv1D_data_select/conv1D_dout_valid" type="logic">
+         <obj_property name="ElementShortName">conv1D_dout_valid</obj_property>
+         <obj_property name="ObjectShortName">conv1D_dout_valid</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_conv1D_data_select/conv1D_valid_ff0" type="logic">
+         <obj_property name="ElementShortName">conv1D_valid_ff0</obj_property>
+         <obj_property name="ObjectShortName">conv1D_valid_ff0</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_conv1D_data_select/conv1D_valid_ff1" type="logic">
+         <obj_property name="ElementShortName">conv1D_valid_ff1</obj_property>
+         <obj_property name="ObjectShortName">conv1D_valid_ff1</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_conv1D_data_select/conv1D_select_dout" type="array">
+         <obj_property name="ElementShortName">conv1D_select_dout[191:0]</obj_property>
+         <obj_property name="ObjectShortName">conv1D_select_dout[191:0]</obj_property>
+      </wvobject>
+   </wvobject>
+   <wvobject fp_name="group241" type="group">
+      <obj_property name="label">MAXPOOL0</obj_property>
+      <obj_property name="DisplayName">label</obj_property>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_maxpool_layer/\gen_ch[0].u_maxpool /clk" type="logic">
+         <obj_property name="ElementShortName">clk</obj_property>
+         <obj_property name="ObjectShortName">clk</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_maxpool_layer/\gen_ch[0].u_maxpool /rst_n" type="logic">
+         <obj_property name="ElementShortName">rst_n</obj_property>
+         <obj_property name="ObjectShortName">rst_n</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_maxpool_layer/\gen_ch[0].u_maxpool /din" type="array">
+         <obj_property name="ElementShortName">din[7:0]</obj_property>
+         <obj_property name="ObjectShortName">din[7:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_maxpool_layer/\gen_ch[0].u_maxpool /img_width" type="array">
+         <obj_property name="ElementShortName">img_width[5:0]</obj_property>
+         <obj_property name="ObjectShortName">img_width[5:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_maxpool_layer/\gen_ch[0].u_maxpool /img_height" type="array">
+         <obj_property name="ElementShortName">img_height[5:0]</obj_property>
+         <obj_property name="ObjectShortName">img_height[5:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_maxpool_layer/\gen_ch[0].u_maxpool /din_valid" type="logic">
+         <obj_property name="ElementShortName">din_valid</obj_property>
+         <obj_property name="ObjectShortName">din_valid</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_maxpool_layer/\gen_ch[0].u_maxpool /pool_en" type="logic">
+         <obj_property name="ElementShortName">pool_en</obj_property>
+         <obj_property name="ObjectShortName">pool_en</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_maxpool_layer/\gen_ch[0].u_maxpool /flag" type="logic">
+         <obj_property name="ElementShortName">flag</obj_property>
+         <obj_property name="ObjectShortName">flag</obj_property>
+         <obj_property name="CustomSignalColor">#FAAFBE</obj_property>
+         <obj_property name="UseCustomSignalColor">true</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_maxpool_layer/\gen_ch[0].u_maxpool /dout" type="array">
+         <obj_property name="ElementShortName">dout[7:0]</obj_property>
+         <obj_property name="ObjectShortName">dout[7:0]</obj_property>
+         <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+         <obj_property name="CustomSignalColor">#FAAFBE</obj_property>
+         <obj_property name="UseCustomSignalColor">true</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_maxpool_layer/\gen_ch[1].u_maxpool /dout" type="array">
+         <obj_property name="ElementShortName">dout[7:0]</obj_property>
+         <obj_property name="ObjectShortName">dout[7:0]</obj_property>
+         <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+         <obj_property name="CustomSignalColor">#FAAFBE</obj_property>
+         <obj_property name="UseCustomSignalColor">true</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_maxpool_layer/\gen_ch[0].u_maxpool /col" type="array">
+         <obj_property name="ElementShortName">col[5:0]</obj_property>
+         <obj_property name="ObjectShortName">col[5:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_maxpool_layer/\gen_ch[0].u_maxpool /row" type="array">
+         <obj_property name="ElementShortName">row[5:0]</obj_property>
+         <obj_property name="ObjectShortName">row[5:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_maxpool_layer/\gen_ch[0].u_maxpool /col_last" type="array">
+         <obj_property name="ElementShortName">col_last[5:0]</obj_property>
+         <obj_property name="ObjectShortName">col_last[5:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_maxpool_layer/\gen_ch[0].u_maxpool /row_last" type="array">
+         <obj_property name="ElementShortName">row_last[5:0]</obj_property>
+         <obj_property name="ObjectShortName">row_last[5:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_maxpool_layer/\gen_ch[0].u_maxpool /pool_col" type="array">
+         <obj_property name="ElementShortName">pool_col[4:0]</obj_property>
+         <obj_property name="ObjectShortName">pool_col[4:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_maxpool_layer/\gen_ch[0].u_maxpool /pool_w" type="array">
+         <obj_property name="ElementShortName">pool_w[4:0]</obj_property>
+         <obj_property name="ObjectShortName">pool_w[4:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_maxpool_layer/\gen_ch[0].u_maxpool /width_is_odd" type="logic">
+         <obj_property name="ElementShortName">width_is_odd</obj_property>
+         <obj_property name="ObjectShortName">width_is_odd</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_maxpool_layer/\gen_ch[0].u_maxpool /height_is_odd" type="logic">
+         <obj_property name="ElementShortName">height_is_odd</obj_property>
+         <obj_property name="ObjectShortName">height_is_odd</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_maxpool_layer/\gen_ch[0].u_maxpool /drop_col" type="logic">
+         <obj_property name="ElementShortName">drop_col</obj_property>
+         <obj_property name="ObjectShortName">drop_col</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_maxpool_layer/\gen_ch[0].u_maxpool /drop_row" type="logic">
+         <obj_property name="ElementShortName">drop_row</obj_property>
+         <obj_property name="ObjectShortName">drop_row</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_maxpool_layer/\gen_ch[0].u_maxpool /pool_en_gated" type="logic">
+         <obj_property name="ElementShortName">pool_en_gated</obj_property>
+         <obj_property name="ObjectShortName">pool_en_gated</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_maxpool_layer/\gen_ch[0].u_maxpool /output_time" type="logic">
+         <obj_property name="ElementShortName">output_time</obj_property>
+         <obj_property name="ObjectShortName">output_time</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_maxpool_layer/\gen_ch[0].u_maxpool /max_reg" type="array">
+         <obj_property name="ElementShortName">max_reg[0:24][7:0]</obj_property>
+         <obj_property name="ObjectShortName">max_reg[0:24][7:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_maxpool_layer/\gen_ch[0].u_maxpool /i" type="array">
+         <obj_property name="ElementShortName">i[31:0]</obj_property>
+         <obj_property name="ObjectShortName">i[31:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_maxpool_layer/\gen_ch[0].u_maxpool /candidate" type="array">
+         <obj_property name="ElementShortName">candidate[7:0]</obj_property>
+         <obj_property name="ObjectShortName">candidate[7:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_maxpool_layer/\gen_ch[0].u_maxpool /new_band" type="logic">
+         <obj_property name="ElementShortName">new_band</obj_property>
+         <obj_property name="ObjectShortName">new_band</obj_property>
+      </wvobject>
+   </wvobject>
+   <wvobject fp_name="group271" type="group">
+      <obj_property name="label">MAXPOOL1</obj_property>
+      <obj_property name="DisplayName">label</obj_property>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_maxpool_layer/\gen_ch[1].u_maxpool /clk" type="logic">
+         <obj_property name="ElementShortName">clk</obj_property>
+         <obj_property name="ObjectShortName">clk</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_maxpool_layer/\gen_ch[1].u_maxpool /rst_n" type="logic">
+         <obj_property name="ElementShortName">rst_n</obj_property>
+         <obj_property name="ObjectShortName">rst_n</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_maxpool_layer/\gen_ch[1].u_maxpool /din" type="array">
+         <obj_property name="ElementShortName">din[7:0]</obj_property>
+         <obj_property name="ObjectShortName">din[7:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_maxpool_layer/\gen_ch[1].u_maxpool /img_width" type="array">
+         <obj_property name="ElementShortName">img_width[5:0]</obj_property>
+         <obj_property name="ObjectShortName">img_width[5:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_maxpool_layer/\gen_ch[1].u_maxpool /img_height" type="array">
+         <obj_property name="ElementShortName">img_height[5:0]</obj_property>
+         <obj_property name="ObjectShortName">img_height[5:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_maxpool_layer/\gen_ch[1].u_maxpool /din_valid" type="logic">
+         <obj_property name="ElementShortName">din_valid</obj_property>
+         <obj_property name="ObjectShortName">din_valid</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_maxpool_layer/\gen_ch[1].u_maxpool /pool_en" type="logic">
+         <obj_property name="ElementShortName">pool_en</obj_property>
+         <obj_property name="ObjectShortName">pool_en</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_maxpool_layer/\gen_ch[1].u_maxpool /dout" type="array">
+         <obj_property name="ElementShortName">dout[7:0]</obj_property>
+         <obj_property name="ObjectShortName">dout[7:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_maxpool_layer/\gen_ch[1].u_maxpool /flag" type="logic">
+         <obj_property name="ElementShortName">flag</obj_property>
+         <obj_property name="ObjectShortName">flag</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_maxpool_layer/\gen_ch[1].u_maxpool /col" type="array">
+         <obj_property name="ElementShortName">col[5:0]</obj_property>
+         <obj_property name="ObjectShortName">col[5:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_maxpool_layer/\gen_ch[1].u_maxpool /row" type="array">
+         <obj_property name="ElementShortName">row[5:0]</obj_property>
+         <obj_property name="ObjectShortName">row[5:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_maxpool_layer/\gen_ch[1].u_maxpool /col_last" type="array">
+         <obj_property name="ElementShortName">col_last[5:0]</obj_property>
+         <obj_property name="ObjectShortName">col_last[5:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_maxpool_layer/\gen_ch[1].u_maxpool /row_last" type="array">
+         <obj_property name="ElementShortName">row_last[5:0]</obj_property>
+         <obj_property name="ObjectShortName">row_last[5:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_maxpool_layer/\gen_ch[1].u_maxpool /pool_col" type="array">
+         <obj_property name="ElementShortName">pool_col[4:0]</obj_property>
+         <obj_property name="ObjectShortName">pool_col[4:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_maxpool_layer/\gen_ch[1].u_maxpool /pool_w" type="array">
+         <obj_property name="ElementShortName">pool_w[4:0]</obj_property>
+         <obj_property name="ObjectShortName">pool_w[4:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_maxpool_layer/\gen_ch[1].u_maxpool /width_is_odd" type="logic">
+         <obj_property name="ElementShortName">width_is_odd</obj_property>
+         <obj_property name="ObjectShortName">width_is_odd</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_maxpool_layer/\gen_ch[1].u_maxpool /height_is_odd" type="logic">
+         <obj_property name="ElementShortName">height_is_odd</obj_property>
+         <obj_property name="ObjectShortName">height_is_odd</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_maxpool_layer/\gen_ch[1].u_maxpool /drop_col" type="logic">
+         <obj_property name="ElementShortName">drop_col</obj_property>
+         <obj_property name="ObjectShortName">drop_col</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_maxpool_layer/\gen_ch[1].u_maxpool /drop_row" type="logic">
+         <obj_property name="ElementShortName">drop_row</obj_property>
+         <obj_property name="ObjectShortName">drop_row</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_maxpool_layer/\gen_ch[1].u_maxpool /pool_en_gated" type="logic">
+         <obj_property name="ElementShortName">pool_en_gated</obj_property>
+         <obj_property name="ObjectShortName">pool_en_gated</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_maxpool_layer/\gen_ch[1].u_maxpool /output_time" type="logic">
+         <obj_property name="ElementShortName">output_time</obj_property>
+         <obj_property name="ObjectShortName">output_time</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_maxpool_layer/\gen_ch[1].u_maxpool /max_reg" type="array">
+         <obj_property name="ElementShortName">max_reg[0:24][7:0]</obj_property>
+         <obj_property name="ObjectShortName">max_reg[0:24][7:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_maxpool_layer/\gen_ch[1].u_maxpool /i" type="array">
+         <obj_property name="ElementShortName">i[31:0]</obj_property>
+         <obj_property name="ObjectShortName">i[31:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_maxpool_layer/\gen_ch[1].u_maxpool /candidate" type="array">
+         <obj_property name="ElementShortName">candidate[7:0]</obj_property>
+         <obj_property name="ObjectShortName">candidate[7:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_maxpool_layer/\gen_ch[1].u_maxpool /new_band" type="logic">
+         <obj_property name="ElementShortName">new_band</obj_property>
+         <obj_property name="ObjectShortName">new_band</obj_property>
+      </wvobject>
+   </wvobject>
+   <wvobject fp_name="group344" type="group">
+      <obj_property name="label">AVG</obj_property>
+      <obj_property name="DisplayName">label</obj_property>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_avg_pool/clk" type="logic">
+         <obj_property name="ElementShortName">clk</obj_property>
+         <obj_property name="ObjectShortName">clk</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_avg_pool/rst_n" type="logic">
+         <obj_property name="ElementShortName">rst_n</obj_property>
+         <obj_property name="ObjectShortName">rst_n</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_avg_pool/top_state" type="array">
+         <obj_property name="ElementShortName">top_state[8:0]</obj_property>
+         <obj_property name="ObjectShortName">top_state[8:0]</obj_property>
+         <obj_property name="Radix">BINARYRADIX</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_avg_pool/avg_pool_din0" type="array">
+         <obj_property name="ElementShortName">avg_pool_din0[7:0]</obj_property>
+         <obj_property name="ObjectShortName">avg_pool_din0[7:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_avg_pool/avg_pool_din1" type="array">
+         <obj_property name="ElementShortName">avg_pool_din1[7:0]</obj_property>
+         <obj_property name="ObjectShortName">avg_pool_din1[7:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_avg_pool/avg_din_valid" type="logic">
+         <obj_property name="ElementShortName">avg_din_valid</obj_property>
+         <obj_property name="ObjectShortName">avg_din_valid</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_avg_pool/avg_pool_dout" type="array">
+         <obj_property name="ElementShortName">avg_pool_dout[7:0]</obj_property>
+         <obj_property name="ObjectShortName">avg_pool_dout[7:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_avg_pool/avg_pool_cov1D_dout" type="array">
+         <obj_property name="ElementShortName">avg_pool_cov1D_dout[15:0]</obj_property>
+         <obj_property name="ObjectShortName">avg_pool_cov1D_dout[15:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_avg_pool/avg_dout_valid" type="logic">
+         <obj_property name="ElementShortName">avg_dout_valid</obj_property>
+         <obj_property name="ObjectShortName">avg_dout_valid</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_avg_pool/avg_dout_cov1D_valid" type="logic">
+         <obj_property name="ElementShortName">avg_dout_cov1D_valid</obj_property>
+         <obj_property name="ObjectShortName">avg_dout_cov1D_valid</obj_property>
+         <obj_property name="CustomSignalColor">#FAAFBE</obj_property>
+         <obj_property name="UseCustomSignalColor">true</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_avg_pool/avg_pool_dout0" type="array">
+         <obj_property name="ElementShortName">avg_pool_dout0[7:0]</obj_property>
+         <obj_property name="ObjectShortName">avg_pool_dout0[7:0]</obj_property>
+         <obj_property name="CustomSignalColor">#FAAFBE</obj_property>
+         <obj_property name="UseCustomSignalColor">true</obj_property>
+         <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_avg_pool/avg_pool_dout1" type="array">
+         <obj_property name="ElementShortName">avg_pool_dout1[7:0]</obj_property>
+         <obj_property name="ObjectShortName">avg_pool_dout1[7:0]</obj_property>
+         <obj_property name="CustomSignalColor">#FAAFBE</obj_property>
+         <obj_property name="UseCustomSignalColor">true</obj_property>
+         <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_avg_pool/avg_dout_valid0" type="logic">
+         <obj_property name="ElementShortName">avg_dout_valid0</obj_property>
+         <obj_property name="ObjectShortName">avg_dout_valid0</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_avg_pool/avg_dout_valid1" type="logic">
+         <obj_property name="ElementShortName">avg_dout_valid1</obj_property>
+         <obj_property name="ObjectShortName">avg_dout_valid1</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_avg_pool/avg_9_en" type="logic">
+         <obj_property name="ElementShortName">avg_9_en</obj_property>
+         <obj_property name="ObjectShortName">avg_9_en</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_avg_pool/avg_5_en" type="logic">
+         <obj_property name="ElementShortName">avg_5_en</obj_property>
+         <obj_property name="ObjectShortName">avg_5_en</obj_property>
+      </wvobject>
+   </wvobject>
+   <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_CTRL/FC_valid" type="logic">
+      <obj_property name="ElementShortName">FC_valid</obj_property>
+      <obj_property name="ObjectShortName">FC_valid</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_CNN2D/u_CNN2D/dout" type="array">
+      <obj_property name="ElementShortName">dout[7:0]</obj_property>
+      <obj_property name="ObjectShortName">dout[7:0]</obj_property>
+      <obj_property name="Radix">SIGNEDDECRADIX</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_CNN2D/u_CNN2D/dout_valid" type="logic">
+      <obj_property name="ElementShortName">dout_valid</obj_property>
+      <obj_property name="ObjectShortName">dout_valid</obj_property>
+   </wvobject>
+   <wvobject fp_name="group371" type="group">
+      <obj_property name="label">COV</obj_property>
+      <obj_property name="DisplayName">label</obj_property>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_conv_layer/clk" type="logic">
+         <obj_property name="ElementShortName">clk</obj_property>
+         <obj_property name="ObjectShortName">clk</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_conv_layer/rst_n" type="logic">
+         <obj_property name="ElementShortName">rst_n</obj_property>
+         <obj_property name="ObjectShortName">rst_n</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_conv_layer/conv_din0" type="array">
+         <obj_property name="ElementShortName">conv_din0[71:0]</obj_property>
+         <obj_property name="ObjectShortName">conv_din0[71:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_conv_layer/conv_din1" type="array">
+         <obj_property name="ElementShortName">conv_din1[71:0]</obj_property>
+         <obj_property name="ObjectShortName">conv_din1[71:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_conv_layer/conv_din2" type="array">
+         <obj_property name="ElementShortName">conv_din2[71:0]</obj_property>
+         <obj_property name="ObjectShortName">conv_din2[71:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_conv_layer/conv_din3" type="array">
+         <obj_property name="ElementShortName">conv_din3[71:0]</obj_property>
+         <obj_property name="ObjectShortName">conv_din3[71:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_conv_layer/weight" type="array">
+         <obj_property name="ElementShortName">weight[143:0]</obj_property>
+         <obj_property name="ObjectShortName">weight[143:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_conv_layer/conv_mode" type="logic">
+         <obj_property name="ElementShortName">conv_mode</obj_property>
+         <obj_property name="ObjectShortName">conv_mode</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_CTRL/maxpool_valid_rise" type="logic">
+         <obj_property name="ElementShortName">maxpool_valid_rise</obj_property>
+         <obj_property name="ObjectShortName">maxpool_valid_rise</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_conv_layer/conv_in_valid" type="logic">
+         <obj_property name="ElementShortName">conv_in_valid</obj_property>
+         <obj_property name="ObjectShortName">conv_in_valid</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_conv_layer/conv_2D_dout0" type="array">
+         <obj_property name="ElementShortName">conv_2D_dout0[15:0]</obj_property>
+         <obj_property name="ObjectShortName">conv_2D_dout0[15:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_conv_layer/conv_2D_dout1" type="array">
+         <obj_property name="ElementShortName">conv_2D_dout1[15:0]</obj_property>
+         <obj_property name="ObjectShortName">conv_2D_dout1[15:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_conv_layer/conv_2D_dout2" type="array">
+         <obj_property name="ElementShortName">conv_2D_dout2[15:0]</obj_property>
+         <obj_property name="ObjectShortName">conv_2D_dout2[15:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_conv_layer/conv_2D_dout3" type="array">
+         <obj_property name="ElementShortName">conv_2D_dout3[15:0]</obj_property>
+         <obj_property name="ObjectShortName">conv_2D_dout3[15:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_conv_layer/conv1D_dout" type="array">
+         <obj_property name="ElementShortName">conv1D_dout[167:0]</obj_property>
+         <obj_property name="ObjectShortName">conv1D_dout[167:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_conv_layer/conv_out1D_valid" type="logic">
+         <obj_property name="ElementShortName">conv_out1D_valid</obj_property>
+         <obj_property name="ObjectShortName">conv_out1D_valid</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_conv_layer/conv_out2D_valid" type="logic">
+         <obj_property name="ElementShortName">conv_out2D_valid</obj_property>
+         <obj_property name="ObjectShortName">conv_out2D_valid</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_conv_layer/din_ff" type="array">
+         <obj_property name="ElementShortName">din_ff[287:0]</obj_property>
+         <obj_property name="ObjectShortName">din_ff[287:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_conv_layer/conv2D_dout_packed" type="array">
+         <obj_property name="ElementShortName">conv2D_dout_packed[63:0]</obj_property>
+         <obj_property name="ObjectShortName">conv2D_dout_packed[63:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_conv_layer/conv_out1D_valid_ch" type="array">
+         <obj_property name="ElementShortName">conv_out1D_valid_ch[3:0]</obj_property>
+         <obj_property name="ObjectShortName">conv_out1D_valid_ch[3:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_conv_layer/conv_out2D_valid_ch" type="array">
+         <obj_property name="ElementShortName">conv_out2D_valid_ch[3:0]</obj_property>
+         <obj_property name="ObjectShortName">conv_out2D_valid_ch[3:0]</obj_property>
+      </wvobject>
+   </wvobject>
+   <wvobject fp_name="group460" type="group">
+      <obj_property name="label">CTRL</obj_property>
+      <obj_property name="DisplayName">label</obj_property>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_CTRL/clk" type="logic">
+         <obj_property name="ElementShortName">clk</obj_property>
+         <obj_property name="ObjectShortName">clk</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_CTRL/rst_n" type="logic">
+         <obj_property name="ElementShortName">rst_n</obj_property>
+         <obj_property name="ObjectShortName">rst_n</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_CTRL/cnn_start" type="logic">
+         <obj_property name="ElementShortName">cnn_start</obj_property>
+         <obj_property name="ObjectShortName">cnn_start</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_CTRL/din_valid" type="logic">
+         <obj_property name="ElementShortName">din_valid</obj_property>
+         <obj_property name="ObjectShortName">din_valid</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_CTRL/conv_rs_end" type="logic">
+         <obj_property name="ElementShortName">conv_rs_end</obj_property>
+         <obj_property name="ObjectShortName">conv_rs_end</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_CTRL/conv_end" type="logic">
+         <obj_property name="ElementShortName">conv_end</obj_property>
+         <obj_property name="ObjectShortName">conv_end</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_CTRL/maxpool_flag" type="logic">
+         <obj_property name="ElementShortName">maxpool_flag</obj_property>
+         <obj_property name="ObjectShortName">maxpool_flag</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_CTRL/conv1D_ram_addr0" type="array">
+         <obj_property name="ElementShortName">conv1D_ram_addr0[6:0]</obj_property>
+         <obj_property name="ObjectShortName">conv1D_ram_addr0[6:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_CTRL/conv1D_ram_addr1" type="array">
+         <obj_property name="ElementShortName">conv1D_ram_addr1[6:0]</obj_property>
+         <obj_property name="ObjectShortName">conv1D_ram_addr1[6:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_CTRL/top_state" type="array">
+         <obj_property name="ElementShortName">top_state[8:0]</obj_property>
+         <obj_property name="ObjectShortName">top_state[8:0]</obj_property>
+         <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_CTRL/maxpool_valid_rise" type="logic">
+         <obj_property name="ElementShortName">maxpool_valid_rise</obj_property>
+         <obj_property name="ObjectShortName">maxpool_valid_rise</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_CTRL/W_addr" type="array">
+         <obj_property name="ElementShortName">W_addr[6:0]</obj_property>
+         <obj_property name="ObjectShortName">W_addr[6:0]</obj_property>
+         <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+         <obj_property name="CustomSignalColor">#FFFFFF</obj_property>
+         <obj_property name="UseCustomSignalColor">true</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_CTRL/BN_addr" type="array">
+         <obj_property name="ElementShortName">BN_addr[7:0]</obj_property>
+         <obj_property name="ObjectShortName">BN_addr[7:0]</obj_property>
+         <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+         <obj_property name="CustomSignalColor">#FFFFFF</obj_property>
+         <obj_property name="UseCustomSignalColor">true</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_CTRL/shift_en" type="logic">
+         <obj_property name="ElementShortName">shift_en</obj_property>
+         <obj_property name="ObjectShortName">shift_en</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_CTRL/state_switch" type="logic">
+         <obj_property name="ElementShortName">state_switch</obj_property>
+         <obj_property name="ObjectShortName">state_switch</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_CTRL/img_width" type="array">
+         <obj_property name="ElementShortName">img_width[5:0]</obj_property>
+         <obj_property name="ObjectShortName">img_width[5:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_CTRL/img_height" type="array">
+         <obj_property name="ElementShortName">img_height[5:0]</obj_property>
+         <obj_property name="ObjectShortName">img_height[5:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_CTRL/ram_we" type="array">
+         <obj_property name="ElementShortName">ram_we[7:0]</obj_property>
+         <obj_property name="ObjectShortName">ram_we[7:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_CTRL/ram_addr" type="array">
+         <obj_property name="ElementShortName">ram_addr[79:0]</obj_property>
+         <obj_property name="ObjectShortName">ram_addr[79:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_CTRL/sram_write_select" type="array">
+         <obj_property name="ElementShortName">sram_write_select[1:0]</obj_property>
+         <obj_property name="ObjectShortName">sram_write_select[1:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_CTRL/select_din_valid" type="logic">
+         <obj_property name="ElementShortName">select_din_valid</obj_property>
+         <obj_property name="ObjectShortName">select_din_valid</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_CTRL/pool_en" type="array">
+         <obj_property name="ElementShortName">pool_en[3:0]</obj_property>
+         <obj_property name="ObjectShortName">pool_en[3:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_CTRL/conv_mode" type="logic">
+         <obj_property name="ElementShortName">conv_mode</obj_property>
+         <obj_property name="ObjectShortName">conv_mode</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_CTRL/current_state" type="array">
+         <obj_property name="ElementShortName">current_state[8:0]</obj_property>
+         <obj_property name="ObjectShortName">current_state[8:0]</obj_property>
+         <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_CTRL/current_state_ff" type="array">
+         <obj_property name="ElementShortName">current_state_ff[8:0]</obj_property>
+         <obj_property name="ObjectShortName">current_state_ff[8:0]</obj_property>
+         <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_CTRL/next_state" type="array">
+         <obj_property name="ElementShortName">next_state[8:0]</obj_property>
+         <obj_property name="ObjectShortName">next_state[8:0]</obj_property>
+         <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_CTRL/next_state_ff" type="array">
+         <obj_property name="ElementShortName">next_state_ff[8:0]</obj_property>
+         <obj_property name="ObjectShortName">next_state_ff[8:0]</obj_property>
+         <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_CTRL/layer0_ready" type="logic">
+         <obj_property name="ElementShortName">layer0_ready</obj_property>
+         <obj_property name="ObjectShortName">layer0_ready</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_CTRL/layer1_ready" type="logic">
+         <obj_property name="ElementShortName">layer1_ready</obj_property>
+         <obj_property name="ObjectShortName">layer1_ready</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_CTRL/layer2_ready" type="logic">
+         <obj_property name="ElementShortName">layer2_ready</obj_property>
+         <obj_property name="ObjectShortName">layer2_ready</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_CTRL/layer3_ready" type="logic">
+         <obj_property name="ElementShortName">layer3_ready</obj_property>
+         <obj_property name="ObjectShortName">layer3_ready</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_CTRL/shift_cnt" type="array">
+         <obj_property name="ElementShortName">shift_cnt[2:0]</obj_property>
+         <obj_property name="ObjectShortName">shift_cnt[2:0]</obj_property>
+      </wvobject>
+   </wvobject>
+   <wvobject fp_name="group397" type="group">
+      <obj_property name="label">SCALE</obj_property>
+      <obj_property name="DisplayName">label</obj_property>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_scale_relu_layer/clk" type="logic">
+         <obj_property name="ElementShortName">clk</obj_property>
+         <obj_property name="ObjectShortName">clk</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_scale_relu_layer/rst_n" type="logic">
+         <obj_property name="ElementShortName">rst_n</obj_property>
+         <obj_property name="ObjectShortName">rst_n</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_scale_relu_layer/top_state" type="array">
+         <obj_property name="ElementShortName">top_state[8:0]</obj_property>
+         <obj_property name="ObjectShortName">top_state[8:0]</obj_property>
+         <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_CTRL/next_state" type="array">
+         <obj_property name="ElementShortName">next_state[8:0]</obj_property>
+         <obj_property name="ObjectShortName">next_state[8:0]</obj_property>
+         <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_scale_relu_layer/shift_en" type="logic">
+         <obj_property name="ElementShortName">shift_en</obj_property>
+         <obj_property name="ObjectShortName">shift_en</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_CTRL/maxpool_valid_rise" type="logic">
+         <obj_property name="ElementShortName">maxpool_valid_rise</obj_property>
+         <obj_property name="ObjectShortName">maxpool_valid_rise</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_scale_relu_layer/scale" type="array">
+         <obj_property name="ElementShortName">scale[2:0]</obj_property>
+         <obj_property name="ObjectShortName">scale[2:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_scale_relu_layer/bias" type="array">
+         <obj_property name="ElementShortName">bias[11:0]</obj_property>
+         <obj_property name="ObjectShortName">bias[11:0]</obj_property>
+         <obj_property name="Radix">SIGNEDDECRADIX</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_scale_relu_layer/scale_din" type="array">
+         <obj_property name="ElementShortName">scale_din[79:0]</obj_property>
+         <obj_property name="ObjectShortName">scale_din[79:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_scale_relu_layer/scale_dout" type="array">
+         <obj_property name="ElementShortName">scale_dout[31:0]</obj_property>
+         <obj_property name="ObjectShortName">scale_dout[31:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_scale_relu_layer/bias_reg" type="array">
+         <obj_property name="ElementShortName">bias_reg[3:0][11:0]</obj_property>
+         <obj_property name="ObjectShortName">bias_reg[3:0][11:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_scale_relu_layer/scale_reg" type="array">
+         <obj_property name="ElementShortName">scale_reg[3:0][2:0]</obj_property>
+         <obj_property name="ObjectShortName">scale_reg[3:0][2:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_scale_relu_layer/shift_en_ff" type="logic">
+         <obj_property name="ElementShortName">shift_en_ff</obj_property>
+         <obj_property name="ObjectShortName">shift_en_ff</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_maxpool_layer/\gen_ch[0].u_maxpool /din_valid" type="logic">
+         <obj_property name="ElementShortName">din_valid</obj_property>
+         <obj_property name="ObjectShortName">din_valid</obj_property>
+      </wvobject>
+      <wvobject fp_name="group481" type="group">
+         <obj_property name="label">SCALE0</obj_property>
+         <obj_property name="DisplayName">label</obj_property>
+         <obj_property name="isExpanded"></obj_property>
+         <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_scale_relu_layer/\scale_4channel[0].u_scale_relu /scale" type="array">
+            <obj_property name="ElementShortName">scale[2:0]</obj_property>
+            <obj_property name="ObjectShortName">scale[2:0]</obj_property>
+            <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+         </wvobject>
+         <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_CTRL/BN_addr" type="array">
+            <obj_property name="ElementShortName">BN_addr[7:0]</obj_property>
+            <obj_property name="ObjectShortName">BN_addr[7:0]</obj_property>
+            <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+            <obj_property name="CustomSignalColor">#FFFFFF</obj_property>
+            <obj_property name="UseCustomSignalColor">true</obj_property>
+         </wvobject>
+         <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_scale_relu_layer/\scale_4channel[0].u_scale_relu /bias" type="array">
+            <obj_property name="ElementShortName">bias[11:0]</obj_property>
+            <obj_property name="ObjectShortName">bias[11:0]</obj_property>
+            <obj_property name="Radix">SIGNEDDECRADIX</obj_property>
+            <obj_property name="CustomSignalColor">#FAAFBE</obj_property>
+            <obj_property name="UseCustomSignalColor">true</obj_property>
+         </wvobject>
+         <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_scale_relu_layer/\scale_4channel[0].u_scale_relu /din" type="array">
+            <obj_property name="ElementShortName">din[19:0]</obj_property>
+            <obj_property name="ObjectShortName">din[19:0]</obj_property>
+            <obj_property name="Radix">SIGNEDDECRADIX</obj_property>
+         </wvobject>
+         <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_maxpool_layer/\gen_ch[0].u_maxpool /din_valid" type="logic">
+            <obj_property name="ElementShortName">din_valid</obj_property>
+            <obj_property name="ObjectShortName">din_valid</obj_property>
+            <obj_property name="CustomSignalColor">#FFFFFF</obj_property>
+            <obj_property name="UseCustomSignalColor">true</obj_property>
+         </wvobject>
+         <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_scale_relu_layer/\scale_4channel[0].u_scale_relu /dout" type="array">
+            <obj_property name="ElementShortName">dout[7:0]</obj_property>
+            <obj_property name="ObjectShortName">dout[7:0]</obj_property>
+            <obj_property name="Radix">SIGNEDDECRADIX</obj_property>
+            <obj_property name="CustomSignalColor">#FFFFFF</obj_property>
+            <obj_property name="UseCustomSignalColor">true</obj_property>
+         </wvobject>
+         <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_scale_relu_layer/\scale_4channel[0].u_scale_relu /dout_ff" type="array">
+            <obj_property name="ElementShortName">dout_ff[19:0]</obj_property>
+            <obj_property name="ObjectShortName">dout_ff[19:0]</obj_property>
+            <obj_property name="Radix">BINARYRADIX</obj_property>
+         </wvobject>
+         <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_scale_relu_layer/\scale_4channel[0].u_scale_relu /dout_reg" type="array">
+            <obj_property name="ElementShortName">dout_reg[19:0]</obj_property>
+            <obj_property name="ObjectShortName">dout_reg[19:0]</obj_property>
+            <obj_property name="Radix">SIGNEDDECRADIX</obj_property>
+         </wvobject>
+      </wvobject>
+      <wvobject fp_name="group492" type="group">
+         <obj_property name="label">SCALE1</obj_property>
+         <obj_property name="DisplayName">label</obj_property>
+         <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_scale_relu_layer/\scale_4channel[1].u_scale_relu /scale" type="array">
+            <obj_property name="ElementShortName">scale[2:0]</obj_property>
+            <obj_property name="ObjectShortName">scale[2:0]</obj_property>
+            <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+         </wvobject>
+         <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_scale_relu_layer/\scale_4channel[1].u_scale_relu /bias" type="array">
+            <obj_property name="ElementShortName">bias[11:0]</obj_property>
+            <obj_property name="ObjectShortName">bias[11:0]</obj_property>
+            <obj_property name="Radix">SIGNEDDECRADIX</obj_property>
+         </wvobject>
+         <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_scale_relu_layer/\scale_4channel[1].u_scale_relu /din" type="array">
+            <obj_property name="ElementShortName">din[19:0]</obj_property>
+            <obj_property name="ObjectShortName">din[19:0]</obj_property>
+            <obj_property name="Radix">SIGNEDDECRADIX</obj_property>
+         </wvobject>
+         <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_scale_relu_layer/\scale_4channel[1].u_scale_relu /dout" type="array">
+            <obj_property name="ElementShortName">dout[7:0]</obj_property>
+            <obj_property name="ObjectShortName">dout[7:0]</obj_property>
+            <obj_property name="Radix">SIGNEDDECRADIX</obj_property>
+         </wvobject>
+         <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_scale_relu_layer/\scale_4channel[1].u_scale_relu /dout_ff" type="array">
+            <obj_property name="ElementShortName">dout_ff[19:0]</obj_property>
+            <obj_property name="ObjectShortName">dout_ff[19:0]</obj_property>
+            <obj_property name="Radix">SIGNEDDECRADIX</obj_property>
+         </wvobject>
+         <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_scale_relu_layer/\scale_4channel[1].u_scale_relu /dout_reg" type="array">
+            <obj_property name="ElementShortName">dout_reg[19:0]</obj_property>
+            <obj_property name="ObjectShortName">dout_reg[19:0]</obj_property>
+            <obj_property name="Radix">SIGNEDDECRADIX</obj_property>
+         </wvobject>
+      </wvobject>
+   </wvobject>
+   <wvobject fp_name="group798" type="group">
+      <obj_property name="label">FC</obj_property>
+      <obj_property name="DisplayName">label</obj_property>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_FC/clk" type="logic">
+         <obj_property name="ElementShortName">clk</obj_property>
+         <obj_property name="ObjectShortName">clk</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_FC/rst_n" type="logic">
+         <obj_property name="ElementShortName">rst_n</obj_property>
+         <obj_property name="ObjectShortName">rst_n</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_FC/top_state" type="array">
+         <obj_property name="ElementShortName">top_state[8:0]</obj_property>
+         <obj_property name="ObjectShortName">top_state[8:0]</obj_property>
+         <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_FC/maxpool_valid_ff" type="logic">
+         <obj_property name="ElementShortName">maxpool_valid_ff</obj_property>
+         <obj_property name="ObjectShortName">maxpool_valid_ff</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_FC/avg_dout_cov1D_valid" type="logic">
+         <obj_property name="ElementShortName">avg_dout_cov1D_valid</obj_property>
+         <obj_property name="ObjectShortName">avg_dout_cov1D_valid</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_FC/avg_pool_cov1D_dout" type="array">
+         <obj_property name="ElementShortName">avg_pool_cov1D_dout[15:0]</obj_property>
+         <obj_property name="ObjectShortName">avg_pool_cov1D_dout[15:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_FC/layer5_ready" type="logic">
+         <obj_property name="ElementShortName">layer5_ready</obj_property>
+         <obj_property name="ObjectShortName">layer5_ready</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_FC/fc_din" type="array">
+         <obj_property name="ElementShortName">fc_din[255:0]</obj_property>
+         <obj_property name="ObjectShortName">fc_din[255:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_FC/fc_cnt" type="array">
+         <obj_property name="ElementShortName">fc_cnt[4:0]</obj_property>
+         <obj_property name="ObjectShortName">fc_cnt[4:0]</obj_property>
+         <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_FC/fc_rem0" type="array">
+         <obj_property name="ElementShortName">fc_rem0[0:31][7:0]</obj_property>
+         <obj_property name="ObjectShortName">fc_rem0[0:31][7:0]</obj_property>
+         <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_FC/fc_rem1" type="array">
+         <obj_property name="ElementShortName">fc_rem1[0:31][7:0]</obj_property>
+         <obj_property name="ObjectShortName">fc_rem1[0:31][7:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_CNN2D/u_CNN2D/u_FC/fc_rem_sel" type="array">
+         <obj_property name="ElementShortName">fc_rem_sel[0:31][7:0]</obj_property>
+         <obj_property name="ObjectShortName">fc_rem_sel[0:31][7:0]</obj_property>
+      </wvobject>
+   </wvobject>
+</wave_config>

@@ -1,0 +1,666 @@
+Copyright 1986-2018 Xilinx, Inc. All Rights Reserved.
+------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2018.3 (win64) Build 2405991 Thu Dec  6 23:38:27 MST 2018
+| Date         : Mon Mar 30 22:36:39 2026
+| Host         : HP running 64-bit major release  (build 9200)
+| Command      : report_control_sets -verbose -file CNN_top_control_sets_placed.rpt
+| Design       : CNN_top
+| Device       : xc7vx485t
+------------------------------------------------------------------------------------
+
+Control Set Information
+
+Table of Contents
+-----------------
+1. Summary
+2. Histogram
+3. Flip-Flop Distribution
+4. Detailed Control Set Information
+
+1. Summary
+----------
+
++----------------------------------------------------------+-------+
+|                          Status                          | Count |
++----------------------------------------------------------+-------+
+| Number of unique control sets                            |   593 |
+| Unused register locations in slices containing registers |    97 |
++----------------------------------------------------------+-------+
+
+
+2. Histogram
+------------
+
++--------+--------------+
+| Fanout | Control Sets |
++--------+--------------+
+|      4 |            5 |
+|      5 |            1 |
+|      6 |            8 |
+|      7 |            3 |
+|      8 |          555 |
+|     10 |            1 |
+|     11 |            1 |
+|     12 |            4 |
+|     15 |            1 |
+|    16+ |           14 |
++--------+--------------+
+
+
+3. Flip-Flop Distribution
+-------------------------
+
++--------------+-----------------------+------------------------+-----------------+--------------+
+| Clock Enable | Synchronous Set/Reset | Asynchronous Set/Reset | Total Registers | Total Slices |
++--------------+-----------------------+------------------------+-----------------+--------------+
+| No           | No                    | No                     |               0 |            0 |
+| No           | No                    | Yes                    |            1010 |          375 |
+| No           | Yes                   | No                     |               0 |            0 |
+| Yes          | No                    | No                     |               0 |            0 |
+| Yes          | No                    | Yes                    |            4941 |         1890 |
+| Yes          | Yes                   | No                     |               0 |            0 |
++--------------+-----------------------+------------------------+-----------------+--------------+
+
+
+4. Detailed Control Set Information
+-----------------------------------
+
++----------------+----------------------------------------------------------------------+--------------------------------------------+------------------+----------------+
+|  Clock Signal  |                             Enable Signal                            |              Set/Reset Signal              | Slice Load Count | Bel Load Count |
++----------------+----------------------------------------------------------------------+--------------------------------------------+------------------+----------------+
+|  clk_IBUF_BUFG | u_CNN2D/u_CTRL/conv1D_din_valid_reg[0]                               | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              4 |
+|  clk_IBUF_BUFG | u_CNN2D/u_avg_pool/u_avg_9/p_0_in                                    | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                1 |              4 |
+|  clk_IBUF_BUFG | u_CNN2D/u_avg_pool/u_avg_5_0/cnt[3]_i_1__1_n_0                       | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                1 |              4 |
+|  clk_IBUF_BUFG | u_CNN2D/u_CONV1D_RAM_CTRL/we_cnt0                                    | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                1 |              4 |
+|  clk_IBUF_BUFG | u_CNN2D/u_avg_pool/u_avg_5_1/cnt[3]_i_1__0_n_0                       | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                1 |              4 |
+|  clk_IBUF_BUFG | u_CNN2D/u_CTRL/current_state_reg[7]_3[0]                             | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              5 |
+|  clk_IBUF_BUFG | u_CNN2D/u_CTRL/sram_write_id[5]_i_1_n_0                              | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                4 |              6 |
+|  clk_IBUF_BUFG | u_CNN2D/u_CTRL/col_select[5]_i_2_0[0]                                | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              6 |
+|  clk_IBUF_BUFG | u_bdd/inst_frame_ctrl/inst_pixel_ctrl/row_done_i_1_n_0               | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                3 |              6 |
+|  clk_IBUF_BUFG | u_CNN2D/u_maxpool_layer/gen_ch[3].u_maxpool/row[5]_i_1__3_n_0        | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                3 |              6 |
+|  clk_IBUF_BUFG | u_CNN2D/u_maxpool_layer/gen_ch[2].u_maxpool/row[5]_i_1__2_n_0        | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                3 |              6 |
+|  clk_IBUF_BUFG | u_CNN2D/u_maxpool_layer/gen_ch[0].u_maxpool/row[5]_i_1__1_n_0        | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                3 |              6 |
+|  clk_IBUF_BUFG | u_CNN2D/u_maxpool_layer/gen_ch[1].u_maxpool/row[5]_i_1__0_n_0        | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              6 |
+|  clk_IBUF_BUFG | u_CNN2D/u_CTRL/select_din_valid_reg_1[0]                             | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              6 |
+|  clk_IBUF_BUFG | u_CNN2D/u_CTRL/W_addr[6]_i_1_n_0                                     | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              7 |
+|  clk_IBUF_BUFG | u_CNN2D/u_CONV1D_RAM_CTRL/conv1D_ram_addr1[6]_i_1_n_0                | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                3 |              7 |
+|  clk_IBUF_BUFG | u_CNN2D/u_CONV1D_RAM_CTRL/conv1D_ram_addr0[6]_i_1_n_0                | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                3 |              7 |
+|  clk_IBUF_BUFG | u_CNN2D/u_CTRL/maxpool_valid_ff_reg_32[0]                            | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_maxpool_layer/gen_ch[0].u_maxpool/max_reg[0][7]_i_1_n_0    | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                6 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_maxpool_layer/gen_ch[2].u_maxpool/max_reg[0][7]_i_1__1_n_0 | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                4 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_maxpool_layer/gen_ch[3].u_maxpool/max_reg[0][7]_i_1__2_n_0 | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_CONV1D_RAM_CTRL/ram_din_mem[2][7]_i_1_n_0                  | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                1 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_CONV1D_RAM_CTRL/ram_din_mem[3][7]_i_1_n_0                  | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                1 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_CONV1D_RAM_CTRL/ram_din_mem[1][7]_i_1_n_0                  | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                1 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_CONV1D_RAM_CTRL/ram_din_mem[0][7]_i_1_n_0                  | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                1 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_CTRL/BN_addr[7]_i_1_n_0                                    | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_CTRL/E[0]                                                  | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                4 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_CTRL/current_state_reg[7]_4[0]                             | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                4 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_CTRL/current_state_reg[7]_6[0]                             | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                4 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_CTRL/current_state_reg[7]_7[0]                             | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                3 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_CTRL/current_state_reg[3]_rep_2[0]                         | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                3 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_CTRL/current_state_reg[3]_rep_3[0]                         | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_CTRL/current_state_reg[3]_rep__1_0[0]                      | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                3 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_CTRL/current_state_reg[3]_rep_4[0]                         | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                3 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_CTRL/current_state_reg[7]_5[0]                             | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                8 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch1/conv_buffer1[11][7]_i_1__0_n_0  | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch1/conv_buffer1[3][7]_i_1__0_n_0   | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                3 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch1/conv_buffer1[20][7]_i_1__0_n_0  | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch1/conv_buffer1[19][7]_i_1__0_n_0  | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch1/conv_buffer1[6][7]_i_1__0_n_0   | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch1/conv_buffer1[22][7]_i_1__0_n_0  | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch1/conv_buffer1[2][7]_i_1__0_n_0   | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                3 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch1/conv_buffer1[9][7]_i_1__0_n_0   | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                6 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch1/conv_buffer1[12][7]_i_1__0_n_0  | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch1/conv_buffer1[13][7]_i_1__0_n_0  | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                3 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch1/conv_buffer1[16][7]_i_1__0_n_0  | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch1/conv_buffer2[13][7]_i_1__0_n_0  | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                3 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch1/conv_buffer2[14][7]_i_1__0_n_0  | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch1/conv_buffer2[16][7]_i_1__0_n_0  | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                3 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch1/conv_buffer2[17][7]_i_1__0_n_0  | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                3 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch1/conv_buffer1[15][7]_i_1__0_n_0  | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch1/conv_buffer2[11][7]_i_1__0_n_0  | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                3 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch1/conv_buffer2[15][7]_i_1__0_n_0  | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                3 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch1/conv_buffer2[12][7]_i_1__0_n_0  | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                3 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch1/conv_buffer2[1][7]_i_1__0_n_0   | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch1/conv_buffer1[18][7]_i_1__0_n_0  | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch1/conv_buffer1[21][7]_i_1__0_n_0  | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch1/conv_buffer1[10][7]_i_1__0_n_0  | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                3 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch1/conv_buffer1[23][7]_i_1__0_n_0  | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch1/conv_buffer2[18][7]_i_1__0_n_0  | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                3 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch1/conv_buffer2[0][7]_i_1__0_n_0   | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                3 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch1/conv_buffer1[7][7]_i_1__0_n_0   | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch1/conv_buffer1[8][7]_i_1__0_n_0   | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                7 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch1/conv_buffer1[4][7]_i_1__0_n_0   | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch1/conv_buffer2[19][7]_i_1__0_n_0  | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch1/conv_buffer2[20][7]_i_1__0_n_0  | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                5 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch1/conv_buffer1[17][7]_i_1__0_n_0  | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch1/conv_buffer1[14][7]_i_1__0_n_0  | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch1/conv_buffer1[1][7]_i_1__0_n_0   | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch1/conv_buffer1[24][7]_i_1__0_n_0  | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                3 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch1/conv_buffer2[10][7]_i_1__0_n_0  | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                1 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch1/conv_buffer1[5][7]_i_1__0_n_0   | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                3 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch1/conv_buffer1[0][7]_i_1__0_n_0   | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                3 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_CTRL/fc_cnt_reg[4]_1[0]                                    | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                5 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_CTRL/fc_cnt_reg[4]_2[0]                                    | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                4 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_CTRL/fc_cnt_reg[4]_0[0]                                    | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                3 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_CTRL/maxpool_valid_ff_reg_49[0]                            | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                5 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_CTRL/maxpool_valid_ff_reg_13[0]                            | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                3 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_CTRL/maxpool_valid_ff_reg_29[0]                            | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                5 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_CTRL/img_width_reg[4]_0[0]                                 | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                3 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_CTRL/maxpool_valid_ff_reg_18[0]                            | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                4 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_CTRL/maxpool_valid_ff_reg_28[0]                            | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                3 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_CTRL/maxpool_valid_ff_reg_34[0]                            | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                3 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_CTRL/img_width_reg[5]_1[0]                                 | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                4 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_CTRL/maxpool_valid_ff_reg_2[0]                             | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                5 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_CTRL/img_width_reg[4]_1[0]                                 | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                4 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_CTRL/img_width_reg[5]_3[0]                                 | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_CTRL/maxpool_valid_ff_reg_35[0]                            | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                4 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_CTRL/maxpool_valid_ff_reg_36[0]                            | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_CTRL/maxpool_valid_ff_reg_37[0]                            | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                1 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_CTRL/maxpool_valid_ff_reg_38[0]                            | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_CTRL/flag_reg[0]                                           | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                1 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_CTRL/maxpool_valid_ff_reg_16[0]                            | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                3 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_CTRL/maxpool_valid_ff_reg_39[0]                            | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_CTRL/maxpool_valid_ff_reg_4[0]                             | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                4 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_CTRL/maxpool_valid_ff_reg_0[0]                             | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                7 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_CTRL/img_width_reg[5]_2[0]                                 | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                3 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_CTRL/maxpool_valid_ff_reg_11[0]                            | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                7 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_CTRL/img_width_reg[4]_4[0]                                 | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_CTRL/img_width_reg[4]_3[0]                                 | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                3 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_CTRL/maxpool_valid_ff_reg[0]                               | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                7 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_CTRL/maxpool_valid_ff_reg_26[0]                            | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                6 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_CTRL/maxpool_valid_ff_reg_30[0]                            | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                5 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_CTRL/maxpool_valid_ff_reg_33[0]                            | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                3 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_CTRL/img_width_reg[5]_4[0]                                 | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                1 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_CTRL/maxpool_valid_ff_reg_23[0]                            | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                4 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_CTRL/maxpool_valid_ff_reg_14[0]                            | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                3 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_CTRL/maxpool_valid_ff_reg_15[0]                            | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_CTRL/maxpool_valid_ff_reg_10[0]                            | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                5 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_CTRL/maxpool_valid_ff_reg_22[0]                            | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                5 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_CTRL/maxpool_valid_ff_reg_25[0]                            | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                3 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_CTRL/img_width_reg[4]_2[0]                                 | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_CTRL/img_width_reg[4]_6[0]                                 | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_CTRL/maxpool_valid_ff_reg_12[0]                            | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                4 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_CTRL/img_width_reg[4]_5[0]                                 | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                8 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_CTRL/maxpool_valid_ff_reg_1[0]                             | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                4 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_CTRL/maxpool_valid_ff_reg_19[0]                            | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                3 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_CTRL/maxpool_valid_ff_reg_21[0]                            | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                5 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_CTRL/maxpool_valid_ff_reg_20[0]                            | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                4 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_CTRL/maxpool_valid_ff_reg_24[0]                            | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                4 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_CTRL/maxpool_valid_ff_reg_27[0]                            | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                5 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_CTRL/maxpool_valid_ff_reg_3[0]                             | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                4 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_CTRL/maxpool_valid_ff_reg_17[0]                            | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                4 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_CTRL/maxpool_valid_ff_reg_31[0]                            | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                1 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_CTRL/maxpool_valid_ff_reg_86[0]                            | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                5 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_CTRL/maxpool_valid_ff_reg_58[0]                            | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                1 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_CTRL/maxpool_valid_ff_reg_91[0]                            | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                5 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_CTRL/maxpool_valid_ff_reg_84[0]                            | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                3 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_CTRL/maxpool_valid_ff_reg_90[0]                            | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_CTRL/maxpool_valid_ff_reg_72[0]                            | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_CTRL/maxpool_valid_ff_reg_9[0]                             | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                6 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_CTRL/maxpool_valid_ff_reg_7[0]                             | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                4 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_CTRL/maxpool_valid_ff_reg_46[0]                            | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_CTRL/maxpool_valid_ff_reg_92[0]                            | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_CTRL/maxpool_valid_ff_reg_76[0]                            | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_CTRL/maxpool_valid_ff_reg_93[0]                            | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                1 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_CTRL/maxpool_valid_ff_reg_67[0]                            | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                3 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_CTRL/maxpool_valid_ff_reg_94[0]                            | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_CTRL/maxpool_valid_ff_reg_95[0]                            | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_CTRL/maxpool_valid_ff_reg_96[0]                            | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_CTRL/maxpool_valid_ff_reg_8[0]                             | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                4 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_CTRL/maxpool_valid_ff_reg_57[0]                            | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_CTRL/maxpool_valid_ff_reg_85[0]                            | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                3 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_CTRL/maxpool_valid_ff_reg_81[0]                            | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                3 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_CTRL/maxpool_valid_ff_reg_60[0]                            | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                3 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_CTRL/maxpool_valid_ff_reg_52[0]                            | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                1 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_CTRL/maxpool_valid_ff_reg_6[0]                             | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                4 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_CTRL/maxpool_valid_ff_reg_62[0]                            | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                1 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_CTRL/maxpool_valid_ff_reg_74[0]                            | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                6 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_CTRL/maxpool_valid_ff_reg_75[0]                            | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                3 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_CTRL/maxpool_valid_ff_reg_5[0]                             | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                3 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_CTRL/maxpool_valid_ff_reg_48[0]                            | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                5 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_CTRL/maxpool_valid_ff_reg_50[0]                            | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                3 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_CTRL/maxpool_valid_ff_reg_54[0]                            | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                5 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_CTRL/maxpool_valid_ff_reg_41[0]                            | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_CTRL/maxpool_valid_ff_reg_59[0]                            | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_CTRL/maxpool_valid_ff_reg_64[0]                            | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_CTRL/maxpool_valid_ff_reg_69[0]                            | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                7 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_CTRL/maxpool_valid_ff_reg_77[0]                            | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                3 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_CTRL/maxpool_valid_ff_reg_56[0]                            | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                4 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_CTRL/maxpool_valid_ff_reg_63[0]                            | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_CTRL/maxpool_valid_ff_reg_79[0]                            | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_CTRL/maxpool_valid_ff_reg_80[0]                            | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                3 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_CTRL/maxpool_valid_ff_reg_40[0]                            | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                1 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_CTRL/maxpool_valid_ff_reg_82[0]                            | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                1 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_CTRL/maxpool_valid_ff_reg_43[0]                            | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_CTRL/maxpool_valid_ff_reg_61[0]                            | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                3 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_CTRL/maxpool_valid_ff_reg_45[0]                            | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_CTRL/maxpool_valid_ff_reg_66[0]                            | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                1 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_CTRL/maxpool_valid_ff_reg_51[0]                            | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                1 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_CTRL/maxpool_valid_ff_reg_53[0]                            | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_CTRL/maxpool_valid_ff_reg_73[0]                            | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                5 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_CTRL/maxpool_valid_ff_reg_65[0]                            | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                4 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_CTRL/maxpool_valid_ff_reg_47[0]                            | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                3 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_CTRL/maxpool_valid_ff_reg_68[0]                            | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                6 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_CTRL/maxpool_valid_ff_reg_78[0]                            | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_CTRL/maxpool_valid_ff_reg_71[0]                            | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_CTRL/maxpool_valid_ff_reg_87[0]                            | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                1 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_CTRL/maxpool_valid_ff_reg_83[0]                            | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                4 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_CTRL/maxpool_valid_ff_reg_42[0]                            | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                5 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_CTRL/maxpool_valid_ff_reg_88[0]                            | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                4 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_CTRL/maxpool_valid_ff_reg_89[0]                            | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                8 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_CTRL/maxpool_valid_ff_reg_44[0]                            | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                1 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_CTRL/maxpool_valid_ff_reg_55[0]                            | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                3 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_CTRL/maxpool_valid_ff_reg_70[0]                            | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_CTRL/sram_write_select_reg[0]_1[0]                         | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                3 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_CTRL/sram_write_select_reg[1]_0[0]                         | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_CTRL/sram_write_select_reg[0]_0[0]                         | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                3 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_CTRL/sram_write_select_reg[0]_2[0]                         | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                3 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch1/conv_buffer2[24][7]_i_1__0_n_0  | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                3 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch1/conv_buffer2[23][7]_i_1__0_n_0  | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                3 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch1/conv_buffer2[8][7]_i_1__0_n_0   | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                7 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch1/conv_buffer2[9][7]_i_1__0_n_0   | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                5 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch1/conv_buffer2[22][7]_i_1__0_n_0  | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                3 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch1/conv_buffer2[7][7]_i_1__0_n_0   | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                1 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch1/conv_buffer2[2][7]_i_1__0_n_0   | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                1 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch1/conv_buffer2[4][7]_i_1__0_n_0   | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                1 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch1/conv_buffer2[5][7]_i_1__0_n_0   | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                1 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch1/conv_buffer2[6][7]_i_1__0_n_0   | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                4 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch1/conv_buffer2[3][7]_i_1__0_n_0   | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                4 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch1/conv_buffer2[21][7]_i_1__0_n_0  | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                3 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch1/conv_buffer0[4][7]_i_1__0_n_0   | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                3 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch1/conv_buffer0[13][7]_i_1__0_n_0  | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                1 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch1/conv_buffer0[6][7]_i_1__0_n_0   | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                3 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch1/conv_buffer0[18][7]_i_1__0_n_0  | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch1/conv_buffer0[7][7]_i_1__0_n_0   | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                4 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch1/conv_buffer0[21][7]_i_1__0_n_0  | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch1/conv_buffer0[17][7]_i_1__0_n_0  | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch1/conv_buffer0[20][7]_i_1__0_n_0  | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                3 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch1/conv_buffer0[3][7]_i_1__0_n_0   | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                3 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch1/conv_buffer0[14][7]_i_1__0_n_0  | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                3 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch1/conv_buffer0[8][7]_i_1__0_n_0   | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                3 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch1/conv_buffer0[0][7]_i_1__0_n_0   | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                3 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch1/conv_buffer0[23][7]_i_1__0_n_0  | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch1/conv_buffer0[5][7]_i_1__0_n_0   | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                3 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch1/conv_buffer0[9][7]_i_1__0_n_0   | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                6 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch1/conv_buffer0[15][7]_i_1__0_n_0  | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch1/conv_buffer0[10][7]_i_1__0_n_0  | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                4 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch1/conv_buffer0[11][7]_i_1__0_n_0  | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                3 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch1/conv_buffer0[16][7]_i_1__0_n_0  | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch1/conv_buffer0[19][7]_i_1__0_n_0  | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch1/conv_buffer0[1][7]_i_1__0_n_0   | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch1/conv_buffer0[22][7]_i_1__0_n_0  | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch1/conv_buffer0[12][7]_i_1__0_n_0  | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                3 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch1/conv_buffer0[24][7]_i_1__0_n_0  | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch1/conv_buffer0[2][7]_i_1__0_n_0   | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch2/conv_buffer0[0][7]_i_1__1_n_0   | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch2/conv_buffer1[22][7]_i_1__1_n_0  | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                3 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch2/conv_buffer1[3][7]_i_1__1_n_0   | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                3 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch2/conv_buffer1[4][7]_i_1__1_n_0   | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch2/conv_buffer0[5][7]_i_1__1_n_0   | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                4 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch2/conv_buffer0[19][7]_i_1__1_n_0  | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch2/conv_buffer0[1][7]_i_1__1_n_0   | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                4 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch2/conv_buffer1[14][7]_i_1__1_n_0  | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch2/conv_buffer0[13][7]_i_1__1_n_0  | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                5 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch2/conv_buffer0[18][7]_i_1__1_n_0  | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch2/conv_buffer1[16][7]_i_1__1_n_0  | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch2/conv_buffer1[17][7]_i_1__1_n_0  | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch2/conv_buffer1[21][7]_i_1__1_n_0  | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                3 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch2/conv_buffer1[23][7]_i_1__1_n_0  | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch2/conv_buffer1[5][7]_i_1__1_n_0   | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                3 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch2/conv_buffer1[9][7]_i_1__1_n_0   | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                3 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch2/conv_buffer0[6][7]_i_1__1_n_0   | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                5 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch2/conv_buffer1[18][7]_i_1__1_n_0  | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch2/conv_buffer0[12][7]_i_1__1_n_0  | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                3 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch2/conv_buffer0[24][7]_i_1__1_n_0  | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch2/conv_buffer1[15][7]_i_1__1_n_0  | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                5 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch2/conv_buffer1[13][7]_i_1__1_n_0  | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                3 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch2/conv_buffer0[21][7]_i_1__1_n_0  | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch2/conv_buffer0[23][7]_i_1__1_n_0  | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch2/conv_buffer1[6][7]_i_1__1_n_0   | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                4 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch2/conv_buffer1[24][7]_i_1__1_n_0  | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                3 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch2/conv_buffer0[22][7]_i_1__1_n_0  | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                3 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch2/conv_buffer0[9][7]_i_1__1_n_0   | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch2/conv_buffer0[3][7]_i_1__1_n_0   | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch2/conv_buffer1[11][7]_i_1__1_n_0  | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                3 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch2/conv_buffer0[7][7]_i_1__1_n_0   | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                6 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch2/conv_buffer1[20][7]_i_1__1_n_0  | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                3 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch2/conv_buffer0[17][7]_i_1__1_n_0  | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch2/conv_buffer0[8][7]_i_1__1_n_0   | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                7 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch2/conv_buffer1[0][7]_i_1__1_n_0   | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                3 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch2/conv_buffer1[10][7]_i_1__1_n_0  | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                4 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch2/conv_buffer0[11][7]_i_1__1_n_0  | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                3 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch2/conv_buffer1[1][7]_i_1__1_n_0   | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                1 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch2/conv_buffer0[10][7]_i_1__1_n_0  | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch2/conv_buffer0[2][7]_i_1__1_n_0   | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                6 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch2/conv_buffer1[2][7]_i_1__1_n_0   | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch2/conv_buffer0[16][7]_i_1__1_n_0  | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch2/conv_buffer0[15][7]_i_1__1_n_0  | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch2/conv_buffer0[4][7]_i_1__1_n_0   | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch2/conv_buffer1[12][7]_i_1__1_n_0  | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch2/conv_buffer1[7][7]_i_1__1_n_0   | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                7 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch2/conv_buffer1[8][7]_i_1__1_n_0   | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                6 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch2/conv_buffer0[14][7]_i_1__1_n_0  | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch2/conv_buffer1[19][7]_i_1__1_n_0  | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                3 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch2/conv_buffer0[20][7]_i_1__1_n_0  | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                3 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch2/conv_buffer2[23][7]_i_1__1_n_0  | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch2/conv_buffer2[11][7]_i_1__1_n_0  | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch2/conv_buffer2[3][7]_i_1__1_n_0   | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                3 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch2/conv_buffer2[4][7]_i_1__1_n_0   | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                3 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch2/conv_buffer2[9][7]_i_1__1_n_0   | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                6 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch2/conv_buffer2[21][7]_i_1__1_n_0  | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                3 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch2/conv_buffer2[24][7]_i_1__1_n_0  | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                3 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch2/conv_buffer2[6][7]_i_1__1_n_0   | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch2/conv_buffer2[17][7]_i_1__1_n_0  | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch2/conv_buffer2[16][7]_i_1__1_n_0  | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                3 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch2/conv_buffer2[5][7]_i_1__1_n_0   | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch2/conv_buffer2[7][7]_i_1__1_n_0   | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch2/conv_buffer2[15][7]_i_1__1_n_0  | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch2/conv_buffer2[0][7]_i_1__1_n_0   | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                4 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch2/conv_buffer2[19][7]_i_1__1_n_0  | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch2/conv_buffer2[20][7]_i_1__1_n_0  | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch2/conv_buffer2[22][7]_i_1__1_n_0  | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch2/conv_buffer2[13][7]_i_1__1_n_0  | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch2/conv_buffer2[14][7]_i_1__1_n_0  | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                4 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch2/conv_buffer2[12][7]_i_1__1_n_0  | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch2/conv_buffer2[1][7]_i_1__1_n_0   | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch2/conv_buffer2[2][7]_i_1__1_n_0   | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                3 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch2/conv_buffer2[10][7]_i_1__1_n_0  | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch2/conv_buffer2[18][7]_i_1__1_n_0  | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch2/conv_buffer2[8][7]_i_1__1_n_0   | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                4 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch3/conv_buffer1[19][7]_i_1__2_n_0  | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch3/conv_buffer1[21][7]_i_1__2_n_0  | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch3/conv_buffer0[3][7]_i_1__2_n_0   | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch3/conv_buffer1[23][7]_i_1__2_n_0  | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch3/conv_buffer1[20][7]_i_1__2_n_0  | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                3 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch3/conv_buffer1[5][7]_i_1__2_n_0   | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch3/conv_buffer0[12][7]_i_1__2_n_0  | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch3/conv_buffer1[9][7]_i_1__2_n_0   | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                6 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch3/conv_buffer0[18][7]_i_1__2_n_0  | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch3/conv_buffer1[11][7]_i_1__2_n_0  | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch3/conv_buffer0[10][7]_i_1__2_n_0  | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch3/conv_buffer0[7][7]_i_1__2_n_0   | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch3/conv_buffer0[21][7]_i_1__2_n_0  | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch3/conv_buffer0[9][7]_i_1__2_n_0   | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                6 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch3/conv_buffer0[15][7]_i_1__2_n_0  | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                3 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch3/conv_buffer1[16][7]_i_1__2_n_0  | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch3/conv_buffer0[22][7]_i_1__2_n_0  | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch3/conv_buffer0[20][7]_i_1__2_n_0  | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                3 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch3/conv_buffer1[0][7]_i_1__2_n_0   | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch3/conv_buffer1[22][7]_i_1__2_n_0  | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch3/conv_buffer0[14][7]_i_1__2_n_0  | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch3/conv_buffer1[15][7]_i_1__2_n_0  | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch3/conv_buffer1[17][7]_i_1__2_n_0  | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                3 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch3/conv_buffer1[1][7]_i_1__2_n_0   | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                1 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch3/conv_buffer1[2][7]_i_1__2_n_0   | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch3/conv_buffer0[4][7]_i_1__2_n_0   | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch3/conv_buffer1[3][7]_i_1__2_n_0   | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch3/conv_buffer0[2][7]_i_1__2_n_0   | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                3 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch3/conv_buffer0[16][7]_i_1__2_n_0  | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch3/conv_buffer1[18][7]_i_1__2_n_0  | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch3/conv_buffer0[1][7]_i_1__2_n_0   | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch3/conv_buffer0[0][7]_i_1__2_n_0   | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                3 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch3/conv_buffer0[5][7]_i_1__2_n_0   | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch3/conv_buffer1[6][7]_i_1__2_n_0   | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                4 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch3/conv_buffer1[7][7]_i_1__2_n_0   | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                5 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch3/conv_buffer1[8][7]_i_1__2_n_0   | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                3 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch3/conv_buffer1[24][7]_i_1__2_n_0  | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                3 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch3/conv_buffer0[17][7]_i_1__2_n_0  | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch3/conv_buffer0[23][7]_i_1__2_n_0  | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch3/conv_buffer1[10][7]_i_1__2_n_0  | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch3/conv_buffer1[4][7]_i_1__2_n_0   | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch3/conv_buffer1[13][7]_i_1__2_n_0  | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                4 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch3/conv_buffer0[11][7]_i_1__2_n_0  | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch3/conv_buffer1[12][7]_i_1__2_n_0  | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                1 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch3/conv_buffer0[13][7]_i_1__2_n_0  | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch3/conv_buffer1[14][7]_i_1__2_n_0  | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch3/conv_buffer0[19][7]_i_1__2_n_0  | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch3/conv_buffer0[6][7]_i_1__2_n_0   | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch3/conv_buffer0[8][7]_i_1__2_n_0   | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                6 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch3/conv_buffer0[24][7]_i_1__2_n_0  | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                3 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch3/conv_buffer2[16][7]_i_1__2_n_0  | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                3 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch3/conv_buffer2[19][7]_i_1__2_n_0  | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch3/conv_buffer2[2][7]_i_1__2_n_0   | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                3 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch3/conv_buffer2[7][7]_i_1__2_n_0   | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                3 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch3/conv_buffer2[0][7]_i_1__2_n_0   | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                4 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch3/conv_buffer2[17][7]_i_1__2_n_0  | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch3/conv_buffer2[20][7]_i_1__2_n_0  | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch3/conv_buffer2[22][7]_i_1__2_n_0  | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch3/conv_buffer2[10][7]_i_1__2_n_0  | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                4 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch3/conv_buffer2[21][7]_i_1__2_n_0  | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                3 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch3/conv_buffer2[23][7]_i_1__2_n_0  | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                3 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch3/conv_buffer2[1][7]_i_1__2_n_0   | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch3/conv_buffer2[3][7]_i_1__2_n_0   | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                3 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch3/conv_buffer2[11][7]_i_1__2_n_0  | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                3 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch3/conv_buffer2[5][7]_i_1__2_n_0   | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch3/conv_buffer2[8][7]_i_1__2_n_0   | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                4 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch3/conv_buffer2[15][7]_i_1__2_n_0  | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                6 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch3/conv_buffer2[9][7]_i_1__2_n_0   | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                5 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch3/conv_buffer2[14][7]_i_1__2_n_0  | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                3 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch3/conv_buffer2[24][7]_i_1__2_n_0  | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                3 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch3/conv_buffer2[4][7]_i_1__2_n_0   | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch3/conv_buffer2[13][7]_i_1__2_n_0  | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch3/conv_buffer2[18][7]_i_1__2_n_0  | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                1 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch3/conv_buffer2[12][7]_i_1__2_n_0  | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                3 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window25_ch3/conv_buffer2[6][7]_i_1__2_n_0   | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window50_ch0/conv_buffer0[24][7]_i_1_n_0     | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                3 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window50_ch0/conv_buffer0[25][7]_i_1_n_0     | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                4 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window50_ch0/conv_buffer0[0][7]_i_1_n_0      | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                4 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window50_ch0/conv_buffer0[11][7]_i_1_n_0     | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                4 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window50_ch0/conv_buffer0[13][7]_i_1_n_0     | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                3 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window50_ch0/conv_buffer0[14][7]_i_1_n_0     | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                3 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window50_ch0/conv_buffer0[15][7]_i_1_n_0     | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window50_ch0/conv_buffer0[16][7]_i_1_n_0     | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                5 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window50_ch0/conv_buffer0[19][7]_i_1_n_0     | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                4 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window50_ch0/conv_buffer0[1][7]_i_1_n_0      | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window50_ch0/conv_buffer0[18][7]_i_1_n_0     | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                3 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window50_ch0/conv_buffer0[20][7]_i_1_n_0     | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window50_ch0/conv_buffer0[17][7]_i_1_n_0     | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                3 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window50_ch0/conv_buffer0[21][7]_i_1_n_0     | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                3 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window50_ch0/conv_buffer0[10][7]_i_1_n_0     | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                4 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window50_ch0/conv_buffer0[12][7]_i_1_n_0     | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window50_ch0/conv_buffer0[22][7]_i_1_n_0     | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                6 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window50_ch0/conv_buffer0[23][7]_i_1_n_0     | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                3 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window50_ch0/conv_buffer0[4][7]_i_1_n_0      | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                3 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window50_ch0/conv_buffer0[49][7]_i_1_n_0     | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                6 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window50_ch0/conv_buffer1[0][7]_i_1_n_0      | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window50_ch0/conv_buffer1[10][7]_i_1_n_0     | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window50_ch0/conv_buffer1[26][7]_i_1_n_0     | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                3 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window50_ch0/conv_buffer0[3][7]_i_1_n_0      | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window50_ch0/conv_buffer1[22][7]_i_1_n_0     | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window50_ch0/conv_buffer1[2][7]_i_1_n_0      | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                4 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window50_ch0/conv_buffer0[37][7]_i_1_n_0     | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                4 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window50_ch0/conv_buffer0[43][7]_i_1_n_0     | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                1 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window50_ch0/conv_buffer1[15][7]_i_1_n_0     | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                3 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window50_ch0/conv_buffer1[20][7]_i_1_n_0     | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window50_ch0/conv_buffer0[45][7]_i_1_n_0     | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                4 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window50_ch0/conv_buffer1[24][7]_i_1_n_0     | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                3 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window50_ch0/conv_buffer0[42][7]_i_1_n_0     | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                4 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window50_ch0/conv_buffer1[28][7]_i_1_n_0     | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                3 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window50_ch0/conv_buffer0[7][7]_i_1_n_0      | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window50_ch0/conv_buffer1[30][7]_i_1_n_0     | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                4 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window50_ch0/conv_buffer0[2][7]_i_1_n_0      | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window50_ch0/conv_buffer0[29][7]_i_1_n_0     | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                4 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window50_ch0/conv_buffer1[12][7]_i_1_n_0     | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window50_ch0/conv_buffer0[27][7]_i_1_n_0     | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                4 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window50_ch0/conv_buffer0[6][7]_i_1_n_0      | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window50_ch0/conv_buffer1[18][7]_i_1_n_0     | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window50_ch0/conv_buffer1[1][7]_i_1_n_0      | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                3 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window50_ch0/conv_buffer0[26][7]_i_1_n_0     | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                3 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window50_ch0/conv_buffer0[41][7]_i_1_n_0     | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window50_ch0/conv_buffer0[44][7]_i_1_n_0     | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window50_ch0/conv_buffer1[25][7]_i_1_n_0     | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                3 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window50_ch0/conv_buffer0[33][7]_i_1_n_0     | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window50_ch0/conv_buffer0[35][7]_i_1_n_0     | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                5 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window50_ch0/conv_buffer0[34][7]_i_1_n_0     | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                4 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window50_ch0/conv_buffer0[47][7]_i_1_n_0     | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                4 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window50_ch0/conv_buffer0[9][7]_i_1_n_0      | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                4 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window50_ch0/conv_buffer0[36][7]_i_1_n_0     | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                3 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window50_ch0/conv_buffer0[8][7]_i_1_n_0      | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                4 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window50_ch0/conv_buffer0[40][7]_i_1_n_0     | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                5 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window50_ch0/conv_buffer0[48][7]_i_1_n_0     | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                3 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window50_ch0/conv_buffer0[30][7]_i_1_n_0     | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                3 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window50_ch0/conv_buffer0[32][7]_i_1_n_0     | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                4 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window50_ch0/conv_buffer1[11][7]_i_1_n_0     | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                5 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window50_ch0/conv_buffer0[46][7]_i_1_n_0     | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                3 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window50_ch0/conv_buffer1[14][7]_i_1_n_0     | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                4 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window50_ch0/conv_buffer0[5][7]_i_1_n_0      | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                3 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window50_ch0/conv_buffer1[16][7]_i_1_n_0     | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window50_ch0/conv_buffer0[31][7]_i_1_n_0     | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                4 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window50_ch0/conv_buffer0[28][7]_i_1_n_0     | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window50_ch0/conv_buffer0[39][7]_i_1_n_0     | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                3 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window50_ch0/conv_buffer1[13][7]_i_1_n_0     | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                3 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window50_ch0/conv_buffer1[17][7]_i_1_n_0     | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window50_ch0/conv_buffer0[38][7]_i_1_n_0     | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window50_ch0/conv_buffer1[19][7]_i_1_n_0     | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                4 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window50_ch0/conv_buffer1[21][7]_i_1_n_0     | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window50_ch0/conv_buffer1[23][7]_i_1_n_0     | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                4 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window50_ch0/conv_buffer1[27][7]_i_1_n_0     | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                3 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window50_ch0/conv_buffer1[29][7]_i_1_n_0     | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window50_ch0/conv_buffer2[33][7]_i_1_n_0     | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window50_ch0/conv_buffer1[44][7]_i_1_n_0     | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                3 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window50_ch0/conv_buffer2[34][7]_i_1_n_0     | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                4 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window50_ch0/conv_buffer2[20][7]_i_1_n_0     | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window50_ch0/conv_buffer2[12][7]_i_1_n_0     | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                4 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window50_ch0/conv_buffer1[7][7]_i_1_n_0      | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                4 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window50_ch0/conv_buffer1[8][7]_i_1_n_0      | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                4 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window50_ch0/conv_buffer2[18][7]_i_1_n_0     | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window50_ch0/conv_buffer2[35][7]_i_1_n_0     | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                3 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window50_ch0/conv_buffer1[3][7]_i_1_n_0      | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                3 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window50_ch0/conv_buffer1[42][7]_i_1_n_0     | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                3 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window50_ch0/conv_buffer1[46][7]_i_1_n_0     | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                3 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window50_ch0/conv_buffer1[34][7]_i_1_n_0     | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window50_ch0/conv_buffer1[47][7]_i_1_n_0     | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                3 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window50_ch0/conv_buffer1[9][7]_i_1_n_0      | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                6 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window50_ch0/conv_buffer1[5][7]_i_1_n_0      | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                4 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window50_ch0/conv_buffer2[16][7]_i_1_n_0     | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window50_ch0/conv_buffer2[1][7]_i_1_n_0      | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window50_ch0/conv_buffer2[21][7]_i_1_n_0     | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window50_ch0/conv_buffer2[13][7]_i_1_n_0     | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window50_ch0/conv_buffer1[40][7]_i_1_n_0     | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                5 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window50_ch0/conv_buffer2[19][7]_i_1_n_0     | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                1 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window50_ch0/conv_buffer1[38][7]_i_1_n_0     | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                3 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window50_ch0/conv_buffer2[22][7]_i_1_n_0     | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                3 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window50_ch0/conv_buffer2[24][7]_i_1_n_0     | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window50_ch0/conv_buffer2[15][7]_i_1_n_0     | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                4 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window50_ch0/conv_buffer1[43][7]_i_1_n_0     | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                3 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window50_ch0/conv_buffer1[4][7]_i_1_n_0      | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window50_ch0/conv_buffer2[23][7]_i_1_n_0     | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                3 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window50_ch0/conv_buffer1[32][7]_i_1_n_0     | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                5 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window50_ch0/conv_buffer2[25][7]_i_1_n_0     | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window50_ch0/conv_buffer1[49][7]_i_1_n_0     | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                6 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window50_ch0/conv_buffer2[28][7]_i_1_n_0     | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window50_ch0/conv_buffer2[29][7]_i_1_n_0     | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                4 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window50_ch0/conv_buffer1[33][7]_i_1_n_0     | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                3 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window50_ch0/conv_buffer1[36][7]_i_1_n_0     | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window50_ch0/conv_buffer2[0][7]_i_1_n_0      | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window50_ch0/conv_buffer1[31][7]_i_1_n_0     | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                3 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window50_ch0/conv_buffer1[35][7]_i_1_n_0     | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window50_ch0/conv_buffer1[41][7]_i_1_n_0     | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                3 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window50_ch0/conv_buffer2[11][7]_i_1_n_0     | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                4 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window50_ch0/conv_buffer2[14][7]_i_1_n_0     | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window50_ch0/conv_buffer2[27][7]_i_1_n_0     | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                5 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window50_ch0/conv_buffer2[2][7]_i_1_n_0      | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window50_ch0/conv_buffer1[48][7]_i_1_n_0     | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                4 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window50_ch0/conv_buffer1[6][7]_i_1_n_0      | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                4 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window50_ch0/conv_buffer2[10][7]_i_1_n_0     | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window50_ch0/conv_buffer2[17][7]_i_1_n_0     | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window50_ch0/conv_buffer1[37][7]_i_1_n_0     | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window50_ch0/conv_buffer1[45][7]_i_1_n_0     | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window50_ch0/conv_buffer2[26][7]_i_1_n_0     | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window50_ch0/conv_buffer2[30][7]_i_1_n_0     | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window50_ch0/conv_buffer2[31][7]_i_1_n_0     | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                3 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window50_ch0/conv_buffer2[32][7]_i_1_n_0     | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                3 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window50_ch0/conv_buffer1[39][7]_i_1_n_0     | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window50_ch0/conv_buffer2[39][7]_i_1_n_0     | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                3 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window50_ch0/conv_buffer2[7][7]_i_1_n_0      | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                3 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window50_ch0/conv_buffer2[45][7]_i_1_n_0     | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                3 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window50_ch0/conv_buffer2[37][7]_i_1_n_0     | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                3 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window50_ch0/conv_buffer2[48][7]_i_1_n_0     | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                3 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window50_ch0/conv_buffer2[8][7]_i_1_n_0      | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                4 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window50_ch0/conv_buffer2[46][7]_i_1_n_0     | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                3 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window50_ch0/conv_buffer2[36][7]_i_1_n_0     | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window50_ch0/conv_buffer2[47][7]_i_1_n_0     | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                5 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window50_ch0/conv_buffer2[49][7]_i_1_n_0     | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                4 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window50_ch0/conv_buffer2[9][7]_i_1_n_0      | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                4 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window50_ch0/conv_buffer2[3][7]_i_1_n_0      | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                3 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window50_ch0/conv_buffer2[42][7]_i_1_n_0     | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                1 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window50_ch0/conv_buffer2[41][7]_i_1_n_0     | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window50_ch0/conv_buffer2[40][7]_i_1_n_0     | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                4 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window50_ch0/conv_buffer2[4][7]_i_1_n_0      | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                3 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window50_ch0/conv_buffer2[5][7]_i_1_n_0      | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                5 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window50_ch0/conv_buffer2[43][7]_i_1_n_0     | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window50_ch0/conv_buffer2[38][7]_i_1_n_0     | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                5 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window50_ch0/conv_buffer2[44][7]_i_1_n_0     | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                3 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_data_select/u_window50_ch0/conv_buffer2[6][7]_i_1_n_0      | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                4 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_avg_pool/u_avg_5_1/avg_pool_dout[7]_i_1__0_n_0             | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                1 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_FC/fc_rem0[28][7]_i_1_n_0                                  | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                6 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_FC/fc_rem0[4][7]_i_1_n_0                                   | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                3 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_FC/fc_rem0[10][7]_i_1_n_0                                  | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_FC/fc_rem0[20][7]_i_1_n_0                                  | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                7 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_FC/fc_rem0                                                 | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                5 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_FC/fc_rem0[12][7]_i_1_n_0                                  | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                4 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_FC/fc_rem0[23][7]_i_1_n_0                                  | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                7 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_FC/fc_rem0[24][7]_i_1_n_0                                  | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                5 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_FC/fc_rem0[27][7]_i_1_n_0                                  | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                3 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_FC/fc_rem0[14][7]_i_1_n_0                                  | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                8 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_FC/fc_rem0[30][7]_i_1_n_0                                  | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_FC/fc_rem0[22][7]_i_1_n_0                                  | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                4 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_FC/fc_rem0[2][7]_i_1_n_0                                   | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_FC/fc_rem0[15][7]_i_1_n_0                                  | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                5 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_FC/fc_rem0[1][7]_i_1_n_0                                   | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                7 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_FC/fc_rem0[13][7]_i_1_n_0                                  | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                4 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_FC/fc_rem0[16][7]_i_1_n_0                                  | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                7 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_FC/fc_rem0[18][7]_i_1_n_0                                  | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                6 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_FC/fc_rem0[21][7]_i_1_n_0                                  | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                5 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_FC/fc_rem0[26][7]_i_1_n_0                                  | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                6 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_FC/fc_rem1[10][7]_i_1_n_0                                  | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                4 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_FC/fc_rem1[22][7]_i_1_n_0                                  | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                7 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_FC/fc_rem0[7][7]_i_1_n_0                                   | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                4 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_FC/fc_rem0[8][7]_i_1_n_0                                   | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                3 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_FC/fc_rem1[16][7]_i_1_n_0                                  | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                7 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_FC/fc_rem1[20][7]_i_1_n_0                                  | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                7 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_FC/fc_rem1[21][7]_i_1_n_0                                  | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                4 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_FC/fc_rem1[18][7]_i_1_n_0                                  | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                8 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_FC/fc_rem1[23][7]_i_1_n_0                                  | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                5 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_FC/fc_rem0[9][7]_i_1_n_0                                   | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                5 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_FC/fc_rem0[6][7]_i_1_n_0                                   | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                3 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_FC/fc_rem1[17][7]_i_1_n_0                                  | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                7 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_FC/fc_rem1[19][7]_i_1_n_0                                  | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                6 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_FC/fc_rem0[5][7]_i_1_n_0                                   | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                3 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_FC/fc_rem1[27][7]_i_1_n_0                                  | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                3 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_FC/fc_rem1[24][7]_i_1_n_0                                  | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                4 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_FC/fc_rem1[25][7]_i_1_n_0                                  | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                4 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_FC/fc_rem1[30][7]_i_1_n_0                                  | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                3 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_FC/fc_rem1[29][7]_i_1_n_0                                  | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                3 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_FC/fc_rem1[28][7]_i_1_n_0                                  | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                6 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_FC/fc_rem1[8][7]_i_1_n_0                                   | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                4 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_FC/fc_rem1[31][7]_i_1_n_0                                  | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                3 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_FC/fc_rem1[26][7]_i_1_n_0                                  | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                3 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_avg_pool/u_avg_5_0/avg_pool_dout[7]_i_1__1_n_0             | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                2 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_maxpool_layer/gen_ch[1].u_maxpool/max_reg[0][7]_i_1__0_n_0 | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                3 |              8 |
+|  clk_IBUF_BUFG | u_CNN2D/u_maxpool_layer/gen_ch[0].u_maxpool/maxpool_flag             | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                7 |             10 |
+|  clk_IBUF_BUFG | u_bdd/inst_frame_ctrl/frame_done_reg_0                               | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                3 |             11 |
+|  clk_IBUF_BUFG | u_CNN2D/u_avg_pool/u_avg_9/avg_pool_dout_ff[0]_i_1_n_0               | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                3 |             12 |
+|  clk_IBUF_BUFG | u_CNN2D/u_avg_pool/u_avg_5_1/avg_pool_dout_ff[0]_i_1__0_n_0          | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                3 |             12 |
+|  clk_IBUF_BUFG | u_CNN2D/u_avg_pool/u_avg_5_0/avg_pool_dout_ff[0]_i_1__1_n_0          | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                3 |             12 |
+|  clk_IBUF_BUFG | din_valid_IBUF                                                       | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                4 |             12 |
+|  clk_IBUF_BUFG | u_CNN2D/u_CTRL/current_state_reg[1]_rep__0_3[0]                      | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                5 |             15 |
+|  clk_IBUF_BUFG | u_CNN2D/u_CONV1D_RAM_CTRL/ram_buffer0[5][7]_i_1_n_0                  | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                5 |             16 |
+|  clk_IBUF_BUFG | u_CNN2D/u_CONV1D_RAM_CTRL/ram_buffer0[2][7]_i_1_n_0                  | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                6 |             16 |
+|  clk_IBUF_BUFG | u_CNN2D/u_CONV1D_RAM_CTRL/ram_buffer0[4][7]_i_1_n_0                  | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                7 |             16 |
+|  clk_IBUF_BUFG | u_CNN2D/u_CONV1D_RAM_CTRL/ram_buffer0[1][7]_i_1_n_0                  | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                6 |             16 |
+|  clk_IBUF_BUFG | u_CNN2D/u_CONV1D_RAM_CTRL/ram_buffer0[0][7]_i_1_n_0                  | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                5 |             16 |
+|  clk_IBUF_BUFG | u_CNN2D/u_CONV1D_RAM_CTRL/ram_buffer0[6][7]_i_1_n_0                  | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                5 |             16 |
+|  clk_IBUF_BUFG | u_CNN2D/u_CONV1D_RAM_CTRL/ram_buffer0[3][7]_i_1_n_0                  | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                5 |             16 |
+|  clk_IBUF_BUFG | u_bdd/inst_frame_ctrl/inst_pixel_ctrl/row_done_reg_0[0]              | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                8 |             30 |
+|  clk_IBUF_BUFG | u_CNN2D/u_CONV1D_RAM_CTRL/we_ok_reg_n_0                              | u_CNN2D/u_data_select/u_window50_ch0/rst_n |               10 |             32 |
+|  clk_IBUF_BUFG | u_bdd/inst_frame_ctrl/frame_done_reg_1[0]                            | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                9 |             34 |
+|  clk_IBUF_BUFG | u_bdd/inst_frame_ctrl/E[0]                                           | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                9 |             34 |
+|  clk_IBUF_BUFG | u_bdd/inst_frame_ctrl/inst_pixel_ctrl/E[0]                           | u_CNN2D/u_data_select/u_window50_ch0/rst_n |                9 |             36 |
+|  clk_IBUF_BUFG | u_CNN2D/u_CTRL/current_state_reg[6]_rep_4[0]                         | u_CNN2D/u_data_select/u_window50_ch0/rst_n |               13 |             45 |
+|  clk_IBUF_BUFG |                                                                      | u_CNN2D/u_data_select/u_window50_ch0/rst_n |              375 |           1010 |
++----------------+----------------------------------------------------------------------+--------------------------------------------+------------------+----------------+
+
+
