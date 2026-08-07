@@ -10,8 +10,8 @@ module CNN_top#(
     input wire [DIN_WIDTH-1:0] din,
     input wire din_valid,
 
-    output wire [DOUT_WIDTH-1:0] dout,
-    output wire dout_valid
+    output wire fall_alarm,
+    output wire fall_alarm_valid
 );
 
 // Generate the 100-MHz accelerator clock with an on-chip PLL so that the
@@ -45,6 +45,8 @@ assign rst_n_sys = rst_sync[1];
 
 wire trigger_pluse;
 reg cnn_start;
+wire [DOUT_WIDTH-1:0] nn_score;
+wire nn_score_valid;
 
 // CDD examines the incoming window only while the NN engine is idle.  After a
 // candidate window triggers Light-STNet, the same samples are replayed to the
@@ -69,7 +71,7 @@ always @(posedge clk_sys or negedge rst_n_sys) begin
     else if(trigger_pluse) begin
         cnn_start <= 1'b1;
     end
-    else if (dout_valid) begin
+    else if (nn_score_valid) begin
         cnn_start <= 1'b0;
     end
 end
@@ -80,10 +82,20 @@ CNN2D u_CNN2D(
     .cnn_start  (cnn_start  ),
     .din        (din        ),
     .din_valid  (din_valid  ),
-    .dout       (dout       ),
-    .dout_valid (dout_valid )
+    .dout       (nn_score       ),
+    .dout_valid (nn_score_valid )
 );
 
+output_voter #(
+    .SCORE_WIDTH (DOUT_WIDTH)
+) u_output_voter (
+    .clk              (clk_sys          ),
+    .rst_n            (rst_n_sys        ),
+    .nn_score         (nn_score         ),
+    .nn_score_valid   (nn_score_valid   ),
+    .fall_alarm       (fall_alarm       ),
+    .fall_alarm_valid (fall_alarm_valid )
+);
 
 
 endmodule

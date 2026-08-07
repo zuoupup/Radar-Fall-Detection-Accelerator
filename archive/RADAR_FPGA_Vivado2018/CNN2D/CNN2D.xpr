@@ -3,7 +3,7 @@
 <!--                                                         -->
 <!-- Copyright 1986-2018 Xilinx, Inc. All Rights Reserved.   -->
 
-<Project Version="7" Minor="39" Path="C:/Users/ethan/Desktop/CNN2D/CNN2D.xpr">
+<Project Version="7" Minor="39" Path="$PPRDIR/CNN2D.xpr">
   <DefaultLaunch Dir="$PRUNDIR"/>
   <Configuration>
     <Option Name="Id" Val="aa0aeedf05c74ad0ac3d07bb53632bf8"/>

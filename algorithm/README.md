@@ -1,42 +1,57 @@
 # Algorithm Artifacts
 
-This directory contains the Light-STNet network definition, hardware-exported
-parameters, and deterministic scripts used to validate the RTL parameter
-images and final output.
+This directory contains both the deployed hardware parameter export and the
+frozen manuscript-accuracy evaluation package.
 
-## Verified, dependency-free path
-
-From the repository root:
+## Dependency-free hardware checks
 
 ```bash
-python3 algorithm/scripts/pack_hardware_parameters.py
-python3 algorithm/scripts/verify_fullpath_reference.py \
-  --events reports/rebuild/portable_fullpath_events.csv
+python algorithm/scripts/pack_hardware_parameters.py
+python algorithm/scripts/verify_fullpath_reference.py \
+  --events reports/rebuild/vivado_fullpath_events.csv
 ```
 
-The packer validates every W4 weight, 12-bit bias, and power-of-two shift,
-reconstructs the exact 122-word weight ROM and 157-word bias/scale ROM, then
-checks their SHA-256 values. The verifier independently recomputes the CDD
-decision and final quantized score before comparing the RTL event log.
+The packer validates every W4 weight, 12-bit fused bias, and power-of-two scale,
+reconstructs the 122-word weight ROM and 157-word bias/scale ROM, and checks the
+published hashes. The full-path verifier independently recomputes the CDD
+trigger and signed final score, then checks the raw and registered voter events.
+
+## Frozen accuracy package
+
+[`evaluation/`](evaluation/) includes:
+
+- five selected FP32/fake-quantized checkpoints;
+- the exact 1,388-entry test-list manifest;
+- frozen prediction CSVs;
+- FP32 and QAT prediction-reconstruction scripts;
+- the custom fake-quantization source needed to load the checkpoints;
+- a standard-library-only metric and artifact-hash verifier.
+
+Run:
+
+```bash
+python algorithm/evaluation/verify_frozen_metrics.py
+```
+
+The deployed checkpoint is A8/W4 with per-output-channel weight scaling and
+achieves 99.783862% under the global 3-of-5 test-list-stream vote. Per-tensor
+A8/W8 and A8/W4 are published as ablations, not as the deployed quantizer.
+
+Checkpoint-to-prediction replay requires the radar dataset, which is not
+redistributed. Prediction-to-metric reproduction is self-contained. Exact
+commands and the recorded Python/PyTorch/NumPy environment are in
+[`evaluation/README.md`](evaluation/README.md).
 
 ## Source inventory
 
-- `src/network/Network9.py`: Light-STNet/RDTNet network definition.
-- `scripts/export_reference.py`: parameter-export reference, now accepting
-  checkpoint, test-list, sample-index, and output-directory arguments.
-- `exported_params/`: the parameters that reproduce the deployed ROM images.
+- `src/network/Network9.py`: compact Light-STNet definition used by parameter export.
+- `evaluation/source/`: frozen evaluation model and fake-quantization reconstruction.
+- `exported_params/`: parameters that reproduce the deployed ROM images.
 - `configs/hardware_config.json`: machine-readable hardware numeric contract.
+- `scripts/voting_reference.py`: bit-accurate voter reference/vector generator.
+- `scripts/export_reference.py`: parameter-export reference.
 
-## Full training/export command status
-
-The custom quantization implementation and its QAT orchestration script are
-intentionally excluded from this public release. In addition, the original
-list files, dataset, matching pretrained/QAT checkpoint, and exact
-Python/PyTorch/CUDA environment were not available as a verified
-redistributable set. The available local QAT checkpoint does not match the
-staged exported final-layer parameters and is intentionally excluded.
-
-For that reason, no `requirements.txt` with guessed versions is provided, and
-the repository does not claim that training or checkpoint-to-export reproduction
-has been verified. `export_reference.py` is retained as a numeric export
-reference, not as a claim that the excluded QAT flow is reproducible.
+The frozen test list is lexicographically ordered and is not a reconstructed
+wall-clock stream; published accuracy is therefore named test-list-stream
+voted accuracy. Continuous event-level claims use separate real-sequence
+evidence described in the paper.

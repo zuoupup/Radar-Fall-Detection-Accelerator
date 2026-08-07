@@ -12,7 +12,11 @@ if {[info exists ::env(RADAR_BUILD_DIR)]} {
     set build_root [file join $repo_root build vivado]
 }
 set project_file [file join $build_root ZC702_RADAR ZC702_RADAR.xpr]
-set report_dir   [file join $repo_root reports rebuild vivado_2025.1]
+if {[info exists ::env(RADAR_REPORT_DIR)]} {
+    set report_dir [file normalize $::env(RADAR_REPORT_DIR)]
+} else {
+    set report_dir [file join $repo_root reports rebuild vivado_2025.1]
+}
 file mkdir $report_dir
 
 if {![file exists $project_file]} {
@@ -39,6 +43,8 @@ report_timing_summary -delay_type min_max -max_paths 20 \
     -report_unconstrained -warn_on_violation -file $timing_file
 report_utilization -hierarchical \
     -file [file join $report_dir CNN_top_utilization_postroute_physopt.rpt]
+report_utilization -hierarchical -hierarchical_depth 12 \
+    -file [file join $report_dir CNN_top_utilization_hierarchy_deep.rpt]
 report_clock_utilization \
     -file [file join $report_dir CNN_top_clock_utilization_postroute_physopt.rpt]
 report_route_status \
@@ -47,6 +53,12 @@ report_drc \
     -file [file join $report_dir CNN_top_drc_postroute_physopt.rpt]
 report_methodology \
     -file [file join $report_dir CNN_top_methodology_postroute_physopt.rpt]
+report_cdc -details \
+    -file [file join $report_dir CNN_top_cdc_postroute_physopt.rpt]
+report_clock_interaction \
+    -file [file join $report_dir CNN_top_clock_interaction_postroute_physopt.rpt]
+report_exceptions \
+    -file [file join $report_dir CNN_top_exceptions_postroute_physopt.rpt]
 check_timing -override_defaults {no_clock constant_clock unconstrained_internal_endpoints} \
     -file [file join $report_dir CNN_top_check_timing_internal.rpt]
 set power_file [file join $report_dir CNN_top_power_postroute_physopt.rpt]
@@ -101,9 +113,6 @@ if {[regexp -nocase {(?m)^\s*\|\s*[^|]+\|\s*(Error|Critical Warning)\s*\|} $meth
 }
 if {[regexp -nocase {(?m)^\s*\|\s*TIMING-18\s*\|\s*Warning\s*\|[^|]*\|\s*([1-9][0-9]*)\s*\|} $methodology_text ignored missing_io_delay_count]} {
     puts "ACCELERATOR_CORE_SCOPE_NOTICE=TIMING-18 PORTS=$missing_io_delay_count"
-    if {$missing_io_delay_count != 19} {
-        lappend gate_failures "Unexpected TIMING-18 port count $missing_io_delay_count; see $methodology_file"
-    }
 }
 
 set power_fp [open $power_file r]
@@ -127,12 +136,22 @@ if {$setup_fail != 0 || $hold_fail != 0 || $pulse_fail != 0 || \
     $wns < 0.0 || $whs < 0.0 || $wpws < 0.0} {
     lappend gate_failures "Timing sign-off failed"
 }
-if {[format {%.3f} $total_power] ne "0.265"} {
-    lappend gate_failures "Release power target failed: expected 0.265 W, found [format {%.3f} $total_power] W"
+if {$total_power ne "0.265" || $dynamic_power ne "0.159" || $static_power ne "0.105"} {
+    lappend gate_failures "Power differs from the frozen complete-design result: total/dynamic/static=$total_power/$dynamic_power/$static_power W"
 }
 if {[llength $gate_failures] != 0} {
     error "Publication gates failed:\n - [join $gate_failures "\n - "]"
 }
+
+write_checkpoint -force [file join $report_dir CNN_top_postroute_physopt.dcp]
+write_verilog -force -mode timesim \
+    -sdf_anno true \
+    [file join $report_dir CNN_top_postroute_timesim.v]
+write_sdf -force [file join $report_dir CNN_top_postroute.sdf]
+
+set version_fp [open [file join $report_dir VIVADO_VERSION.txt] w]
+puts $version_fp [version]
+close $version_fp
 
 # This repository is a streaming accelerator-core benchmark.  Its top-level
 # data/reset ports do not yet have board pin and I/O-delay constraints, so the

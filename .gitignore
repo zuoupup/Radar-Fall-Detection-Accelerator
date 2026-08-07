@@ -45,10 +45,15 @@ algorithm/scripts/qat_train_reference.py
 *.npy
 *.npz
 
+# The five small, frozen evaluation checkpoints are intentionally published.
+!algorithm/evaluation/checkpoints/
+!algorithm/evaluation/checkpoints/*.pth
+algorithm/evaluation/source/Qat_Train/
+
 # A clean Vivado rebuild is local until it passes the publication gate.
 reports/rebuild/vivado_2025.1/
 reports/rebuild/timing_trials/
-!reports/rebuild/portable_fullpath.log
+reports/rebuild/portable_fullpath_events.csv
 
 # Raw historical audit reports retain host/path metadata and are not release
 # artifacts.  Their findings are summarized in AUDIT_REPORT.md.

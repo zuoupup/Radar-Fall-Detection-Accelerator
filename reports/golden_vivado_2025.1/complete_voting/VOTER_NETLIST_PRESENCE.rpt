@@ -1,0 +1,55 @@
+Vivado version: 2025.1
+Part: xc7z020clg484-1
+Top: CNN_top
+Checkpoint: reports/golden_vivado_2025.1/complete_voting/CNN_top_postroute_physopt.dcp
+
+Hierarchy-name matches (*u_output_voter*): 16
+  u_output_voter | REF_NAME=output_voter | ORIG_REF_NAME=output_voter | IS_PRIMITIVE=0
+  u_output_voter/VCC | REF_NAME=VCC | ORIG_REF_NAME=VCC | IS_PRIMITIVE=1
+  u_output_voter/fall_alarm_i_3 | REF_NAME=LUT5 | ORIG_REF_NAME=LUT5 | IS_PRIMITIVE=1
+  u_output_voter/fall_alarm_i_4 | REF_NAME=LUT5 | ORIG_REF_NAME=LUT5 | IS_PRIMITIVE=1
+  u_output_voter/fall_alarm_reg | REF_NAME=FDCE | ORIG_REF_NAME=FDCE | IS_PRIMITIVE=1
+  u_output_voter/fall_alarm_valid_reg | REF_NAME=FDCE | ORIG_REF_NAME=FDCE | IS_PRIMITIVE=1
+  u_output_voter/history_reg[0] | REF_NAME=FDCE | ORIG_REF_NAME=FDCE | IS_PRIMITIVE=1
+  u_output_voter/history_reg[1] | REF_NAME=FDCE | ORIG_REF_NAME=FDCE | IS_PRIMITIVE=1
+  u_output_voter/history_reg[2] | REF_NAME=FDCE | ORIG_REF_NAME=FDCE | IS_PRIMITIVE=1
+  u_output_voter/history_reg[3] | REF_NAME=FDCE | ORIG_REF_NAME=FDCE | IS_PRIMITIVE=1
+  u_output_voter/valid_count[0]_i_1 | REF_NAME=LUT4 | ORIG_REF_NAME=LUT4 | IS_PRIMITIVE=1
+  u_output_voter/valid_count[1]_i_1 | REF_NAME=LUT4 | ORIG_REF_NAME=LUT4 | IS_PRIMITIVE=1
+  u_output_voter/valid_count[2]_i_1 | REF_NAME=LUT4 | ORIG_REF_NAME=LUT4 | IS_PRIMITIVE=1
+  u_output_voter/valid_count_reg[0] | REF_NAME=FDCE | ORIG_REF_NAME=FDCE | IS_PRIMITIVE=1
+  u_output_voter/valid_count_reg[1] | REF_NAME=FDCE | ORIG_REF_NAME=FDCE | IS_PRIMITIVE=1
+  u_output_voter/valid_count_reg[2] | REF_NAME=FDCE | ORIG_REF_NAME=FDCE | IS_PRIMITIVE=1
+Reference-name matches (output_voter): 1
+  u_output_voter | REF_NAME=output_voter | ORIG_REF_NAME=output_voter | IS_PRIMITIVE=0
+
+Top output ports:
+  fall_alarm | nets=fall_alarm
+    net fall_alarm leaf drivers=fall_alarm_OBUF_inst/O
+  fall_alarm_valid | nets=fall_alarm_valid
+    net fall_alarm_valid leaf drivers=fall_alarm_valid_OBUF_inst/O
+
+Sequential/logic cells whose hierarchical name contains u_output_voter:
+Leaf primitive count: 15
+  u_output_voter/VCC | REF_NAME=VCC
+  u_output_voter/fall_alarm_i_3 | REF_NAME=LUT5
+  u_output_voter/fall_alarm_i_4 | REF_NAME=LUT5
+  u_output_voter/fall_alarm_reg | REF_NAME=FDCE
+  u_output_voter/fall_alarm_valid_reg | REF_NAME=FDCE
+  u_output_voter/history_reg[0] | REF_NAME=FDCE
+  u_output_voter/history_reg[1] | REF_NAME=FDCE
+  u_output_voter/history_reg[2] | REF_NAME=FDCE
+  u_output_voter/history_reg[3] | REF_NAME=FDCE
+  u_output_voter/valid_count[0]_i_1 | REF_NAME=LUT4
+  u_output_voter/valid_count[1]_i_1 | REF_NAME=LUT4
+  u_output_voter/valid_count[2]_i_1 | REF_NAME=LUT4
+  u_output_voter/valid_count_reg[0] | REF_NAME=FDCE
+  u_output_voter/valid_count_reg[1] | REF_NAME=FDCE
+  u_output_voter/valid_count_reg[2] | REF_NAME=FDCE
+
+fall_alarm flat fan-in object count: 5
+fall_alarm voter-named fan-in objects: 2
+fall_alarm_valid flat fan-in object count: 5
+fall_alarm_valid voter-named fan-in objects: 2
+
+AUDIT_RESULT: PASS

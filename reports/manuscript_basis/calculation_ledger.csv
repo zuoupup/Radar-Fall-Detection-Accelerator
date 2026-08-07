@@ -1,0 +1,19 @@
+quantity,formula,unrounded_result,unit,display
+CDD-only total energy/window,0.213 W x 465.030 us,99.051390,uJ/window,99.05
+CDD-only total energy/RDM,E_CDD/16,6.190711875,uJ/RDM,6.19
+CNN-only total energy/window,0.269 W x 2305.620 us,620.211780,uJ/window,620.21
+CNN-only total energy/RDM,E_CNN/16,38.763236250,uJ/RDM,38.76
+Full accepted total energy/window,0.265 W x 2770.680 us,734.230200,uJ/window,734.23
+Full accepted total energy/RDM,E_full/16,45.889387500,uJ/RDM,45.89
+Workload-average total energy/RDM,[(1-p)E_CDD+pE_full]/16; p=3439/8055,23.139656067970,uJ/RDM,23.14
+Workload-average latency/RDM,[(1-p)t_CDD+pt_full]/16,90.587732774674,us/RDM,90.59
+10% activation energy/RDM,[0.9E_CDD+0.1E_full]/16,10.160579437500,uJ/RDM,10.16
+9.8-uJ crossover,(16x9.8-E_CDD)/(E_full-E_CDD),9.091709151947,%,9.09%
+Full throughput,15.60 M operations / 2.770680 ms,5.630386764260,GOPS,5.63
+Full energy efficiency,GOPS / 0.265 W,21.246742506642,GOPS/W,21.25
+Logic efficiency,GOPS / 6.460 kLUT,0.871576898492,GOPS/kLUT,0.87
+Power excess vs 0.234 W,(0.265-0.234)/0.234,13.247863247863,%,13.2%
+GOPS/W ratio vs TCAS-I / IoTJ,21.2467425/16.18; /5.36,1.313148486195 / 3.963944497508,x,1.31x / 3.96x
+GOPS/kLUT vs TCAS-I / IoTJ,(1.05-0.8715769)/1.05; 0.8715769/0.40,16.992676334070 / 2.178942246231,% below / x,17.0% below / 2.18x
+Workload energy vs 9.8 uJ,23.1396561/9.8,2.361189394691,x,2.36x
+Cascade vs always-full energy,(45.8893875-23.1396561)/45.8893875,49.575147264778,%,49.6% reduction

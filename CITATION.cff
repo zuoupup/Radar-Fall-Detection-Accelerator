@@ -4,8 +4,8 @@ message: >-
   software release.
 title: Radar Fall-Detection Accelerator
 type: software
-version: 1.0.0
-date-released: 2026-08-03
+version: 2.0.0
+date-released: 2026-08-07
 repository-code: https://github.com/zuoupup/Radar-Fall-Detection-Accelerator
 license: MIT
 authors:
@@ -21,7 +21,7 @@ preferred-citation:
   type: article
   title: >-
     A Robust Radar Accelerator for Continuous Fall Detection via
-    Centroid-Guided Activation and Group-wise Quantized Spatio-Temporal CNN
+    Centroid-Guided Activation and Per-Channel Quantized Spatio-Temporal CNN
   authors:
     - family-names: Zhang
       given-names: Zuo

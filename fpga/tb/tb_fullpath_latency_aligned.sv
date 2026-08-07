@@ -6,7 +6,9 @@
 // same 16 frames are sent to Light-STNet.  A new NN frame is presented as soon
 // as the accelerator has completed the preceding frame and re-entered LAYER0;
 // no arbitrary inter-frame delay is inserted.  The manuscript full-path
-// latency is measured from completion of the first CDD frame to dout_valid.
+// latency is measured from completion of the first CDD frame to the final
+// voting-stage fall_alarm_valid output.  The raw signed NN score remains
+// visible hierarchically for numeric checking but is not a top-level result.
 //
 // No command-line plusargs are required.  When this testbench is launched from
 // ZC702_RADAR.xpr, XSim runs in ZC702_RADAR.sim/sim_1/behav/xsim; therefore the
@@ -32,8 +34,10 @@ module tb_fullpath_latency_aligned;
     reg         rst_n;
     reg  [7:0]  din;
     reg         din_valid;
-    wire [7:0]  dout;
-    wire        dout_valid;
+    wire        fall_alarm;
+    wire        fall_alarm_valid;
+    wire signed [7:0] nn_score       = dut.nn_score;
+    wire              nn_score_valid = dut.nn_score_valid;
 
     // Short aliases intentionally exposed at testbench scope for Add to Wave.
     wire        cdd_trigger  = dut.u_bdd.trigger_pluse;
@@ -62,8 +66,10 @@ module tb_fullpath_latency_aligned;
     integer frame_idx;
     integer cycle_count;
     integer cdd_trigger_count;
-    integer output_count;
-    integer last_output;
+    integer raw_output_count;
+    integer decision_count;
+    integer last_raw_output;
+    integer last_alarm;
     reg [8:0] previous_state;
     reg [8:0] state_seen;
     reg       saw_conv2d;
@@ -75,15 +81,16 @@ module tb_fullpath_latency_aligned;
     time      latency_start_time;
     time      first_cdd_trigger_time;
     time      cnn_input_start_time;
-    time      output_time;
+    time      raw_output_time;
+    time      decision_time;
 
     CNN_top dut (
         .clk        (clk),
         .rst_n      (rst_n),
         .din        (din),
         .din_valid  (din_valid),
-        .dout       (dout),
-        .dout_valid (dout_valid)
+        .fall_alarm       (fall_alarm),
+        .fall_alarm_valid (fall_alarm_valid)
     );
 
     initial clk = 1'b0;
@@ -154,7 +161,7 @@ module tb_fullpath_latency_aligned;
             cdd_latency_window = 1'b1;
             full_latency_window= 1'b1;
             $display("LATENCY_START first_CDD_frame_complete time=%0t", $time);
-            $fdisplay(event_fd, "%0t,LATENCY_START,%09b,0,%0b,0,0", $time,
+            $fdisplay(event_fd, "%0t,LATENCY_START,%09b,0,%0b,0,0,0,0", $time,
                 dut.u_CNN2D.top_state, dut.cnn_start);
         end
     end
@@ -177,9 +184,10 @@ module tb_fullpath_latency_aligned;
             endcase
 
             if (dut.u_CNN2D.top_state != previous_state) begin
-                $fdisplay(event_fd, "%0t,STATE,%09b,%0b,%0b,%0b,%0d", $time,
+                $fdisplay(event_fd, "%0t,STATE,%09b,%0b,%0b,%0b,%0d,%0b,%0b", $time,
                     dut.u_CNN2D.top_state, dut.u_bdd.trigger_pluse,
-                    dut.cnn_start, dout_valid, dout);
+                    dut.cnn_start, nn_score_valid, $signed(nn_score),
+                    fall_alarm_valid, fall_alarm);
                 previous_state <= dut.u_CNN2D.top_state;
             end
 
@@ -199,28 +207,45 @@ module tb_fullpath_latency_aligned;
                     first_cdd_trigger_time = $time;
                     cdd_latency_window     = 1'b0;
                     $display("CDD_TRIGGER time=%0t", $time);
-                    $fdisplay(event_fd, "%0t,CDD_TRIGGER,%09b,1,%0b,0,0", $time,
+                    $fdisplay(event_fd, "%0t,CDD_TRIGGER,%09b,1,%0b,0,0,0,0", $time,
                         dut.u_CNN2D.top_state, dut.cnn_start);
                 end
             end
+        end
+    end
 
-            if (dout_valid) begin
-                output_count = output_count + 1;
-                last_output  = dout;
-                output_time  = $time;
-                nn_latency_window   = 1'b0;
-                full_latency_window = 1'b0;
-                golden_match        = (dout == 8'hFA);
-                $display("CNN_OUTPUT time=%0t dout_hex=%02h", $time, dout);
-                $display("CNN_FINAL_DIAGNOSTIC acc=%0d bias=%0d shift=%0d fc_input=%h",
-                    $signed(dut.u_CNN2D.scale_din[19:0]),
-                    $signed(dut.u_CNN2D.u_scale_relu_layer.bias_reg[0]),
-                    dut.u_CNN2D.u_scale_relu_layer.scale_reg[0],
-                    dut.u_CNN2D.fc_din);
-                $fdisplay(event_fd, "%0t,CNN_OUTPUT,%09b,%0b,%0b,1,%0d", $time,
-                    dut.u_CNN2D.top_state, dut.u_bdd.trigger_pluse,
-                    dut.cnn_start, dout);
-            end
+    always @(posedge nn_score_valid) begin
+        if (rst_n) begin
+            raw_output_count = raw_output_count + 1;
+            last_raw_output  = $signed(nn_score);
+            raw_output_time  = $time;
+            golden_match     = (nn_score == 8'hFA);
+            $display("CNN_OUTPUT time=%0t signed_score=%0d score_hex=%02h",
+                $time, $signed(nn_score), nn_score);
+            $display("CNN_FINAL_DIAGNOSTIC acc=%0d bias=%0d shift=%0d fc_input=%h",
+                $signed(dut.u_CNN2D.scale_din[19:0]),
+                $signed(dut.u_CNN2D.u_scale_relu_layer.bias_reg[0]),
+                dut.u_CNN2D.u_scale_relu_layer.scale_reg[0],
+                dut.u_CNN2D.fc_din);
+            $fdisplay(event_fd, "%0t,CNN_OUTPUT,%09b,%0b,%0b,1,%0d,0,%0b", $time,
+                dut.u_CNN2D.top_state, dut.u_bdd.trigger_pluse,
+                dut.cnn_start, $signed(nn_score), fall_alarm);
+        end
+    end
+
+    always @(posedge fall_alarm_valid) begin
+        if (rst_n) begin
+            decision_count = decision_count + 1;
+            last_alarm     = fall_alarm;
+            decision_time  = $time;
+            nn_latency_window   = 1'b0;
+            full_latency_window = 1'b0;
+            $display("VOTE_OUTPUT time=%0t fall_alarm=%0b history=%05b count=%0d",
+                $time, fall_alarm, dut.u_output_voter.history,
+                dut.u_output_voter.valid_count);
+            $fdisplay(event_fd, "%0t,VOTE_OUTPUT,%09b,%0b,%0b,0,%0d,1,%0b", $time,
+                dut.u_CNN2D.top_state, dut.u_bdd.trigger_pluse,
+                dut.cnn_start, $signed(nn_score), fall_alarm);
         end
     end
 
@@ -250,14 +275,16 @@ module tb_fullpath_latency_aligned;
             $display("TEST_FAIL cannot open event file %s", event_file);
             $fatal(1);
         end
-        $fdisplay(event_fd, "time_ps,event,top_state,trigger,cnn_start,dout_valid,dout");
+        $fdisplay(event_fd, "time_ps,event,top_state,trigger,cnn_start,nn_score_valid,nn_score,fall_alarm_valid,fall_alarm");
 
         rst_n                 = 1'b0;
         din                   = 8'd0;
         din_valid             = 1'b0;
         cdd_trigger_count     = 0;
-        output_count          = 0;
-        last_output           = -1;
+        raw_output_count      = 0;
+        decision_count        = 0;
+        last_raw_output       = 0;
+        last_alarm            = -1;
         previous_state        = IDLE;
         state_seen            = 9'd0;
         saw_conv2d            = 1'b0;
@@ -274,7 +301,8 @@ module tb_fullpath_latency_aligned;
         latency_start_time    = 0;
         first_cdd_trigger_time= 0;
         cnn_input_start_time  = 0;
-        output_time           = 0;
+        raw_output_time       = 0;
+        decision_time         = 0;
 
         repeat (10) @(posedge clk);
         @(negedge clk);
@@ -286,7 +314,7 @@ module tb_fullpath_latency_aligned;
         repeat (2) @(posedge clk);
 
         $display("CDD_WINDOW_INPUT_START time=%0t", $time);
-        $fdisplay(event_fd, "%0t,CDD_WINDOW_INPUT_START,%09b,0,0,0,0", $time,
+        $fdisplay(event_fd, "%0t,CDD_WINDOW_INPUT_START,%09b,0,0,0,0,0,0", $time,
             dut.u_CNN2D.top_state);
         send_cdd_window();
 
@@ -306,7 +334,7 @@ module tb_fullpath_latency_aligned;
         cnn_input_start_time = $time;
         nn_latency_window    = 1'b1;
         $display("NN_INPUT_START time=%0t", $time);
-        $fdisplay(event_fd, "%0t,NN_INPUT_START,%09b,0,%0b,0,0", $time,
+        $fdisplay(event_fd, "%0t,NN_INPUT_START,%09b,0,%0b,0,0,0,0", $time,
             dut.u_CNN2D.top_state, dut.cnn_start);
 
         for (frame_idx = 0; frame_idx < FRAME_COUNT; frame_idx = frame_idx + 1) begin
@@ -316,16 +344,22 @@ module tb_fullpath_latency_aligned;
         end
 
         cycle_count = 0;
-        while (output_count == 0 && cycle_count < TIMEOUT_CYCLES) begin
+        while (decision_count == 0 && cycle_count < TIMEOUT_CYCLES) begin
             @(posedge clk);
             cycle_count = cycle_count + 1;
         end
-        if (output_count == 0) begin
-            $display("TEST_FAIL timeout waiting for CNN output state_seen=%09b", state_seen);
+        if (decision_count == 0) begin
+            $display("TEST_FAIL timeout waiting for voted output state_seen=%09b", state_seen);
             $fatal(1);
         end
-        if (last_output != 250) begin
-            $display("TEST_FAIL output mismatch expected_hex=FA actual_hex=%02h", last_output[7:0]);
+        if (raw_output_count != 1 || last_raw_output != -6) begin
+            $display("TEST_FAIL raw score mismatch count=%0d expected=-6 actual=%0d",
+                raw_output_count, last_raw_output);
+            $fatal(1);
+        end
+        if (decision_count != 1 || last_alarm != 0) begin
+            $display("TEST_FAIL voted result mismatch count=%0d expected_alarm=0 actual=%0d",
+                decision_count, last_alarm);
             $fatal(1);
         end
         if (cdd_trigger_count != 1) begin
@@ -342,15 +376,17 @@ module tb_fullpath_latency_aligned;
             $fatal(1);
         end
 
-        $display("LATENCY_RESULT cdd_ps=%0t nn_ps=%0t full_ps=%0t",
+        $display("LATENCY_RESULT cdd_ps=%0t nn_raw_ps=%0t vote_update_ps=%0t full_ps=%0t",
             first_cdd_trigger_time - latency_start_time,
-            output_time - cnn_input_start_time,
-            output_time - latency_start_time);
+            raw_output_time - cnn_input_start_time,
+            decision_time - raw_output_time,
+            decision_time - latency_start_time);
         test_pass = 1'b1;
-        $display("TEST_PASS latency_aligned triggers=%0d output_hex=%02h state_seen=%09b",
-            cdd_trigger_count, last_output[7:0], state_seen);
-        $fdisplay(event_fd, "%0t,TEST_PASS,%09b,0,%0b,0,%0d", $time,
-            dut.u_CNN2D.top_state, dut.cnn_start, last_output);
+        $display("TEST_PASS voting_fullpath triggers=%0d raw_score=%0d raw_hex=%02h alarm=%0d state_seen=%09b",
+            cdd_trigger_count, last_raw_output, last_raw_output[7:0],
+            last_alarm, state_seen);
+        $fdisplay(event_fd, "%0t,TEST_PASS,%09b,0,%0b,0,%0d,0,%0b", $time,
+            dut.u_CNN2D.top_state, dut.cnn_start, last_raw_output, last_alarm);
         repeat (20) @(posedge clk);
         $fclose(event_fd);
         $finish;

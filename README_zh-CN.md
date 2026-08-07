@@ -1,82 +1,105 @@
 # 雷达连续跌倒检测加速器
 
-> **v1.0.0 版本。** 修正后的 accelerator core 已通过 XSim 和 post-route
-> 内部时序检查，功耗为 0.265 W；板级 I/O 约束和 bitstream 已明确排除在本次
-> 发布范围之外。
+本仓库是修改稿所述完整系统的开源实现。当前唯一 FPGA 金标准为 Vivado
+2025.1 build 6140274、ZC702、`xc7z020clg484-1`、100 MHz 的全新重建结果，
+数据通路同时包含 CDD、Light-STNet 和片上滑动 5 取 3 输出投票器。
 
-本项目整理了两级连续跌倒检测加速器的算法到 RTL 资料：CDD 首先计算 16 帧雷达
-RDM 的质心位移，只在触发后启动 group-wise 量化的 Light-STNet。
+历史 Vivado 2018.3/Virtex-7 工程保存在
+[`archive/RADAR_FPGA_Vivado2018/`](archive/RADAR_FPGA_Vivado2018/) 中，仅用于
+说明初稿数据来源，不参与修改稿的任何 FPGA 数值。
 
-本仓库是论文 *A Robust Radar Accelerator for Continuous Fall Detection via
-Centroid-Guided Activation and Group-wise Quantized Spatio-Temporal CNN* 的
-配套开源资料；作者已确认接受审稿期间公开仓库的风险。
+## 当前金标准
 
-## 当前核验结论
+| 项目 | 完整含投票实现 |
+|---|---:|
+| 资源 | 6,460 LUT；6,101 FF；7.5 BRAM；7 DSP；1 PLL |
+| 100-MHz routed timing | WNS +0.034 ns；WHS +0.048 ns；WPWS +3.000 ns；失败端点为 0 |
+| 全路径延时 | 2.770680 ms/16-RDM decision，含 10-ns 投票更新周期 |
+| 全路径功耗 | 0.265 W total = 0.159 W dynamic + 0.105 W device static |
+| 全路径总能耗 | 45.89 uJ/RDM |
+| 负载加权平均 | `p=3439/8055` 时为 23.14 uJ/RDM |
+| 部署模型准确率 | A8/W4 per-channel 为 99.78% test-list-stream voted accuracy |
 
-| 项目 | 结论 |
-|---|---|
-| CDD -> trigger -> Light-STNet 完整功能回归 | 通过：单次触发、遍历全部网络状态、输出有符号 int8 `-6`（`0xFA`），有效处理总延迟 2.77084 ms |
-| ROM 参数打包 | 通过：重建的 COE 与部署参数逐字节一致 |
-| `PINGPONG_RAM` | 已在发布副本中修正为 8 bit x 775（地址 0--774），功能回归通过 |
-| 修正源码的全新 Vivado XSim | 通过：单次触发、全部状态、输出 `0xFA`；CDD/NN/全路径延迟分别为 0.465031/2.305620/2.770671 ms |
-| 修正源码的内部时序 | 通过：setup WNS/TNS 0.000/0.000 ns，hold WHS 0.021 ns，pulse WPWS 3.000 ns，失败端点均为 0 |
-| 修正源码的 Vivado 功耗 | 0.265 W：dynamic 0.160 W、device static 0.105 W；为包含 0.103 W PLL 的 Low-confidence vectorless 估算 |
-| 选定发布功耗 | 0.265 W；对应修正源码且内部时序通过 |
-| ZC702 bitstream | 不在本次 accelerator-core 发布范围内 |
+功耗来自 post-route 的默认 vectorless Vivado 估算，未使用 VCD/SAIF，置信度为
+**Low**；它不是板级实测值。当前发布边界是 accelerator core，未虚构 ZC702
+板级 LOC、IOSTANDARD 和外部 I/O delay，因而报告保留 NSTD-1、UCIO-1 和
+TIMING-18，也不宣称可下载 bitstream。
 
-现有 0.268 W 报告对应普通 route 结果，setup 时序为
-`WNS = -0.625 ns`、`TNS = -19.583 ns`，有 121 个失败端点。相同设计经
-post-route physical optimization 后时序通过（`WNS = 0.004 ns`），但功耗为
-0.269 W。更关键的是，这两个历史结果都使用了迁移错误的 32 bit x 128 深度
-`PINGPONG_RAM`。修正为 8 bit x 775 后，新的时序通过实现报告为 0.265 W，而不是
-0.268 W。因此本仓库采用 0.265 W 作为修正源码的发布结果，不会把历史 0.268 W
-替换进来，详细证据见
-[`AUDIT_REPORT.md`](AUDIT_REPORT.md)。
+## 投票逻辑
 
-## 输入与配置
+每次有效的有符号 8-bit NN score 产生一个 raw decision，`score > 0` 表示 fall。
+只有 `nn_score_valid` 才推进历史；前四个有效输出直接透传，第五个开始对最近五个
+有效输出执行至少三票的多数表决。CDD 拒绝或其他 valid 空洞不更新窗口；reset
+清空历史和输出。
 
-一次 accelerator decision 使用 16 个单路 RDM，每帧为 62 x 50 个无符号 8-bit
-采样。CDD 的幅度阈值为 85、有效帧至少含 100 个有效 bin，且仅当按时间排序的
-质心位移严格大于 7 个 range bin 时触发。网络通道为
-`[[1, 4, 8, 16, 32], [32, 32, 32]]`，硬件参数采用 A8/W4、12-bit 有符号融合
-bias 和 3-bit 移位量化尺度。
+投票器以 `CNN_top/u_output_voter` 实例进入综合，routed netlist 中占 4 LUT、
+9 FF，并驱动最终 `fall_alarm` 与 `fall_alarm_valid`。公开单元测试共 4,363 个
+确定性/随机周期，逐周期与软件参考模型一致。
 
-历史原始工程另存于
-[`archive/RADAR_FPGA_Vivado2018/`](archive/RADAR_FPGA_Vivado2018/)：
-它是此前运行的 Vivado 2018.3 / `xc7vx485tffg1157-1` 工程归档。其
-0.302 W 历史报告与本仓库选定的 Vivado 2025.1 级联金标准 0.265 W 分开保存，
-不得混写或互相替换。
+## 单级独立实现口径
 
-## 已验证的功能复现
+“仅 CDD”和“仅 CNN”均是从 source file set 中彻底移除另一阶段后的独立综合，
+不是把未用逻辑关掉。为保持可独立运行且与完整设计具有相同的外部 100-MHz 到
+内部 100-MHz 时钟边界，两者都保留自己的 PLL 和 reset synchronizer。
 
-测试环境为 Python 3.6.8 和 Icarus Verilog 12.0；Python 部分仅使用标准库：
+| 边界 | 包含内容 | total/dynamic/static | 延时 | 总能耗 |
+|---|---|---:|---:|---:|
+| CDD-only | PLL + CDD，无 CNN/voter | 0.213/0.107/0.106 W | 465.030 us | 6.19 uJ/RDM |
+| CNN-only | PLL + CNN，无 CDD/voter | 0.269/0.163/0.106 W | 2.305620 ms | 38.76 uJ/RDM |
+| Full accepted | PLL + CDD + CNN + voter | 0.265/0.159/0.105 W | 2.770680 ms | 45.89 uJ/RDM |
+
+三个 total 均包含各自区间内的 device static；两个 standalone total 不能相加，
+否则会重复计算 PLL 和静态功耗。层级报告中的 `u_bdd = 0.004 W` 也不是可独立
+运行的 CDD 总功耗。完整口径见
+[`POWER_ENERGY_BOUNDARY_DEFINITION.md`](reports/manuscript_basis/POWER_ENERGY_BOUNDARY_DEFINITION.md)。
+
+## 快速核验
+
+以下三项只依赖 Python 标准库：
 
 ```bash
-IVERILOG=/path/to/iverilog VVP=/path/to/vvp \
-  bash fpga/scripts/run_portable_sim.sh
+python algorithm/scripts/voting_reference.py \
+  --output examples/voting/voting_vectors.txt \
+  --seed 260807 --random-cycles 4096
+python algorithm/evaluation/verify_frozen_metrics.py
+python reports/manuscript_basis/build_numeric_ledger.py
 ```
 
-该命令会重建 ROM、执行完整 RTL 回归，并核验输入/参数 SHA-256、CDD 触发、网络
-状态和最终输出。Vivado 的干净重建命令和严格门槛见
-[`REPRODUCIBILITY.md`](REPRODUCIBILITY.md)。
+其中第三项会重新解析公开的 Vivado/XSim 证据，核对资源、时序、投票网表、功耗
+和准确率，再生成唯一数值台账。
 
-## 功耗口径
+## Vivado 复现
 
-历史 0.268 W 是 Vivado 对完整 routed design（含 PLL）的 total on-chip power
-估算，不是板级实测，也不是 workload-averaged power。报告未使用 VCD/SAIF，采用
-vectorless/default activity，置信度为 Low；其中 dynamic 为 0.162 W，device
-static 为 0.106 W。干净重跑得到 0.265 W，其中 dynamic 为 0.160 W、device
-static 为 0.105 W；该 3 mW 差异被如实保留，没有人为调整。论文中的 0.302 W
-是单独保留的保守比较值，不能与 Vivado 重跑值混写、取平均或互相替换。
+在 Windows `PATH` 中提供指定版本 Vivado 后，从 fresh clone 根目录运行：
 
-## 已知限制
+```powershell
+PowerShell -ExecutionPolicy Bypass -File fpga/scripts/run_all.ps1
+```
 
-- 原始数据集、与当前导出参数严格匹配的训练 checkpoint，以及历史
-  Python/PyTorch/CUDA 精确环境未能形成可核验的公开包，因此不宣称完整复现训练。
-- 本仓库采用 MIT 许可证；原 CNN2D 仓库的 MIT 声明已原样保留。
-- 自定义量化实现及其 QAT 调度脚本不进入公开仓库；仅发布网络定义、已导出的硬件
-  参数和独立验证脚本。
-- 本次按 accelerator-core 范围发布，不宣称板级引脚约束或可直接下载的 bitstream；
-  NSTD-1、UCIO-1 和 TIMING-18 仍原样保留在实现报告中。
+脚本依次新建工程和 IP、执行 voter 单元 XSim、完整路径 XSim、clean synthesis、
+implementation、报告导出和 routed voter fan-in 审计。分步命令以及 CDD-only、
+CNN-only 的独立工程命令见 [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md)。
 
-项目联系：GitHub 用户 [`@zuoupup`](https://github.com/zuoupup)。
+## 准确率发布包
+
+[`algorithm/evaluation/`](algorithm/evaluation/) 提供 FP32、per-channel A8/W8、
+per-channel A8/W4、per-tensor A8/W8、per-tensor A8/W4 五个冻结 checkpoint，
+1,388 条测试清单、预测 CSV、推理重建代码和独立指标核验脚本。实际部署采用
+per-output-channel 权重量化；per-tensor 仅为消融。
+
+雷达数据集本体不上传。因此，公开材料可以完整复核 prediction-to-metric；若要从
+checkpoint 重新产生 prediction，需由使用者按测试清单中的相对路径提供数据集。
+测试清单是词典序而非重建的真实时间序列，所以论文将结果准确命名为
+**test-list-stream voted accuracy**。
+
+## 报告与归档
+
+- `reports/golden_vivado_2025.1/`：完整、CDD-only 和 CNN-only 的脱敏报告；
+- `reports/manuscript_basis/`：投票审计、重建报告、功耗边界和唯一数值台账；
+- `archive/RADAR_FPGA_Vivado2018/`：原 Vivado 2018.3、
+  `xc7vx485tffg1157-1` 工程，仅供历史追溯。
+
+每个报告目录的 `REPORT_PROVENANCE.sha256` 同时记录本地 raw report 和公开脱敏
+副本的哈希。当前 2025.1 的 DCP、SDF、生成网表、Vivado cache、波形、bitstream
+和数据集均不进入 Git；只有明确标注的 2018.3 历史归档保留了当时的 routed DCP
+作为来源证据。项目采用 MIT 许可证。

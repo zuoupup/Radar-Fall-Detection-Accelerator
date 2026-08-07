@@ -1,51 +1,55 @@
 # FPGA Artifacts
 
-## Target
-
-| Property | Value |
+| Property | Gold value |
 |---|---|
-| Vivado | v2025.1 build 6140274 |
-| Board | ZC702 (`xilinx.com:zc702:part0:1.4`) |
-| FPGA | `xc7z020clg484-1` |
+| Vivado | 2025.1 SW build 6140274, IP build 6138677 |
+| Board/device | ZC702 / `xc7z020clg484-1` |
 | Top | `CNN_top` |
-| Simulation top | `tb_fullpath_latency_aligned` |
-| PLL | 100 MHz input, 100 MHz output |
+| Clock | 100-MHz input -> PLL -> 100-MHz accelerator clock |
+| Final outputs | registered `fall_alarm`, `fall_alarm_valid` from `u_output_voter` |
 
 ## Directory map
 
-- `rtl/`: synthesizable accelerator RTL.
-- `tb/`: full-path regression and portable IP behavioral models.
-- `constraints/`: core clock constraint placeholder; no invented board pins.
-- `mem/`: ROM COE files for Vivado and equivalent MEM files for portable sim.
-- `scripts/create_project.tcl`: recreates the project and Xilinx IP.
-- `scripts/run_vivado_simulation.tcl`: launches the full-path XSim regression.
-- `scripts/run_implementation.tcl`: clean synthesis, implementation, strict
-  timing/DRC/methodology checks, and report export.
-- `scripts/run_all.ps1`: one-command Windows publication-gate runner.
-- `scripts/run_portable_sim.sh`: tested Icarus regression.
+- `rtl/`: synthesizable CDD, Light-STNet, output voter, and standalone tops.
+- `tb/`: complete-path, voter, CDD-only, and CNN-only behavioral regressions.
+- `constraints/`: core clock constraint; no invented board pins/I/O delays.
+- `mem/`: deployed ROM COE/MEM images.
+- `scripts/create_project.tcl`: clean voting-complete project and IP generation.
+- `scripts/run_voter_simulation.tcl`: deterministic 4,363-vector unit test.
+- `scripts/run_vivado_simulation.tcl`: CDD -> CNN -> voter XSim regression.
+- `scripts/run_implementation.tcl`: strict synthesis/implementation/report gate.
+- `scripts/audit_voter_netlist.tcl`: routed voter presence and output-fan-in audit.
+- `scripts/run_all.ps1`: complete release gate.
+- `scripts/run_stage_all.ps1`: independent CDD-only or CNN-only build.
 
-## Important IP correction
+## Voting interface
 
-`PINGPONG_RAM` must be 8 bits x 775 words. The source project's migrated 32 x
-128 configuration is incompatible with the RTL ports and produces `0x33`
-instead of the signed reference score `0xFA`. The repository Tcl generator uses
-the corrected configuration.
+`CNN2D` produces a signed 8-bit score and a valid pulse. `output_voter` maps a
+strictly positive score to fall, advances only on valid pulses, passes the
+first four raw decisions, then returns the 3-of-5 sliding majority. Its output
+is registered one 100-MHz cycle after the raw score. CDD-rejected windows do
+not inject negative samples; they create no valid update.
 
-## Clean rebuild result
+## Clean result
 
-The 2026-08-03 Vivado 2025.1 rebuild passes XSim and internal post-route
-setup/hold/pulse-width timing. It uses 6,471 LUTs, 6,092 flip-flops, 7.5 BRAM
-tiles, seven DSP blocks, and one PLL. Vectorless `report_power` gives 0.265 W
-total (0.160 W dynamic and 0.105 W device static), including 0.103 W for the
-PLL. This is the selected accelerator-core release result.
+The voting-inclusive build passes full-path XSim, routed voter connectivity,
+internal timing at 100 MHz, and route checks. It uses 6,460 LUTs, 6,101 FFs,
+7.5 BRAM tiles, seven DSPs, and one PLL. The voter itself is retained as 4 LUTs
+and 9 FFs. The Low-confidence default-vectorless power result is 0.265 W total,
+0.159 W dynamic, and 0.105 W static.
 
-## Board integration
+## Standalone source boundaries
 
-This is currently an accelerator-core top, not a ready-to-program ZC702 board
-wrapper. `clk`, `rst_n`, the streaming data ports, and valid signals require
-authoritative LOC, IOSTANDARD, and interface-delay constraints before bitstream
-generation. The scripts do not suppress NSTD-1 or UCIO-1.
+`rtl/standalone/cdd_only_top.v` is built with `bdd.v`, `frame_ctrl.v`, and
+`pixel_ctrl.v` only; no CNN or voter source is in that project. The CNN-only
+project excludes CDD and voter source and exposes an independent `cnn_start`.
+Both retain a PLL/reset boundary and have separate clean implementation
+reports. See [`REPRODUCIBILITY.md`](../REPRODUCIBILITY.md).
 
-See the root [`REPRODUCIBILITY.md`](../REPRODUCIBILITY.md) for commands and the
-root [`AUDIT_REPORT.md`](../AUDIT_REPORT.md) for the historical 0.268/0.269 W
-and selected clean 0.265 W evidence boundaries.
+## IP and board limits
+
+The Ping-Pong RAM is 8x775, matching RTL addresses 0--774. The historical
+32x128 migration is incorrect and not used. The release is an accelerator core,
+not a safe ZC702 board wrapper: LOC, IOSTANDARD, and external I/O delays require
+authoritative integration information. NSTD-1/UCIO-1/TIMING-18 are retained,
+and no bitstream is claimed.

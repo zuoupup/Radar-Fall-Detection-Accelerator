@@ -9,9 +9,16 @@ if {[info exists ::env(RADAR_BUILD_DIR)]} {
 }
 set project_file [file join $build_root ZC702_RADAR ZC702_RADAR.xpr]
 set input_file   [file join $repo_root examples sample_input full_path_16x62x50_u8.txt]
-set event_file   [file join $repo_root reports rebuild vivado_fullpath_events.csv]
+if {[info exists ::env(RADAR_EVENT_FILE)]} {
+    set event_file [file normalize $::env(RADAR_EVENT_FILE)]
+} else {
+    set event_file [file join $repo_root reports rebuild vivado_fullpath_events.csv]
+}
+file mkdir [file dirname $event_file]
 
 open_project $project_file
+set_property top tb_fullpath_latency_aligned [get_filesets sim_1]
+update_compile_order -fileset sim_1
 set xsim_plusargs [join [list \
     -testplusarg "INPUT_FILE=$input_file" \
     -testplusarg "EVENT_FILE=$event_file"] " "]

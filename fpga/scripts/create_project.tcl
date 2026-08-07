@@ -4,6 +4,13 @@
 
 set script_dir [file dirname [file normalize [info script]]]
 set repo_root  [file normalize [file join $script_dir ../..]]
+set required_version "Vivado v2025.1"
+set required_build "SW Build 6140274"
+set installed_version [version]
+if {[string first $required_version $installed_version] < 0 ||
+    [string first $required_build $installed_version] < 0} {
+    error "Gold rebuild requires Vivado 2025.1 SW Build 6140274; installed version is:\n$installed_version"
+}
 if {[info exists ::env(RADAR_BUILD_DIR)]} {
     set build_root [file normalize $::env(RADAR_BUILD_DIR)]
 } else {
@@ -28,8 +35,11 @@ if {[llength $rtl_files] == 0} {
 }
 add_files -norecurse $rtl_files
 add_files -fileset constrs_1 -norecurse [file join $repo_root fpga constraints CNN_top_core.xdc]
-add_files -fileset sim_1 -norecurse [file join $repo_root fpga tb tb_fullpath_latency_aligned.sv]
-set_property file_type SystemVerilog [get_files tb_fullpath_latency_aligned.sv]
+set simulation_files [list \
+    [file join $repo_root fpga tb tb_fullpath_latency_aligned.sv] \
+    [file join $repo_root fpga tb tb_output_voter.sv]]
+add_files -fileset sim_1 -norecurse $simulation_files
+set_property file_type SystemVerilog [get_files {tb_fullpath_latency_aligned.sv tb_output_voter.sv}]
 set_property top CNN_top [get_filesets sources_1]
 set_property top tb_fullpath_latency_aligned [get_filesets sim_1]
 

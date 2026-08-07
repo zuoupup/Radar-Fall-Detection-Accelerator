@@ -1,0 +1,5 @@
+top=cdd_only_top
+fpga/rtl/bdd.v
+fpga/rtl/frame_ctrl.v
+fpga/rtl/pixel_ctrl.v
+fpga/rtl/standalone/cdd_only_top.v

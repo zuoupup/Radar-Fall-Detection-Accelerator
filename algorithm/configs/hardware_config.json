@@ -19,6 +19,7 @@
     "activation_bits": 8,
     "weight_bits": 4,
     "weight_signed": true,
+    "weight_scale_granularity": "per_output_channel",
     "fused_bias_bits": 12,
     "scale_shift_bits": 3,
     "fused_hardware_parameter_count": 4033
@@ -30,5 +31,15 @@
     "pingpong_bank": {"width_bits": 8, "depth_words": 775},
     "temporal_ram_banks": 2,
     "temporal_ram": {"width_bits": 32, "depth_words": 128}
+  },
+  "output_voter": {
+    "input": "signed_int8_score",
+    "raw_fall_rule": "score_strictly_greater_than_zero",
+    "window_valid_outputs": 5,
+    "fall_threshold": 3,
+    "warmup": "raw_first_four",
+    "invalid_gap_action": "hold",
+    "reset": "clear_history_count_alarm_and_valid",
+    "registered_update_cycles": 1
   }
 }

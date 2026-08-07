@@ -86,20 +86,27 @@ def verify_events(path):
         rows = list(csv.DictReader(stream))
     triggers = [row for row in rows if row["event"] == "CDD_TRIGGER"]
     outputs = [row for row in rows if row["event"] == "CNN_OUTPUT"]
+    votes = [row for row in rows if row["event"] == "VOTE_OUTPUT"]
     passes = [row for row in rows if row["event"] == "TEST_PASS"]
     states = {row["top_state"] for row in rows if row["event"] == "STATE"}
     expected_states = {"{:09b}".format(1 << index) for index in range(1, 9)}
-    if len(triggers) != 1 or len(outputs) != 1 or len(passes) != 1:
+    if len(triggers) != 1 or len(outputs) != 1 or len(votes) != 1 or len(passes) != 1:
         raise SystemExit(
-            "event regression counts are trigger/output/pass={}/{}/{}".format(
-                len(triggers), len(outputs), len(passes)
+            "event regression counts are trigger/raw/vote/pass={}/{}/{}/{}".format(
+                len(triggers), len(outputs), len(votes), len(passes)
             )
         )
-    if int(outputs[0]["dout"]) != 0xFA:
-        raise SystemExit("RTL output is not 8'hFA")
+    if int(outputs[0]["nn_score"]) != -6:
+        raise SystemExit("RTL raw signed NN score is not -6 / 8'hFA")
+    if int(votes[0]["fall_alarm"]) != 0:
+        raise SystemExit("RTL voter did not classify signed -6 as non-fall")
     if not expected_states.issubset(states):
         raise SystemExit("not all Light-STNet states were observed")
-    return triggers[0]["time_ps"], outputs[0]["time_ps"]
+    return (
+        triggers[0]["time_ps"],
+        outputs[0]["time_ps"],
+        votes[0]["time_ps"],
+    )
 
 
 def main():
@@ -109,7 +116,7 @@ def main():
     parser.add_argument(
         "--events",
         type=Path,
-        default=repo_root / "reports" / "rebuild" / "portable_fullpath_events.csv",
+        default=repo_root / "reports" / "rebuild" / "vivado_fullpath_events.csv",
     )
     args = parser.parse_args()
     sample_path = repo_root / "examples" / "sample_input" / "full_path_16x62x50_u8.txt"
@@ -130,7 +137,7 @@ def main():
     samples = integral_numbers(sample_path)
     _, minimum, maximum = verify_cdd(samples)
     accumulator, scale, quantized, floating = verify_nn_reference(parameters)
-    trigger_time, output_time = verify_events(args.events)
+    trigger_time, raw_output_time, vote_output_time = verify_events(args.events)
 
     min_centroid = float(minimum[2]) / minimum[1]
     max_centroid = float(maximum[2]) / maximum[1]
@@ -141,8 +148,13 @@ def main():
         )
     )
     print(
-        "PASS: NN accumulator={} scale={} signed_score={} rtl_hex=FA float_reference={} output_time_ps={}".format(
-            accumulator, scale, quantized, floating, output_time
+        "PASS: NN accumulator={} scale={} signed_score={} rtl_hex=FA float_reference={} raw_output_time_ps={}".format(
+            accumulator, scale, quantized, floating, raw_output_time
+        )
+    )
+    print(
+        "PASS: voter signed_score=-6 fall_alarm=0 vote_output_time_ps={} update_latency_ps={}".format(
+            vote_output_time, int(vote_output_time) - int(raw_output_time)
         )
     )
 

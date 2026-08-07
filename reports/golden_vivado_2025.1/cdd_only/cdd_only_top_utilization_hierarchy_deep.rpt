@@ -1,0 +1,35 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2025.1 (win64) Build 6140274 Thu May 22 00:12:29 MDT 2025
+| Date         : Fri Aug  7 20:09:52 2026
+| Host             : redacted for public release
+| Command      : report_utilization -hierarchical -hierarchical_depth 12 -file reports/golden_vivado_2025.1/cdd_only/cdd_only_top_utilization_hierarchy_deep.rpt
+| Design       : cdd_only_top
+| Device       : xc7z020clg484-1
+| Speed File   : -1
+| Design State : Physopt postRoute
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Utilization Design Information
+
+Table of Contents
+-----------------
+1. Utilization by Hierarchy
+
+1. Utilization by Hierarchy
+---------------------------
+
++-------------------------+------------+------------+------------+---------+------+-----+--------+--------+------------+
+|         Instance        |   Module   | Total LUTs | Logic LUTs | LUTRAMs | SRLs | FFs | RAMB36 | RAMB18 | DSP Blocks |
++-------------------------+------------+------------+------------+---------+------+-----+--------+--------+------------+
+| cdd_only_top            |      (top) |        264 |        264 |       0 |    0 | 174 |      0 |      0 |          7 |
+|   (cdd_only_top)        |      (top) |          1 |          1 |       0 |    0 |   5 |      0 |      0 |          0 |
+|   u_bdd                 |        bdd |        263 |        263 |       0 |    0 | 169 |      0 |      0 |          7 |
+|     (u_bdd)             |        bdd |        141 |        141 |       0 |    0 |  83 |      0 |      0 |          7 |
+|     inst_frame_ctrl     | frame_ctrl |        122 |        122 |       0 |    0 |  86 |      0 |      0 |          0 |
+|       (inst_frame_ctrl) | frame_ctrl |         45 |         45 |       0 |    0 |  67 |      0 |      0 |          0 |
+|       inst_pixel_ctrl   | pixel_ctrl |         78 |         78 |       0 |    0 |  19 |      0 |      0 |          0 |
++-------------------------+------------+------------+------------+---------+------+-----+--------+--------+------------+
+* Note: The sum of lower-level cells may be larger than their parent cells total, due to cross-hierarchy LUT combining
+
+

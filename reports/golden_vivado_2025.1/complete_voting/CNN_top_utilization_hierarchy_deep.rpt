@@ -1,0 +1,66 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2025.1 (win64) Build 6140274 Thu May 22 00:12:29 MDT 2025
+| Date         : Fri Aug  7 19:59:39 2026
+| Host             : redacted for public release
+| Command      : report_utilization -hierarchical -hierarchical_depth 12 -file reports/golden_vivado_2025.1/complete_voting/CNN_top_utilization_hierarchy_deep.rpt
+| Design       : CNN_top
+| Device       : xc7z020clg484-1
+| Speed File   : -1
+| Design State : Physopt postRoute
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Utilization Design Information
+
+Table of Contents
+-----------------
+1. Utilization by Hierarchy
+
+1. Utilization by Hierarchy
+---------------------------
+
++--------------------------------------+--------------------+------------+------------+---------+------+------+--------+--------+------------+
+|               Instance               |       Module       | Total LUTs | Logic LUTs | LUTRAMs | SRLs |  FFs | RAMB36 | RAMB18 | DSP Blocks |
++--------------------------------------+--------------------+------------+------------+---------+------+------+--------+--------+------------+
+| CNN_top                              |              (top) |       6460 |       6460 |       0 |    0 | 6101 |      2 |     11 |          7 |
+|   (CNN_top)                          |              (top) |          1 |          1 |       0 |    0 |    6 |      0 |      0 |          0 |
+|   u_CNN2D                            |              CNN2D |       6191 |       6191 |       0 |    0 | 5917 |      2 |     11 |          0 |
+|     u_scale_relu_layer               |   scale_relu_layer |        202 |        202 |       0 |    0 |   61 |      0 |      0 |          0 |
+|       (u_scale_relu_layer)           |   scale_relu_layer |          3 |          3 |       0 |    0 |   61 |      0 |      0 |          0 |
+|       scale_4channel[0].u_scale_relu |         scale_relu |         68 |         68 |       0 |    0 |    0 |      0 |      0 |          0 |
+|     (u_CONV1D_RAM_CTRL)              |    CONV1D_RAM_CTRL |        249 |        249 |       0 |    0 |  254 |      0 |      0 |          0 |
+|     u_CTRL                           |               CTRL |       2687 |       2687 |       0 |    0 |  197 |      0 |      0 |          0 |
+|     u_DATA_FLOW                      |          DATA_FLOW |         72 |         72 |       0 |    0 |  176 |      0 |      0 |          0 |
+|     u_FC                             |                 FC |         73 |         73 |       0 |    0 |  519 |      0 |      0 |          0 |
+|     u_avg_pool                       |           avg_pool |        159 |        159 |       0 |    0 |   78 |      0 |      0 |          0 |
+|       u_avg_5_0                      |              avg_5 |         58 |         58 |       0 |    0 |   26 |      0 |      0 |          0 |
+|       u_avg_5_1                      |           avg_5_46 |         58 |         58 |       0 |    0 |   26 |      0 |      0 |          0 |
+|     u_conv1D_data_select             | conv1D_data_select |          6 |          6 |       0 |    0 |  103 |      0 |      0 |          0 |
+|     u_conv_layer                     |         conv_layer |        591 |        591 |       0 |    0 |  301 |      0 |      0 |          0 |
+|       gen_conv_ch[3].u_PE            |              PE_10 |        107 |        107 |       0 |    0 |   73 |      0 |      0 |          0 |
+|         (gen_conv_ch[3].u_PE)        |              PE_10 |         26 |         26 |       0 |    0 |   73 |      0 |      0 |          0 |
+|       gen_conv_ch[0].u_PE            |                 PE |        153 |        153 |       0 |    0 |   76 |      0 |      0 |          0 |
+|         (gen_conv_ch[0].u_PE)        |                 PE |         57 |         57 |       0 |    0 |   76 |      0 |      0 |          0 |
+|       gen_conv_ch[1].u_PE            |               PE_8 |        139 |        139 |       0 |    0 |   76 |      0 |      0 |          0 |
+|         (gen_conv_ch[1].u_PE)        |               PE_8 |         43 |         43 |       0 |    0 |   76 |      0 |      0 |          0 |
+|       gen_conv_ch[2].u_PE            |               PE_9 |        192 |        192 |       0 |    0 |   76 |      0 |      0 |          0 |
+|         (gen_conv_ch[2].u_PE)        |               PE_9 |         96 |         96 |       0 |    0 |   76 |      0 |      0 |          0 |
+|     u_data_select                    |        DATA_SELECT |       1855 |       1855 |       0 |    0 | 3343 |      0 |      0 |          0 |
+|       u_window50_ch0                 |          WINDOW_50 |        599 |        599 |       0 |    0 | 1277 |      0 |      0 |          0 |
+|       u_window25_ch1                 |          WINDOW_25 |        341 |        341 |       0 |    0 |  674 |      0 |      0 |          0 |
+|       u_window25_ch2                 |        WINDOW_25_6 |        341 |        341 |       0 |    0 |  674 |      0 |      0 |          0 |
+|       u_window25_ch3                 |        WINDOW_25_7 |        534 |        534 |       0 |    0 |  674 |      0 |      0 |          0 |
+|     u_maxpool_layer                  |      maxpool_layer |        440 |        440 |       0 |    0 |  881 |      0 |      0 |          0 |
+|       gen_ch[0].u_maxpool            |            maxpool |        111 |        111 |       0 |    0 |  221 |      0 |      0 |          0 |
+|       gen_ch[1].u_maxpool            |          maxpool_3 |        110 |        110 |       0 |    0 |  220 |      0 |      0 |          0 |
+|       gen_ch[2].u_maxpool            |          maxpool_4 |        110 |        110 |       0 |    0 |  220 |      0 |      0 |          0 |
+|       gen_ch[3].u_maxpool            |          maxpool_5 |        110 |        110 |       0 |    0 |  220 |      0 |      0 |          0 |
+|   u_bdd                              |                bdd |        264 |        264 |       0 |    0 |  169 |      0 |      0 |          7 |
+|     (u_bdd)                          |                bdd |        142 |        142 |       0 |    0 |   83 |      0 |      0 |          7 |
+|     inst_frame_ctrl                  |         frame_ctrl |        122 |        122 |       0 |    0 |   86 |      0 |      0 |          0 |
+|       (inst_frame_ctrl)              |         frame_ctrl |         45 |         45 |       0 |    0 |   67 |      0 |      0 |          0 |
+|       inst_pixel_ctrl                |         pixel_ctrl |         77 |         77 |       0 |    0 |   19 |      0 |      0 |          0 |
++--------------------------------------+--------------------+------------+------------+---------+------+------+--------+--------+------------+
+* Note: The sum of lower-level cells may be larger than their parent cells total, due to cross-hierarchy LUT combining
+
+

@@ -1,0 +1,23 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+-------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2025.1 (win64) Build 6140274 Thu May 22 00:12:29 MDT 2025
+| Date         : Fri Aug  7 19:59:45 2026
+| Host             : redacted for public release
+| Command      : report_clock_interaction -file reports/golden_vivado_2025.1/complete_voting/CNN_top_clock_interaction_postroute_physopt.rpt
+| Design       : CNN_top
+| Device       : 7z020-clg484
+| Speed File   : -1  PRODUCTION 1.12 2019-11-22
+| Design State : Physopt postRoute
+-------------------------------------------------------------------------------------------------------------------------------------------------
+
+Clock Interaction Report
+
+Clock Interaction Table
+-----------------------
+
+                                        WNS                            TNS Failing  TNS Total    WNS Path         Clock-Pair           Inter-Clock
+From Clock          To Clock            Clock Edges  WNS(ns)  TNS(ns)    Endpoints    Endpoints  Requirement(ns)  Classification       Constraints
+------------------  ------------------  -----------  -------  -------  -----------  -----------  ---------------  -------------------  -----------
+clk_out1_clk_wiz_0  clk_out1_clk_wiz_0  rise - rise     0.03     0.00            0        17553            10.00  Clean                Timed
+
+

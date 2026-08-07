@@ -1,10 +1,7 @@
 # Original Vivado 2018.3 project archive
 
-This directory is a curated archival copy of the earlier desktop project:
-
-```text
-C:\Users\10549\Desktop\RADAR_FPGA_Vivado2018\CNN2D
-```
+This directory is a curated archival copy of the earlier desktop project
+`RADAR_FPGA_Vivado2018/CNN2D`.
 
 It is **the original Vivado 2018.3 project targeting
 `xc7vx485tffg1157-1`**.  Open
@@ -25,8 +22,8 @@ The retained 2018.3 routed reports identify `CNN_top` on
 
 The 0.302 W value is a Low-confidence, vectorless Vivado estimate with no
 VCD/SAIF activity file.  It is historical evidence, not a board measurement,
-and must not replace or be averaged with the repository's selected corrected
-Vivado 2025.1 cascaded baseline of **0.265 W**.
+and must not replace or be averaged with the repository's voting-complete
+Vivado 2025.1/ZC702 gold result of **0.265 W**.
 
 Primary evidence:
 
@@ -50,10 +47,15 @@ interactive report files, and checkpoints.  The nested `.git`, local
 excluded because they are machine-local or reproducible and would expand the
 archive from about 303 MB to little benefit.
 
+For safe public redistribution, the XPR's single original desktop `Path`
+attribute was changed to the equivalent relocatable `$PPRDIR/CNN2D.xpr`.
+No source, device, constraint, IP setting, report, or checkpoint content was
+changed.
+
 Key SHA-256 values:
 
 ```text
-86a8a7c1b22a0db30d287353ebc5be287ca4cef32ee44d6d4312ad5809bdaecd  CNN2D/CNN2D.xpr
+acbf6095095a91df78b1c14d3a232b03a95cc3856a8ecc0e7a9946becc7e9cc2  CNN2D/CNN2D.xpr
 3aec4a1a3d8237bcb8289f81fb87dc095cf68959541b8520f65d8dee974b3770  CNN2D/CNN2D.runs/impl_1/CNN_top_power_routed.rpt
 b3477c5e9eaddd64574fc7e725387388074808a28309f2309a6fbe096050b967  CNN2D/CNN2D.runs/impl_1/CNN_top_timing_summary_routed.rpt
 f6f8dcf7c48c511c35eda26e48bc73a854d886e5cebf6bb5f5c1d6aa98661b1c  CNN2D/CNN2D.runs/impl_1/CNN_top_routed.dcp

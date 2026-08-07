@@ -1,173 +1,139 @@
 # Radar Fall-Detection Accelerator
 
-> **Release v1.0.0.** The corrected accelerator core passes XSim and internal
-> post-route timing and reports 0.265 W. Board I/O constraints and a bitstream
-> are explicitly outside this release scope.
+This is the voting-complete artifact for *A Robust Radar Accelerator for
+Continuous Fall Detection via Centroid-Guided Activation and Per-Channel
+Quantized Spatio-Temporal CNN*. The current gold design is a clean Vivado
+2025.1 implementation for the ZC702 (`xc7z020clg484-1`) at 100 MHz. It includes
+the CDD front end, Light-STNet, and the registered sliding 3-of-5 output voter
+described in the revised manuscript.
 
-This repository stages the algorithm-to-RTL artifacts for a two-stage,
-continuous radar fall-detection accelerator. A centroid-displacement detector
-(CDD) filters incoming radar range-Doppler maps (RDMs) and conditionally starts
-the group-wise quantized Light-STNet engine.
+The historical Vivado 2018.3/Virtex-7 project is retained under
+[`archive/RADAR_FPGA_Vivado2018/`](archive/RADAR_FPGA_Vivado2018/) only for
+traceability. It is not the source of any revised-manuscript FPGA result.
 
-It is the companion artifact for the manuscript *A Robust Radar
-Accelerator for Continuous Fall Detection via Centroid-Guided Activation and
-Group-wise Quantized Spatio-Temporal CNN*. The owner has approved public release
-during the manuscript review period.
+## Gold result
 
-## Verified status
+| Item | Voting-complete result |
+|---|---:|
+| Tool / target | Vivado 2025.1 build 6140274 / ZC702 / `xc7z020clg484-1` |
+| Clock | 100 MHz, 100-MHz input-to-output PLL |
+| Resources | 6,460 LUT; 6,101 FF; 7.5 BRAM tiles; 7 DSP; 1 PLL |
+| Routed timing | WNS +0.034 ns; WHS +0.048 ns; WPWS +3.000 ns; zero failing endpoints |
+| Full-path latency | 2.770680 ms per 16-RDM decision, including the voter update |
+| Full-path power | 0.265 W total = 0.159 W dynamic + 0.105 W device static |
+| Full-path total energy | 45.89 uJ/RDM |
+| Workload average | 23.14 uJ/RDM at `p=3439/8055` |
+| Deployed accuracy | 99.78% test-list-stream voted accuracy, A8/W4 per-channel |
 
-| Item | Status | Evidence |
-|---|---|---|
-| Portable CDD-to-NN regression | Pass | One CDD trigger, all Light-STNet states, signed int8 result `-6` (`0xFA`), 2.77084 ms full valid-processing interval; see [`portable_fullpath.log`](reports/rebuild/portable_fullpath.log) |
-| Hardware parameter packing | Pass | Generated ROM images are byte-identical to the staged deployed images |
-| Corrected Ping-Pong RAM | Functionally verified | 8-bit data, 775 words (addresses 0--774), matching the RTL address range and the earlier CNN2D IP configuration |
-| Clean XSim regression of corrected source | Pass | One trigger, all states, output `0xFA`; CDD/NN/full intervals 0.465031/2.305620/2.770671 ms |
-| Clean corrected-source internal timing | Pass | Setup WNS/TNS 0.000/0.000 ns; hold WHS 0.021 ns; pulse WPWS 3.000 ns; zero failing endpoints |
-| Selected timing/power evidence | Pass | 0.265 W total, 0.160 W dynamic, 0.105 W static; Low-confidence vectorless estimate including 0.103 W PLL; see [`golden_vivado_2025.1`](reports/golden_vivado_2025.1/) |
-| Board bitstream | Out of scope | This release is an accelerator core; top-level LOC/IOSTANDARD and external I/O-delay constraints are intentionally not claimed |
+The power result is a Vivado post-route, default-vectorless estimate with no
+VCD/SAIF and **Low** confidence. It is total on-chip power, not board-measured
+power. Board LOC/IOSTANDARD and external I/O-delay constraints are not
+available; NSTD-1, UCIO-1, and TIMING-18 are retained in the reports, and this
+accelerator-core release does not claim a bitstream.
 
-The source-audit artifacts deliberately preserve two non-golden historical
-checkpoints:
+## Voting contract
 
-- The routed checkpoint reports **0.268 W**, but setup timing fails
-  (`WNS = -0.625 ns`, `TNS = -19.583 ns`, 121 failing endpoints).
-- Post-route physical optimization closes the same design at
-  `WNS = 0.004 ns`, `TNS = 0`, `WHS = 0.055 ns`, `THS = 0`,
-  `WPWS = 3.000 ns`, and `TPWS = 0`, but reports **0.269 W**.
-- Both historical checkpoints used the incorrectly migrated 32-bit x 128-word
-  `PINGPONG_RAM`; neither certifies the corrected source in this directory.
+Each valid signed 8-bit NN score produces a raw fall bit (`score > 0`). Only
+valid NN outputs update the history. The first four valid decisions pass
+through raw; from the fifth onward, `fall_alarm` is asserted when at least
+three of the newest five decisions are fall. Invalid gaps and CDD-rejected
+windows do not advance the voter. Reset clears its history and output.
 
-The selected clean corrected-source run uses 8-bit x 775-word `PINGPONG_RAM`,
-closes internal timing, and reports **0.265 W**. NSTD-1, UCIO-1, and TIMING-18
-remain visible in the reports as expected accelerator-core interface notices;
-their severities were not downgraded.
+The voter is instantiated as `CNN_top/u_output_voter`, survives routed
+implementation as 4 LUTs and 9 FFs, and drives both final top-level outputs.
+The public unit test matches 4,363/4,363 deterministic and randomized cycles.
 
-Accordingly, **0.268 W is not presented here as a verified golden result**.
-See [`AUDIT_REPORT.md`](AUDIT_REPORT.md) for the full evidence chain.
+## Independently implemented stage boundaries
 
-## Architecture and input convention
+The standalone designs remove the other algorithmic stages; they do not merely
+disable them. Each retains its own PLL and reset synchronizer so it remains an
+independently runnable design with the same 100-MHz clock-management boundary.
 
-One accelerator decision consumes 16 single-stream RDM frames. Each frame is
-62 rows x 50 columns of unsigned 8-bit samples. The CDD uses an amplitude
-threshold of 85, requires at least 100 active bins per valid frame, and triggers
-when the ordered centroid displacement is strictly greater than 7 range bins.
-Only a triggered window is replayed to Light-STNet.
+| Boundary | Included logic | Power (total/dynamic/static) | Latency | Total energy |
+|---|---|---:|---:|---:|
+| CDD-only | PLL + CDD; no CNN/voter | 0.213/0.107/0.106 W | 465.030 us | 6.19 uJ/RDM |
+| CNN-only | PLL + CNN; no CDD/voter | 0.269/0.163/0.106 W | 2.305620 ms | 38.76 uJ/RDM |
+| Full accepted | PLL + CDD + CNN + voter | 0.265/0.159/0.105 W | 2.770680 ms | 45.89 uJ/RDM |
 
-The network channel configuration is `[[1, 4, 8, 16, 32], [32, 32, 32]]`.
-The staged hardware parameters use 8-bit activations, signed 4-bit weights,
-12-bit signed fused biases, and power-of-two post-layer scales represented by
-3-bit right shifts. More detail is in
-[`docs/architecture.md`](docs/architecture.md).
+Standalone totals are not additive because adding them would duplicate PLL and
+static power. The hierarchy value `u_bdd = 0.004 W` is not standalone CDD
+power. See the [boundary definition](reports/manuscript_basis/POWER_ENERGY_BOUNDARY_DEFINITION.md)
+and [calculation ledger](reports/manuscript_basis/CALCULATION_LEDGER.md).
 
-## Repository layout
+## Quick self-contained checks
 
-- `algorithm/`: network definition, exported hardware parameters, packer, and
-  independent result checker; the custom quantization implementation is not
-  included.
-- `fpga/`: Verilog RTL, full-path testbench, constraints, memory images, and
-  relative-path Vivado Tcl scripts.
-- `examples/`: the cleared 16-frame regression vector.
-- `reports/source_audit/`: historical reports retained as non-golden evidence.
-- `reports/rebuild/`: local regression and clean-rebuild output.
-- `reports/golden_vivado_2025.1/`: publishable timing, power, utilization,
-  routing, DRC/methodology, and internal-coverage reports.
-- `archive/RADAR_FPGA_Vivado2018/`: curated copy of the original Vivado
-  2018.3 project targeting `xc7vx485tffg1157-1`; its historical 0.302 W
-  report is explicitly separate from the 0.265 W release baseline.
-- `licenses/`: preserved license text from the earlier CNN2D source repository.
-
-## Environment record
-
-| Component | Version/status |
-|---|---|
-| Portable reference checks | Python 3.6.8, verified |
-| Portable RTL simulation | Icarus Verilog 12.0, verified |
-| FPGA implementation target | Vivado v2025.1 win64 build 6140274; clean staging rebuild completed 2026-08-03 |
-| FPGA target | ZC702, `xc7z020clg484-1` |
-| PyTorch / NumPy / CUDA / cuDNN | Exact historical versions not verified |
-
-## Reproduce the verified functional regression
-
-The tested portable flow used Python 3.6.8 and Icarus Verilog 12.0. It requires
-no Python packages beyond the standard library:
+The voting vector generator and frozen metric audit use only the Python
+standard library:
 
 ```bash
-IVERILOG=/path/to/iverilog VVP=/path/to/vvp \
-  bash fpga/scripts/run_portable_sim.sh
+python algorithm/scripts/voting_reference.py \
+  --output examples/voting/voting_vectors.txt \
+  --seed 260807 --random-cycles 4096
+python algorithm/evaluation/verify_frozen_metrics.py
+python reports/manuscript_basis/build_numeric_ledger.py
 ```
 
-The script regenerates the ROMs, runs the full CDD -> trigger -> Light-STNet
-simulation, and checks the hashes, CDD decision, layer traversal, and final
-output. Expected terminal markers include:
+The last command reparses the released Vivado reports and XSim event files,
+checks the expected resource/timing/voter values, and regenerates the numeric
+ground truth and calculation ledger.
 
-```text
-TEST_PASS latency_aligned triggers=1 output_hex=fa state_seen=111111111
-PASS: NN accumulator=-46 scale=0.125 signed_score=-6 rtl_hex=FA
-```
+## Vivado 2025.1 reproduction
 
-## Rebuild in Vivado 2025.1
+With Vivado 2025.1 build 6140274 on the Windows `PATH`, run from a fresh clone:
 
-The following commands were used for the clean Windows Vivado rebuild and can
-be rerun with `vivado` on `PATH`:
-
-```text
+```powershell
 PowerShell -ExecutionPolicy Bypass -File fpga/scripts/run_all.ps1
-
-# Or run each stage separately:
-vivado -mode batch -source fpga/scripts/create_project.tcl
-vivado -mode batch -source fpga/scripts/run_vivado_simulation.tcl
-vivado -mode batch -source fpga/scripts/run_implementation.tcl
 ```
 
-Use a new location by setting `RADAR_BUILD_DIR`. The project script creates the
-ZC702 project and all required IPs, including the PLL, from repository data.
-The implementation script exits nonzero for timing violations, uncovered
-internal timing endpoints, unexpected DRC/methodology errors or critical
-warnings, or a post-route-phys-opt total on-chip power value other than the
-selected 0.265 W. NSTD-1, UCIO-1, and the 19 expected TIMING-18 interface
-findings are recorded as accelerator-core scope notices rather than hidden.
+That command creates a new project, regenerates the Xilinx IP, runs the voter
+unit test and full-path XSim regression, performs clean synthesis and routed
+implementation, exports the reports, and audits the voter in the routed
+netlist. The equivalent stage-by-stage commands and standalone CDD/CNN flows
+are in [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md).
 
-The intended configuration is Vivado 2025.1 build 6140274,
-`xc7z020clg484-1`, board part `xilinx.com:zc702:part0:1.4`, top `CNN_top`, and a
-100 MHz PLL input/output clock. A board bitstream is intentionally not claimed:
-the accelerator-core interface still needs verified ZC702 pin, I/O-standard,
-and interface-delay constraints.
+Expected functional markers include:
 
-## Power boundary
+```text
+TEST_PASS output_voter vectors=4363
+TEST_PASS voting_fullpath triggers=1 raw_score=-6 raw_hex=fa alarm=0 state_seen=111111111
+IMPLEMENTATION_PASS
+VOTER_NETLIST_AUDIT_PASS
+```
 
-The historical 0.268 W number is a Vivado post-route **estimated total on-chip
-power**, not a board measurement and not workload-averaged energy. Its report
-uses vectorless/default activity (no VCD/SAIF), has Low confidence, and includes
-the PLL. Conditions are typical process, 25 C ambient, 250 LFM airflow, no heat
-sink, medium board, and the report's default device rail voltages. It consists
-of 0.162 W dynamic and 0.106 W device-static power.
+## Accuracy package
 
-The selected corrected-source implementation reports 0.265 W total on-chip power
-(0.160 W dynamic and 0.105 W device static) under the same general vectorless
-reporting boundary. It includes a 0.103 W PLL contribution. The earlier 0.268 W
-result remains historical evidence from a timing-failing, incorrectly migrated
-RAM configuration and is not substituted for the clean result.
+[`algorithm/evaluation/`](algorithm/evaluation/) contains the frozen FP32,
+per-channel A8/W8 and A8/W4, and per-tensor A8/W8 and A8/W4 checkpoints; the
+exact 1,388-entry test-list manifest; prediction CSVs; source reconstruction;
+and independent metric verification. The deployed mode uses per-output-channel
+weight quantization. The per-tensor rows are ablations.
 
-The manuscript's 0.302 W value is a separate conservative comparison value. It
-must not be substituted for, averaged with, or described as the same analysis
-as the clean Vivado rerun.
+The radar dataset is not redistributed. Consequently, the released CSVs make
+prediction-to-metric verification self-contained, while checkpoint-to-prediction
+replay requires the user to supply the dataset at the relative paths in the
+manifest. The list is lexicographically ordered, so the paper reports
+**test-list-stream voted accuracy**, not continuous-sequence event accuracy.
 
-## Algorithm and data limitations
+## Repository map
 
-The exported parameters and the staged sample are sufficient for the verified
-hardware regression. The original dataset, matching training checkpoint, and
-an exact historical Python/PyTorch/CUDA environment lock were not found in a
-publishable, verifiable form. The custom quantization/QAT implementation is
-intentionally excluded, and this repository does not claim full training
-reproduction. See [`algorithm/README.md`](algorithm/README.md).
+- `algorithm/evaluation/`: checkpoints, manifest, predictions, evaluation code.
+- `algorithm/exported_params/`: deployed quantized parameters.
+- `fpga/rtl/`: synthesizable CDD, CNN, voter, and standalone tops.
+- `fpga/tb/`: voter, complete-path, and stage latency testbenches.
+- `fpga/scripts/`: clean project, simulation, implementation, and audit flows.
+- `examples/`: complete-path input and voter golden vectors.
+- `reports/golden_vivado_2025.1/`: host/path-redacted complete and standalone reports.
+- `reports/manuscript_basis/`: architecture audits and the single numeric ledger.
+- `archive/RADAR_FPGA_Vivado2018/`: original Vivado 2018.3 project targeting
+  `xc7vx485tffg1157-1`, preserved only as historical evidence.
 
-## Licensing and citation
+Raw-to-public report hashes are recorded in each report directory's
+`REPORT_PROVENANCE.sha256`. Current 2025.1 DCP/SDF/netlists, Vivado caches,
+waveforms, bitstreams, and the dataset are intentionally excluded. The labeled
+2018.3 archive alone retains its historical routed DCP as provenance evidence.
 
-The repository is released under the [`MIT License`](LICENSE). Most CNN2D RTL
-files match the earlier MIT-licensed source; its original notice is preserved
-in [`licenses/CNN2D-MIT.txt`](licenses/CNN2D-MIT.txt). The custom quantization
-implementation is not part of the public repository. See
-[`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
+## License and citation
 
-Citation metadata is in [`CITATION.cff`](CITATION.cff). Project contact: GitHub
-user [`@zuoupup`](https://github.com/zuoupup).
+The repository is MIT licensed. The original CNN2D MIT notice is preserved in
+[`licenses/CNN2D-MIT.txt`](licenses/CNN2D-MIT.txt). Citation metadata is in
+[`CITATION.cff`](CITATION.cff).
