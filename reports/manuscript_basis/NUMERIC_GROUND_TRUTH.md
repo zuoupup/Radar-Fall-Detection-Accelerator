@@ -34,11 +34,11 @@ simulation activity file, 25 C ambient, and report **Low** confidence.
 | LUT ratios vs TCAS-I / IoTJ | 1.79x / 2.08x |
 | FF ratios vs TCAS-I / IoTJ | 3.39x / 2.65x |
 | FP accuracy gain vs TCAS-I / IoTJ | 1.79 / 1.13 percentage points |
-| A8/W4 PC gain vs TCAS-I / IoTJ | 1.51 / 0.85 percentage points |
+| A8/W4 group-wise gain vs TCAS-I / IoTJ | 1.51 / 0.85 percentage points |
 | Workload avg vs always-full | 49.6% less; 1.98x RDM/J |
 
 ## Accuracy scope
 
 The FPGA rebuild does not alter the manuscript's 99.71% floating-point and
-99.43% deployed A8/W4 per-channel results. Accuracy is outside the FPGA report
+99.43% deployed A8/W4 group-wise results. Accuracy is outside the FPGA report
 ledger and retains the manuscript's original evaluation protocol.

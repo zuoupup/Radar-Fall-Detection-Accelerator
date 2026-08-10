@@ -21,7 +21,7 @@ preferred-citation:
   type: article
   title: >-
     A Robust Radar Accelerator for Continuous Fall Detection via
-    Centroid-Guided Activation and Per-Channel Quantized Spatio-Temporal CNN
+    Centroid-Guided Activation and Group-Wise Quantized Spatio-Temporal CNN
   authors:
     - family-names: Zhang
       given-names: Zuo

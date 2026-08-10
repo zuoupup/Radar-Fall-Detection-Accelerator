@@ -21,5 +21,5 @@ python reports/manuscript_basis/build_numeric_ledger.py
 ```
 
 The FPGA rebuild updates implementation metrics only. It does not replace the
-manuscript's 99.71% floating-point or 99.43% deployed A8/W4 per-channel
+manuscript's 99.71% floating-point or 99.43% deployed A8/W4 group-wise
 accuracy results.

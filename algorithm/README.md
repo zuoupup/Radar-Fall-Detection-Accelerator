@@ -20,13 +20,15 @@ decision and signed quantized score before comparing the RTL event log.
 
 ## Quantization boundary
 
-The deployed implementation uses per-output-channel weight scaling. There are
-eight quantized layers and 157 output-channel/bias entries. Each physical bias
-record is a fixed 15-bit value containing a 3-bit scale code and a 12-bit signed
-bias. A native per-tensor representation would need 1,908 bias-plus-scale bits;
-the per-channel representation needs 2,355 bits. Both map to the same fixed
-157 × 15-bit memory and scaling datapath in the common engine, so no additional
-LUT, FF, BRAM, DSP, or arithmetic unit is introduced between those modes.
+The deployed implementation uses group-wise weight scaling: weights within
+each convolution group share one scale factor. The eight quantized layers use
+26 group-scale assignments (`1 + 1 + 2 + 4 + 8 + 8 + 1 + 1`) and 157 bias
+entries. At native granularity, per-tensor and group-wise bias-plus-scale
+storage require 1,908 and 1,962 bits, respectively, a 54-bit (2.83%) increase.
+The common engine stores a 3-bit group-scale code with each 12-bit bias in the
+same fixed 157 × 15-bit memory, so both modes use the same physical memory,
+read interface, and scaling datapath. Group-wise quantization therefore adds
+no LUT, FF, BRAM, DSP, or arithmetic unit in the implemented common engine.
 
 ## Source inventory
 
@@ -40,7 +42,7 @@ LUT, FF, BRAM, DSP, or arithmetic unit is introduced between those modes.
 ## Training and evaluation scope
 
 The manuscript reports 99.71% floating-point accuracy and 99.43% deployed
-A8/W4 per-channel accuracy. Those values and their original evaluation protocol
+A8/W4 group-wise accuracy. Those values and their original evaluation protocol
 are unchanged by the FPGA rebuild.
 
 The radar dataset, local training products, and checkpoints are not

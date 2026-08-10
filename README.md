@@ -1,7 +1,7 @@
 # Radar Fall-Detection Accelerator
 
 This repository accompanies *A Robust Radar Accelerator for Continuous Fall
-Detection via Centroid-Guided Activation and Per-Channel Quantized
+Detection via Centroid-Guided Activation and Group-Wise Quantized
 Spatio-Temporal CNN*. It contains the CDD front end, Light-STNet accelerator,
 reproducible Vivado project flow, testbenches, and implementation evidence.
 
@@ -23,7 +23,7 @@ traceability and is not a source of revised-manuscript data.
 | Complete-path power | 0.265 W total = 0.159 W dynamic + 0.105 W device static |
 | Complete-path energy | 45.89 uJ/RDM |
 | Path-weighted average | 23.14 uJ/RDM at `p = 3439/8055` |
-| Model accuracy | 99.71% floating point; 99.43% deployed A8/W4 per-channel |
+| Model accuracy | 99.71% floating point; 99.43% deployed A8/W4 group-wise |
 
 The accuracy values are the unchanged manuscript evaluation results; the FPGA
 rebuild changes implementation metrics, not the network evaluation protocol.

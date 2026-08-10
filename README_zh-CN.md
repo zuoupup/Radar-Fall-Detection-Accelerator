@@ -1,7 +1,7 @@
 # 雷达连续跌倒检测加速器
 
 本仓库是论文 *A Robust Radar Accelerator for Continuous Fall Detection via
-Centroid-Guided Activation and Per-Channel Quantized Spatio-Temporal CNN* 的
+Centroid-Guided Activation and Group-Wise Quantized Spatio-Temporal CNN* 的
 配套实现，包含 CDD 前端、Light-STNet 加速器、可复现 Vivado 工程脚本、测试平台
 和实现报告。
 
@@ -20,7 +20,7 @@ Centroid-Guided Activation and Per-Channel Quantized Spatio-Temporal CNN* 的
 | 完整路径功耗 | 0.265 W total = 0.159 W dynamic + 0.105 W device static |
 | 完整路径能耗 | 45.89 uJ/RDM |
 | 路径加权平均 | `p = 3439/8055` 时为 23.14 uJ/RDM |
-| 模型准确率 | 浮点 99.71%；部署 A8/W4 per-channel 99.43% |
+| 模型准确率 | 浮点 99.71%；部署 A8/W4 group-wise 99.43% |
 
 准确率沿用论文原有评估结果；FPGA 重建只更新实现指标，不改变网络评估协议。
 功耗为未使用 VCD/SAIF 的 post-route vectorless Vivado 估算，置信度为 **Low**，

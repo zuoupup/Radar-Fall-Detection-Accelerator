@@ -47,8 +47,9 @@ FC : 32 -> 1
 ```
 
 Activations are 8-bit, weights are signed int4, and fused biases are signed
-12-bit. Weight scaling is per output channel; each 3-bit scale code is stored
-beside its bias in a 15-bit record. The 144-bit weight-ROM layout is:
+12-bit. Weight scaling is group-wise, with one scale factor shared by the
+weights in each convolution group. The corresponding 3-bit group-scale code
+is stored beside each bias in a 15-bit record. The 144-bit weight-ROM layout is:
 
 - addresses 0–56: 36 int4 weights per word for four 2-D layers;
 - addresses 57–88: 24 int4 weights plus 48 zero-padding bits for two 1-D layers;

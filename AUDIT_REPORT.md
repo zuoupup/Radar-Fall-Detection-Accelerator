@@ -11,7 +11,7 @@ target-device error. Its data are not mixed with the revised results.
 
 The FPGA correction changes implementation values only. The network
 architecture, 7.80-M MAC count, 99.71% floating-point accuracy, 99.43%
-deployed A8/W4 per-channel accuracy, NN activation counts, and 65-nm ASIC
+deployed A8/W4 group-wise accuracy, NN activation counts, and 65-nm ASIC
 post-layout results remain unchanged.
 
 ## Audited implementation identity
@@ -23,7 +23,7 @@ post-layout results remain unchanged.
 | Top | `CNN_top` |
 | Clock | 100-MHz input/output PLL |
 | Input | 16 × 62 × 50 unsigned 8-bit RDM samples per decision |
-| Data precision | A8/W4, per-output-channel weight scaling, 12-bit fused bias |
+| Data precision | A8/W4, per-group weight scaling, 12-bit fused bias |
 
 ## Sign-off result
 

@@ -58,7 +58,7 @@
     "full_path": 2770680000
   },
   "manuscript_accuracy": {
-    "deployed_a8w4_per_channel_pct": "99.43",
+    "deployed_a8w4_groupwise_pct": "99.43",
     "floating_point_pct": "99.71",
     "scope": "unchanged manuscript evaluation; not derived from FPGA rebuild"
   },

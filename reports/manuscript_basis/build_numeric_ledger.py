@@ -238,7 +238,7 @@ def main():
         "gops_klut": gops_klut,
         "manuscript_accuracy": {
             "floating_point_pct": fp_accuracy,
-            "deployed_a8w4_per_channel_pct": deployed_accuracy,
+            "deployed_a8w4_groupwise_pct": deployed_accuracy,
             "scope": "unchanged manuscript evaluation; not derived from FPGA rebuild",
         },
         "prior_work_inputs": prior,
@@ -315,7 +315,7 @@ simulation activity file, 25 C ambient, and report **Low** confidence.
 ## Accuracy scope
 
 The FPGA rebuild does not alter the manuscript's 99.71% floating-point and
-99.43% deployed A8/W4 per-channel results. Accuracy is outside the FPGA report
+99.43% deployed A8/W4 group-wise results. Accuracy is outside the FPGA report
 ledger and retains the manuscript's original evaluation protocol.
 """.format(
         md_table(["LUT", "FF", "BRAM tiles", "DSP", "Target", "WNS", "WHS", "WPWS"], [[resources["luts"], resources["ffs"], fmt(resources["bram_tiles"], 1), resources["dsps"], "100 MHz", fmt(wns_ns, 3) + " ns", fmt(whs_ns, 3) + " ns", fmt(wpws_ns, 3) + " ns"]]),
@@ -334,7 +334,7 @@ ledger and retains the manuscript's original evaluation protocol.
             ["LUT ratios vs TCAS-I / IoTJ", fmt(comparisons["lut_ratio_vs_tcas_i"], 2) + "x / " + fmt(comparisons["lut_ratio_vs_iotj"], 2) + "x"],
             ["FF ratios vs TCAS-I / IoTJ", fmt(comparisons["ff_ratio_vs_tcas_i"], 2) + "x / " + fmt(comparisons["ff_ratio_vs_iotj"], 2) + "x"],
             ["FP accuracy gain vs TCAS-I / IoTJ", fmt(comparisons["fp_accuracy_gain_vs_tcas_i_pp"], 2) + " / " + fmt(comparisons["fp_accuracy_gain_vs_iotj_pp"], 2) + " percentage points"],
-            ["A8/W4 PC gain vs TCAS-I / IoTJ", fmt(comparisons["deployed_accuracy_gain_vs_tcas_i_pp"], 2) + " / " + fmt(comparisons["deployed_accuracy_gain_vs_iotj_pp"], 2) + " percentage points"],
+            ["A8/W4 group-wise gain vs TCAS-I / IoTJ", fmt(comparisons["deployed_accuracy_gain_vs_tcas_i_pp"], 2) + " / " + fmt(comparisons["deployed_accuracy_gain_vs_iotj_pp"], 2) + " percentage points"],
             ["Workload avg vs always-full", fmt(comparisons["average_energy_reduction_vs_always_full_pct"], 1) + "% less; " + fmt(comparisons["rdm_per_j_improvement_vs_always_full"], 2) + "x RDM/J"],
         ]),
     )

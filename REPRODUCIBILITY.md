@@ -104,6 +104,6 @@ retained as explicit interface-scope notices.
 ## Accuracy scope
 
 The FPGA rebuild does not redefine network accuracy. The manuscript retains
-99.71% floating-point and 99.43% deployed A8/W4 per-channel accuracy. These
+99.71% floating-point and 99.43% deployed A8/W4 group-wise accuracy. These
 values are unchanged manuscript evaluation results and are not recalculated
 from the FPGA implementation reports.

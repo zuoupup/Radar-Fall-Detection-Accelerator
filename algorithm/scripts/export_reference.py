@@ -14,7 +14,7 @@ def _quantize_per_tensor(x, scale, zero_point, quant_min, quant_max):
     x_int = torch.round(x / scale) + zero_point
     return torch.clamp(x_int, quant_min, quant_max)
 
-def _quantize_per_channel(x, scale, zero_point, ch_axis, quant_min, quant_max):
+def _quantize_with_scale_vector(x, scale, zero_point, ch_axis, quant_min, quant_max):
     if not isinstance(scale, torch.Tensor):
         scale = torch.tensor(scale, dtype=torch.float32, device=x.device)
     if not isinstance(zero_point, torch.Tensor):
@@ -113,10 +113,10 @@ def model(x, weight, bias, input_scale, weight_scale, input_zero_point,output_sc
     x_quant = _quantize_per_tensor(x, input_scale[i], input_zero_point[i], a_q_min, a_q_max)
     save_tensor_to_txt(x_quant, f'{save_dir}/layer_{i}_input.txt', is_output=False)
 
-    w_quant = _quantize_per_channel(weight[i], weight_scale[i], 0, 0, q_min, q_max)
+    w_quant = _quantize_with_scale_vector(weight[i], weight_scale[i], 0, 0, q_min, q_max)
     save_tensor_to_txt(w_quant, f'{save_dir}/layer_{i}_weight.txt',  is_output=False)
 
-    b_quant = _quantize_per_channel(bias[i], weight_scale[i] * input_scale[i], 0, 0, -2 ** 31, 2 ** 31 - 1)
+    b_quant = _quantize_with_scale_vector(bias[i], weight_scale[i] * input_scale[i], 0, 0, -2 ** 31, 2 ** 31 - 1)
 
     Z0 = input_zero_point[i]
     M0 = (w_quant * Z0.view(1, -1, 1, 1)).sum(dim=(1, 2, 3))
@@ -142,10 +142,10 @@ def model(x, weight, bias, input_scale, weight_scale, input_zero_point,output_sc
 
     #----------------------------------------------------------------------第二层分组卷积------------------------------------------------------------
     i = 1
-    w_quant = _quantize_per_channel(weight[i], weight_scale[i], 0, 0, q_min, q_max)
+    w_quant = _quantize_with_scale_vector(weight[i], weight_scale[i], 0, 0, q_min, q_max)
     save_tensor_to_txt(w_quant, f'{save_dir}/layer_{i}_weight.txt', is_output=False)
 
-    b_quant = _quantize_per_channel(bias[i], weight_scale[i] * input_scale[i], 0, 0, -2 ** 31, 2 ** 31 - 1)
+    b_quant = _quantize_with_scale_vector(bias[i], weight_scale[i] * input_scale[i], 0, 0, -2 ** 31, 2 ** 31 - 1)
     save_tensor_to_txt(b_quant, f'{save_dir}/layer_{i}_bias.txt', is_output=False)
 
     conv2_out = F.conv2d(conv2_input, weight=w_quant, bias=b_quant, stride=1, padding='same',groups=1)
@@ -165,10 +165,10 @@ def model(x, weight, bias, input_scale, weight_scale, input_zero_point,output_sc
     #----------------------------------------------------------------------第三层分组卷积------------------------------------------------------------
     i = 2
 
-    w_quant = _quantize_per_channel(weight[i], weight_scale[i], 0, 0, q_min, q_max)
+    w_quant = _quantize_with_scale_vector(weight[i], weight_scale[i], 0, 0, q_min, q_max)
     save_tensor_to_txt(w_quant, f'{save_dir}/layer_{i}_weight.txt', is_output=False)
 
-    b_quant = _quantize_per_channel(bias[i], weight_scale[i] * input_scale[i], 0, 0, -2 ** 31, 2 ** 31 - 1)
+    b_quant = _quantize_with_scale_vector(bias[i], weight_scale[i] * input_scale[i], 0, 0, -2 ** 31, 2 ** 31 - 1)
     save_tensor_to_txt(b_quant, f'{save_dir}/layer_{i}_bias.txt', is_output=False)
 
     conv3_out = F.conv2d(conv3_input, weight=w_quant, bias=b_quant, stride=1, padding='same',groups=2)
@@ -189,10 +189,10 @@ def model(x, weight, bias, input_scale, weight_scale, input_zero_point,output_sc
 
     #----------------------------------------------------------------------第四层卷积------------------------------------------------------------
     i = 3
-    w_quant = _quantize_per_channel(weight[i], weight_scale[i], 0, 0, q_min, q_max)
+    w_quant = _quantize_with_scale_vector(weight[i], weight_scale[i], 0, 0, q_min, q_max)
     save_tensor_to_txt(w_quant, f'{save_dir}/layer_{i}_weight.txt', is_output=False)
 
-    b_quant = _quantize_per_channel(bias[i], weight_scale[i] * input_scale[i], 0, 0, -2 ** 31, 2 ** 31 - 1)
+    b_quant = _quantize_with_scale_vector(bias[i], weight_scale[i] * input_scale[i], 0, 0, -2 ** 31, 2 ** 31 - 1)
     save_tensor_to_txt(b_quant, f'{save_dir}/layer_{i}_bias.txt', is_output=False)
 
     conv4_out = F.conv2d(conv4_input, weight=w_quant, bias=b_quant, stride=1, padding='same', groups=4)
@@ -216,10 +216,10 @@ def model(x, weight, bias, input_scale, weight_scale, input_zero_point,output_sc
 
     #----------------------------------------------------------------------一维卷积------------------------------------------------------------
     i = 4
-    w_quant = _quantize_per_channel(weight[i], weight_scale[i], 0, 0, q_min, q_max)
+    w_quant = _quantize_with_scale_vector(weight[i], weight_scale[i], 0, 0, q_min, q_max)
     save_tensor_to_txt(w_quant, f'{save_dir}/layer_{i}_weight.txt', is_output=False)
 
-    b_quant = _quantize_per_channel(bias[i], weight_scale[i] * input_scale[i], 0, 0, -2 ** 31, 2 ** 31 - 1)
+    b_quant = _quantize_with_scale_vector(bias[i], weight_scale[i] * input_scale[i], 0, 0, -2 ** 31, 2 ** 31 - 1)
     save_tensor_to_txt(b_quant, f'{save_dir}/layer_{i}_bias.txt', is_output=False)
 
     BT, C = conv2d_output.shape
@@ -248,10 +248,10 @@ def model(x, weight, bias, input_scale, weight_scale, input_zero_point,output_sc
     #----------------------------------------------------------------------第六层卷积------------------------------------------------------------
     i = 5
 
-    w_quant = _quantize_per_channel(weight[i], weight_scale[i], 0, 0, q_min, q_max)
+    w_quant = _quantize_with_scale_vector(weight[i], weight_scale[i], 0, 0, q_min, q_max)
     save_tensor_to_txt(w_quant, f'{save_dir}/layer_{i}_weight.txt', is_output=False)
 
-    b_quant = _quantize_per_channel(bias[i], weight_scale[i] * input_scale[i], 0, 0, -2 ** 31, 2 ** 31 - 1)
+    b_quant = _quantize_with_scale_vector(bias[i], weight_scale[i] * input_scale[i], 0, 0, -2 ** 31, 2 ** 31 - 1)
     save_tensor_to_txt(b_quant, f'{save_dir}/layer_{i}_bias.txt', is_output=False)
 
     conv1d_layer2 = F.conv1d(conv1d_layer2, weight=w_quant, bias=b_quant, groups=8)
@@ -278,10 +278,10 @@ def model(x, weight, bias, input_scale, weight_scale, input_zero_point,output_sc
 
     #----------------------------------------------------------------------------------------------------------------------------------
     i = 6
-    w_quant = _quantize_per_channel(weight[i], weight_scale[i], 0, 0, q_min, q_max)
+    w_quant = _quantize_with_scale_vector(weight[i], weight_scale[i], 0, 0, q_min, q_max)
     save_tensor_to_txt(w_quant, f'{save_dir}/layer_{i}_weight.txt', is_output=False)
 
-    b_quant = _quantize_per_channel(bias[i], weight_scale[i] * input_scale[i], 0, 0, -2 ** 31, 2 ** 31 - 1)
+    b_quant = _quantize_with_scale_vector(bias[i], weight_scale[i] * input_scale[i], 0, 0, -2 ** 31, 2 ** 31 - 1)
     save_tensor_to_txt(b_quant, f'{save_dir}/layer_{i}_bias.txt', is_output=False)
 
     conv1d_fc1 = F.linear(conv1d_fc1, weight=w_quant, bias=b_quant)
@@ -301,10 +301,10 @@ def model(x, weight, bias, input_scale, weight_scale, input_zero_point,output_sc
 
     #----------------------------------------------------------------------全连接层------------------------------------------------------------
     i = 7
-    w_quant = _quantize_per_channel(weight[i], weight_scale[i], 0, 0, q_min, q_max)
+    w_quant = _quantize_with_scale_vector(weight[i], weight_scale[i], 0, 0, q_min, q_max)
     save_tensor_to_txt(w_quant, f'{save_dir}/layer_{i}_weight.txt', is_output=False)
 
-    b_quant = _quantize_per_channel(bias[i], weight_scale[i] * input_scale[i], 0, 0, -2 ** 31, 2 ** 31 - 1)
+    b_quant = _quantize_with_scale_vector(bias[i], weight_scale[i] * input_scale[i], 0, 0, -2 ** 31, 2 ** 31 - 1)
     save_tensor_to_txt(b_quant, f'{save_dir}/layer_{i}_bias.txt', is_output=False)
 
     classified_out = F.linear(conv1d_fc2, weight=w_quant, bias=b_quant)

@@ -19,7 +19,9 @@
     "activation_bits": 8,
     "weight_bits": 4,
     "weight_signed": true,
-    "weight_scale_granularity": "per_output_channel",
+    "weight_scale_granularity": "per_convolution_group",
+    "group_scale_assignments_by_layer": [1, 1, 2, 4, 8, 8, 1, 1],
+    "group_scale_assignments_total": 26,
     "fused_bias_bits": 12,
     "scale_shift_bits": 3,
     "fused_hardware_parameter_count": 4033
